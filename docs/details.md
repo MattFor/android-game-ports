@@ -4,27 +4,29 @@
 
 `./build GAME INPUT` stops when `INPUT` is a different file or lacks the right commit.
 
-| Game                         | `INPUT`                                                                                            | Also needs                  | Android |
-|------------------------------|----------------------------------------------------------------------------------------------------|-----------------------------|---------|
-| `pixel-mall`                 | APK of version 2.2, `com.animoca.pixelmall`                                                        | Apktool, ImageMagick        | 8       |
-| `sky-gamblers-rise-of-glory` | APK of version 1.0.0, GameStick edition, `com.namcobandaigames.gamestick.riseofglory`              | Apktool, Pillow, translator | 8       |
-| `zombie-farm-2`              | a clone of [Zombie Farm 2 Reforged](https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged) | Node.js 20, ImageMagick     | 13      |
+| Game                         | `INPUT`                                                                                                                                | Also needs                  | Android |
+|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|---------|
+| `carmageddon-mobile`         | APK of version 1.8.507, `com.stainlessgames.carmageddon`, and its OBB `main.507.com.stainlessgames.carmageddon.obb` in the same folder | Apktool, NDK, translator    | 8       |
+| `pixel-mall`                 | APK of version 2.2, `com.animoca.pixelmall`                                                                                            | Apktool, ImageMagick        | 8       |
+| `sky-gamblers-rise-of-glory` | APK of version 1.0.0, GameStick edition, `com.namcobandaigames.gamestick.riseofglory`                                                  | Apktool, Pillow, translator | 8       |
+| `zombie-farm-2`              | a clone of [Zombie Farm 2 Reforged](https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged)                                     | Node.js 20, ImageMagick     | 13      |
 
-The SHA-256 of each APK is in `games/GAME/game.sh`.
+The SHA-256 of each file is in `games/GAME/game.sh`.
 
 `./build translator` makes the translator once, in `work/translator`. It needs Docker and Go. It downloads the Android NDK r25c, the system libraries of Android 6 and its own sources, some hundred megabytes in all.
 
 ## Options
 
-| Variable          | Default                | Use                                               |
-|-------------------|------------------------|---------------------------------------------------|
-| `ANDROID_HOME`    | none                   | the Android SDK                                   |
-| `APKTOOL`         | none                   | the Apktool jar                                   |
-| `WORK`            | `work/` in this folder | the build folder; the translator takes about 3 GB |
-| `KEYSTORE`        | made on first use      | the signing key; `none` leaves the APK unsigned   |
-| `KEY_ALIAS`       | `port`                 | the name of the key in the keystore               |
-| `KEY_PASS_FILE`   | none                   | a file with the password of your keystore         |
-| `EDITION_VERSION` | newest release         | the version after `MattFor Edition` in the game   |
+| Variable           | Default                | Use                                               |
+|--------------------|------------------------|---------------------------------------------------|
+| `ANDROID_HOME`     | none                   | the Android SDK                                   |
+| `ANDROID_NDK_HOME` | none                   | an Android NDK, for Carmageddon                   |
+| `APKTOOL`          | none                   | the Apktool jar                                   |
+| `WORK`             | `work/` in this folder | the build folder; the translator takes about 3 GB |
+| `KEYSTORE`         | made on first use      | the signing key; `none` leaves the APK unsigned   |
+| `KEY_ALIAS`        | `port`                 | the name of the key in the keystore               |
+| `KEY_PASS_FILE`    | none                   | a file with the password of your keystore         |
+| `EDITION_VERSION`  | newest release         | the version after `MattFor Edition` in the game   |
 
 The key is in `~/.local/share/android-game-ports/key.jks`. Keep it: Android installs an update only when it has the same signature. Without the key you must remove the app, and that deletes its progress. An original copy has the signature of its publisher, so remove it before the first installation.
 
@@ -38,6 +40,8 @@ All games:
 - Advertising, statistics and push services are gone.
 - An info page or a menu of the game shows `MattFor Edition` and its version.
 - The save backup is on the icon. A backup is one ZIP file.
+
+**Carmageddon (2013).** The app is `port.carmageddon.mobile`, beside an original copy. The data file is in the package, so there is no download at the first start. The game draws up to 120 frames per second; its physics keeps its own clock. The buttons and texts are larger, and nothing stands at the edge of the screen. The two paid packs, all cars and all races, are not in this build: Google Play still sells them, and only the original package can buy them. You steal cars and open races as you play.
 
 **Pixel Mall.** The game is pure Java, so it needs no translator. The store gives an item at once. When you leave the app, the game saves the running day. The sound effects also play the first time.
 
@@ -65,6 +69,7 @@ A restore first copies the present save to the folder `replaced` beside the back
 Make a folder `games/NAME` with a `game.sh`:
 
 - `INPUT` says in words what the user must have. `INPUT_SHA256` is the hash of that APK, or `INPUT_COMMIT` the commit of a source clone.
+- `DATA` is the name of a second file beside the APK, and `DATA_SHA256` its hash. The recipe reads it as `WORK/data.obb`.
 - With a script `steps.sh WORK`, the game has its own build. It reads `WORK/input.apk` or `WORK/input/` and writes `WORK/unsigned.apk`.
 - Without one, `translator/pack.sh` builds a 32-bit game. It runs `patch.py`, and `assets.py` when it is there, with the functions of `translator/port.py`. Then it adds the Java code in `java/` and the C code in `jni/`.
 

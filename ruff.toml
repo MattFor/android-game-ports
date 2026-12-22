@@ -2,7 +2,7 @@ line-length = 120
 target-version = "py311"
 # translator/port_run.py gives these names to the patch.py and assets.py of a game
 builtins = [
-	"CONFIG_CHANGES", "EDITION", "ROOT", "SUPPORT", "SUPPORT_PAGE",
+	"CONFIG_CHANGES", "EDITION", "MANIFEST", "ROOT", "SUPPORT", "SUPPORT_PAGE", "VERSION",
 	"add_to_application", "body", "cut", "drop_components", "drop_permissions", "edit", "fill_screen", "poke",
 	"save_kit", "support_link", "target", "version_code",
 ]

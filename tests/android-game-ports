@@ -64,6 +64,14 @@ for wrong in "hash $tmp/other.apk" "commit $repo" "none $tmp/game.apk" "../games
     # shellcheck disable=SC2086
     if "$build" $wrong "$tmp/out/a.apk" >/dev/null 2>&1; then fail "took: $wrong"; fi
 done
+printf 'DATA=game.obb\nDATA_SHA256=%s\n' "$(echo data | sha256sum | cut -d' ' -f1)" >>"$repo/games/hash/game.sh"
+if "$build" hash "$tmp/game.apk" "$tmp/out/a.apk" 2>/dev/null; then fail 'built without the data file'; fi
+echo other >"$tmp/game.obb"
+if "$build" hash "$tmp/game.apk" "$tmp/out/a.apk" 2>/dev/null; then fail 'took a wrong data file'; fi
+[[ ! -e $tmp/out/a.apk ]] || fail 'wrote a package without the right data file'
+echo data >"$tmp/game.obb"
+"$build" hash "$tmp/game.apk" "$tmp/out/d.apk" >/dev/null
+cmp -s "$tmp/game.obb" "$WORK/hash/data.obb" || fail 'the data file did not reach the recipe'
 if EDITION_VERSION='1"' "$build" hash "$tmp/game.apk" "$tmp/out/a.apk" 2>/dev/null; then fail 'took a wrong EDITION_VERSION'; fi
 if KEYSTORE=$tmp/lost.jks "$build" hash "$tmp/game.apk" "$tmp/out/a.apk" 2>/dev/null; then fail 'took a key that is not there'; fi
 [[ ! -e $tmp/out/a.apk ]] || fail 'wrote a package after an error'

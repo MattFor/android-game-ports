@@ -58,14 +58,14 @@ input=$(realpath "$2") out=$(realpath -m "${3:-$game-$EDITION_VERSION.apk}")
 keystore=${KEYSTORE:-${XDG_DATA_HOME:-$HOME/.local/share}/android-game-ports/key.jks} alias=${KEY_ALIAS:-port}
 [[ -z ${KEYSTORE:-} || $KEYSTORE == none || -f $KEYSTORE ]] || die "no key $KEYSTORE"
 keystore=$(realpath -m "$keystore")
-INPUT='' INPUT_SHA256='' INPUT_COMMIT=''
+INPUT='' INPUT_SHA256='' INPUT_COMMIT='' DATA='' DATA_SHA256=''
 # shellcheck source=/dev/null
 . "$recipe/game.sh"
 
-# the steps of a game read WORK/input.apk or WORK/input/ and write WORK/unsigned.apk
+# the steps of a game read WORK/input.apk (and WORK/data.obb) or WORK/input/ and write WORK/unsigned.apk
 work=$root/$game
 mkdir -p "$work"
-rm -rf "${work:?}"/{input,input.apk,unsigned.apk}
+rm -rf "${work:?}"/{input,input.apk,data.obb,unsigned.apk}
 if [[ -n $INPUT_COMMIT ]]; then
     git -C "$input" cat-file -e "$INPUT_COMMIT^{commit}" 2>/dev/null || die "$2 is not the $INPUT, or lacks commit $INPUT_COMMIT"
     mkdir "$work/input"
@@ -73,6 +73,12 @@ if [[ -n $INPUT_COMMIT ]]; then
 else
     echo "$INPUT_SHA256  $input" | sha256sum -c --status - || die "$2 is not the $INPUT that the recipe is for"
     cp "$input" "$work/input.apk"
+fi
+if [[ -n $DATA ]]; then
+    data=$(dirname "$input")/$DATA
+    [[ -f $data ]] || die "$game also needs $DATA beside $2"
+    echo "$DATA_SHA256  $data" | sha256sum -c --status - || die "$data is not the file that the recipe is for"
+    cp "$data" "$work/data.obb"
 fi
 if [[ -f $recipe/steps.sh ]]; then
     "$recipe/steps.sh" "$work"

@@ -9,6 +9,7 @@ Rebuild old Android games from your own copy, so that they run on phones that ta
 
 | Game                        | Original by                     | How it runs now                        |
 |-----------------------------|---------------------------------|----------------------------------------|
+| Carmageddon (2013)          | Stainless Games                 | its own code, in the translator        |
 | Pixel Mall                  | Animoca and Dream Cortex        | its own Java code, patched             |
 | Sky Gamblers: Rise of Glory | Revo Solutions and Namco Bandai | its own code, in the translator        |
 | Zombie Farm 2               | The Playforge                   | the Reforged remake, in an Android app |
@@ -19,7 +20,7 @@ The translator is [arm32on64](https://github.com/kanggu12/arm32on64) by kanggu12
 
 - One command for every game. It checks your copy, patches it and signs the APK.
 - The games fill the screen and work offline.
-- The stores of Pixel Mall and Sky Gamblers work offline and cost nothing, because the publishers closed them.
+- The stores of Pixel Mall and Sky Gamblers work offline and cost nothing, because the publishers closed them. Carmageddon has no store here.
 - Hold the icon of a game for **Back up save** and **Restore save**.
 - `game-saves` backs up, restores and resets the saves of all these games over `adb`.
 
@@ -48,6 +49,7 @@ export ANDROID_HOME=~/Android/Sdk APKTOOL=~/apktool.jar
 ./build pixel-mall pixelmall-2.2.apk pixel-mall.apk
 ./build translator                                        # once, for the games in the translator
 ./build sky-gamblers-rise-of-glory rise-of-glory.apk
+./build carmageddon-mobile carmageddon.apk                # with its OBB in the same folder
 adb install -r pixel-mall.apk
 game-saves backup
 ```

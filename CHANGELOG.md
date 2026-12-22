@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Carmageddon (2013), the mobile version by Stainless Games: `./build carmageddon-mobile` makes it from your APK and its OBB. It runs at up to 120 frames per second, with larger touch controls. The paid packs are not in it.
+
 ## [1.0.1] - 08:18 CET 22-12-2026
 
 ### Fixed
