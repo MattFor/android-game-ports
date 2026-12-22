@@ -77,7 +77,7 @@ cat >"$tmp/bin/adb" <<'END'
 echo "$*" >>"$LOG"
 case $* in
     *'dumpsys package providers'*) echo '  [a.game.saves]:' ;;
-    *'method name'*) if [ -e "$PHONE.lost" ]; then rm "$PHONE.lost" && echo 'a.game '; else echo 'a.game Result: Bundle[{name=small-game}]'; fi ;;
+    *'method name'*) if [ -e "$PHONE.lost" ]; then rm "$PHONE.lost" 2>/dev/null && echo 'a.game '; else echo 'a.game Result: Bundle[{name=small-game}]'; fi ;;
     *'content read'*) cat "$PHONE" ;;
     *'content write'*) cat >"$PHONE" ;;
     *'method restore'*) echo 'Result: Bundle[{restore=ok}]' ;;
@@ -98,6 +98,10 @@ saves restore small >/dev/null
 cmp -s "$PHONE" "$tmp/old.zip" || fail 'the second restore took the replaced save'
 touch "$PHONE.lost"
 [[ $(saves) == small-game* ]] || fail 'a lost answer was not asked again'
+mkdir "$PHONE.lost" # never removed: the phone gives no answer at all
+if saves >"$tmp/out.txt" 2>&1; then fail 'a silent phone was not an error'; fi
+grep -q 'no answer from a.game' "$tmp/out.txt" || fail 'a silent game was not named'
+rmdir "$PHONE.lost"
 : >"$LOG"
 echo 'broken' >"$PHONE"
 if saves restore small "$tmp/old.zip" >/dev/null 2>&1; then fail 'restored without a backup of the present save'; fi

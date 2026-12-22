@@ -28,7 +28,7 @@ The translator is [arm32on64](https://github.com/kanggu12/arm32on64) by kanggu12
 - Your own copy of the game. `./build` lists the exact edition for each one.
 - Linux with `git`, `python3`, `zip`, ImageMagick and JDK 17
 - Android SDK: platforms 34 and 36, build-tools 36.0.0
-- [Apktool](https://apktool.org) 3, Docker and Go, for the games that [docs/details.md](docs/details.md) names
+- [Apktool](https://apktool.org) 3, Pillow, Docker and Go, for the games that [docs/details.md](docs/details.md) names
 
 ## Install
 

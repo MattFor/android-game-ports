@@ -44,12 +44,16 @@ mapfile -t found < <(phone dumpsys package providers | grep -oE '^ +\[[A-Za-z0-9
 # All games at once: each answer takes a second. An answer gets lost now and then, so ask those again
 for _ in 1 2 3; do
     [ ${#found[@]} != 0 ] || break
-    silent=()
+    declare -A silent=()
+    for p in "${found[@]}"; do silent[$p]=1; done
     while read -r p n; do
         n=$(sed -n 's/^Result: Bundle\[{name=\([a-z0-9.-]*\)}\]$/\1/p' <<<"$n")
-        if [ -n "$n" ]; then package[$n]=$p; else silent+=("$p"); fi
+        if [ -n "$n" ]; then
+            package[$n]=$p
+            unset "silent[$p]"
+        fi
     done < <(phone "for p in ${found[*]}; do (r=\$(content call --user 0 --uri content://\$p.saves --method name 2>&1 | grep Result); echo \"\$p \$r\") & done; wait")
-    found=("${silent[@]}")
+    found=("${!silent[@]}")
 done
 [ ${#found[@]} = 0 ] || echo "game-saves: no answer from ${found[*]}" >&2
 [ ${#package[@]} != 0 ] || die "no game with a save kit on the phone"
