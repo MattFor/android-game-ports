@@ -15,14 +15,16 @@ U
 }
 
 die() {
-    echo "game-saves: $*" >&2; exit 1
+    echo "game-saves: $*" >&2
+    exit 1
 }
 
 config=${XDG_CONFIG_HOME:-$HOME/.config}/game-saves
 [ -n "${GAME_SAVES:-}" ] || { [ -f "$config" ] && read -r GAME_SAVES <"$config"; } || GAME_SAVES=$HOME/games/save-backups
 dir=${GAME_SAVES/#\~\//$HOME/}
 case ${1:-} in -h | --help | help)
-    usage | sed "s|DIR|$dir|"; exit
+    usage | sed "s|DIR|$dir|"
+    exit
     ;;
 esac
 
@@ -56,7 +58,8 @@ mapfile -t all < <(printf '%s\n' "${!package[@]}" | sort)
 find_game() {
     local hits
     [ -n "${package[$1]:-}" ] && {
-        echo "$1"; return
+        echo "$1"
+        return
     }
     mapfile -t hits < <(printf '%s\n' "${all[@]}" | grep -F -- "$1" || true)
     [ ${#hits[@]} = 1 ] || die "\"$1\" fits ${#hits[@]} games${hits[*]:+: ${hits[*]}}"
@@ -80,11 +83,13 @@ backup() {
     if ! "$adb" exec-out content read --user 0 --uri "content://$p.saves/save" >"$tmp" </dev/null || ! unzip -tqq "$tmp" >/dev/null 2>&1; then
         if grep -aqF 'There is no save yet' "$tmp"; then
             rm -f "$tmp"
-            echo "$g: no save yet"; return 0
+            echo "$g: no save yet"
+            return 0
         fi
         head -c 300 "$tmp" | tr -cd '[:print:]\n' >&2
         rm -f "$tmp"
-        echo "$g: backup failed" >&2; return 1
+        echo "$g: backup failed" >&2
+        return 1
     fi
     chmod 644 "$tmp"
     mv "$tmp" "$to"
@@ -108,11 +113,13 @@ case ${1:-list} in
         for a in "${games[@]}"; do
             g=$(find_game "$a")
             backup "$g" || failed=1
-        done; exit $failed
+        done
+        exit $failed
         ;;
     restore)
         [ $# -ge 2 ] || {
-            usage >&2; exit 2
+            usage >&2
+            exit 2
         }
         g=$(find_game "$2")
         file=${3:-$dir/$g/$(newest "$g")}
@@ -127,7 +134,8 @@ case ${1:-list} in
     reset)
         shift
         [ $# != 0 ] || {
-            usage >&2; exit 2
+            usage >&2
+            exit 2
         }
         games=("$@")
         [ "$*" = all ] && games=("${all[@]}")
@@ -139,6 +147,7 @@ case ${1:-list} in
         done
         ;;
     *)
-        usage >&2; exit 2
+        usage >&2
+        exit 2
         ;;
 esac
