@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="farm">#33502b</color>
+    <color name="icon">#6db3e6</color>
+    <style name="Game" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/farm</item>
+        <item name="android:windowSplashScreenBackground">@color/farm</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+</resources>

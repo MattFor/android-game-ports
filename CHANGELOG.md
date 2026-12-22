@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- `./build GAME INPUT` rebuilds a game from your own copy for 64-bit Android phones: Pixel Mall, Sky Gamblers: Rise of Glory and Zombie Farm 2.
+- The games fill the screen, work offline and show `MattFor Edition` with its version.
+- The stores of Pixel Mall and Sky Gamblers cost nothing, because the publishers closed them.
+- Hold the icon of a game for **Back up save** and **Restore save**.
+- `game-saves` backs up, restores and resets the saves of all these games over `adb`.
+- POSIX `install` script.

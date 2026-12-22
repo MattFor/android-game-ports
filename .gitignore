@@ -1,0 +1,9 @@
+.idea/
+.vscode/
+*.swp
+*~
+
+/work/
+*.apk
+*.apk.idsig
+__pycache__/

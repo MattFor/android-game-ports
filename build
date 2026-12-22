@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# build: rebuild an old Android game from your own copy, for phones that run only 64-bit apps.
+set -euo pipefail
+here=$(dirname "$(readlink -f "$0")")
+
+usage() {
+    cat <<'EOF'
+build                        list the games and the INPUT that each one needs
+build GAME INPUT [OUT.apk]   build one game; default output: GAME-VERSION.apk in this folder
+build translator             build the translator, once, for the games that need it
+
+ANDROID_HOME=DIR        Android SDK: platforms android-34 and android-36, build-tools 36.0.0
+APKTOOL=FILE            the apktool jar, version 3
+WORK=DIR                build folder; default: work/ beside this script
+KEYSTORE=FILE           signing key, with KEY_ALIAS and KEY_PASS_FILE; default: one that is made on first use
+KEYSTORE=none           leave the APK unsigned
+EDITION_VERSION=X.Y.Z   the version after "MattFor Edition" in the game; default: the newest release in CHANGELOG.md
+EOF
+}
+
+die() {
+    printf 'build: %s\n' "$*" >&2
+    exit 1
+}
+
+case ${1:-} in
+    -h | --help)
+        usage
+        exit 0
+        ;;
+    '')
+        for g in "$here"/games/*/game.sh; do
+            # shellcheck disable=SC1090,SC2153
+            (. "$g" && printf '%-28s %s\n' "$(basename "$(dirname "$g")")" "$INPUT")
+        done
+        exit 0
+        ;;
+esac
+tools=${ANDROID_HOME:?set ANDROID_HOME to the Android SDK}/build-tools/36.0.0
+[[ -x $tools/apksigner ]] || die "no build-tools 36.0.0 in $ANDROID_HOME"
+root=$(realpath -m "${WORK:-$here/work}")
+
+if [[ $1 == translator ]]; then
+    exec "$here/translator/build.sh" "$root/translator"
+fi
+
+game=$1 recipe=$here/games/$1
+[[ $game =~ ^[a-z0-9-]+$ && -f $recipe/game.sh ]] || die "no game \"$game\": run build without arguments for the list"
+(($# == 2 || $# == 3)) || {
+    usage >&2
+    exit 2
+}
+export EDITION_VERSION=${EDITION_VERSION:-$(sed -n '/^## \[\([0-9.]*\)\].*/{s//\1/p;q}' "$here/CHANGELOG.md")}
+EDITION_VERSION=${EDITION_VERSION:-1.0.0} # no release yet
+[[ $EDITION_VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "EDITION_VERSION is not X.Y.Z: $EDITION_VERSION"
+[[ -e $2 ]] || die "not found: $2"
+input=$(realpath "$2") out=$(realpath -m "${3:-$game-$EDITION_VERSION.apk}")
+keystore=${KEYSTORE:-${XDG_DATA_HOME:-$HOME/.local/share}/android-game-ports/key.jks} alias=${KEY_ALIAS:-port}
+[[ -z ${KEYSTORE:-} || $KEYSTORE == none || -f $KEYSTORE ]] || die "no key $KEYSTORE"
+keystore=$(realpath -m "$keystore")
+INPUT='' INPUT_SHA256='' INPUT_COMMIT=''
+# shellcheck source=/dev/null
+. "$recipe/game.sh"
+
+# the steps of a game read WORK/input.apk or WORK/input/ and write WORK/unsigned.apk
+work=$root/$game
+mkdir -p "$work"
+rm -rf "${work:?}"/{input,input.apk,unsigned.apk}
+if [[ -n $INPUT_COMMIT ]]; then
+    git -C "$input" cat-file -e "$INPUT_COMMIT^{commit}" 2>/dev/null || die "$2 is not the $INPUT, or lacks commit $INPUT_COMMIT"
+    mkdir "$work/input"
+    git -C "$input" archive "$INPUT_COMMIT" | tar -x -C "$work/input"
+else
+    echo "$INPUT_SHA256  $input" | sha256sum -c --status - || die "$2 is not the $INPUT that the recipe is for"
+    cp "$input" "$work/input.apk"
+fi
+if [[ -f $recipe/steps.sh ]]; then
+    "$recipe/steps.sh" "$work"
+else
+    [[ -f $root/translator/bundle/bundle.json ]] || die "$game needs the translator: run \"build translator\" first"
+    "$here/translator/pack.sh" "$work" "$recipe" "$root/translator"
+fi
+mkdir -p "$(dirname "$out")"
+
+if [[ ${KEYSTORE:-} == none ]]; then
+    mv "$work/unsigned.apk" "$out"
+    printf '%s\n' "$out"
+    exit
+fi
+# Android installs an update only when it has the same signature, so the key is made once and kept
+if [[ ! -f $keystore ]]; then
+    mkdir -p "$(dirname "$keystore")"
+    (umask 077 && keytool -genkeypair -keystore "$keystore" -storetype PKCS12 -alias "$alias" -keyalg RSA -keysize 2048 \
+        -validity 36500 -storepass android -keypass android -dname CN=android-game-ports >/dev/null 2>&1) \
+        || die "keytool made no key"
+fi
+pass=pass:android
+[[ -z ${KEY_PASS_FILE:-} ]] || pass=file:$KEY_PASS_FILE
+"$tools/apksigner" sign --v4-signing-enabled false --ks "$keystore" --ks-key-alias "$alias" --ks-pass "$pass" --out "$out" "$work/unsigned.apk"
+"$tools/apksigner" verify "$out"
+printf '%s\n' "$out"

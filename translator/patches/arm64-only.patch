@@ -1,0 +1,13 @@
+diff --git a/internal/pack/pack.go b/internal/pack/pack.go
+index df89a2d..1884387 100644
+--- a/internal/pack/pack.go
++++ b/internal/pack/pack.go
+@@ -114,7 +114,7 @@ func (o *Options) step(name string, done, total int64) {
+ 
+ // OnlyHost reports whether the host ABI is a test one, where the 32-bit folders are left
+ // out so that the runtime is used even on a machine that could run them otherwise.
+-func OnlyHost(hostABI string) bool { return hostABI != "arm64-v8a" }
++func OnlyHost(string) bool { return true }
+ 
+ // DefaultOutput returns the output path for an input: next to it, with -arm32on64 (and
+ // the host ABI, for test builds) before the extension.

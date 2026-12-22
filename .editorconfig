@@ -1,0 +1,29 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{lua,json,jsonc,json5,yml,yaml,toml,md}]
+indent_size = 2
+
+[*.py]
+indent_style = tab
+
+[*.patch]
+trim_trailing_whitespace = false
+
+[*.md]
+trim_trailing_whitespace = false
+
+[{build,install,bin/*,tests/*,translator/no-docker/*}]
+switch_case_indent = true
+binary_next_line = true
+
+[*.sh]
+switch_case_indent = true
+binary_next_line = true

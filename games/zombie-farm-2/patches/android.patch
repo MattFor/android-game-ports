@@ -1,0 +1,960 @@
+diff --git a/index.html b/index.html
+index 0fbff4c..3926840 100644
+--- a/index.html
++++ b/index.html
+@@ -123,6 +123,7 @@
+          load bar animates during the bundle download, and exposes window.__ZFBoot
+          for main.ts to report progress / signal ready. External (not inline) so a
+          strict CSP allows it via `script-src 'self'` (see public/boot.js). -->
++    <script src="./native.js"></script>
+     <script src="./boot.js"></script>
+ 
+     <script type="module" src="/src/main.ts"></script>
+diff --git a/public/boot.js b/public/boot.js
+index 62ca3f9..29b7773 100644
+--- a/public/boot.js
++++ b/public/boot.js
+@@ -40,7 +40,7 @@
+   function enterReady() {
+     phase = "ready";
+     clearInterval(cycle);
+-    statusEl.textContent = "Click to Start";
++    statusEl.textContent = matchMedia("(pointer: coarse)").matches ? "Tap to Start" : "Click to Start";
+     statusEl.classList.add("ready");
+   }
+   function dismiss() {
+diff --git a/public/native.js b/public/native.js
+new file mode 100644
+index 0000000..62dea8f
+--- /dev/null
++++ b/public/native.js
+@@ -0,0 +1,47 @@
++// Android app only: keeps a copy of localStorage in a file of the app, because a
++// WebView writes localStorage late and can lose it. Runs before every other script,
++// so a restored farm is in place when the game first reads its storage.
++(function () {
++  var shell = window.ZFNative;
++  if (!shell) return;
++  var SEQ = "zf-android.mirror-seq", FARM = "zf2r.local.save.v1::";
++  var store = window.localStorage;
++
++  function read(previous) {
++    try { return JSON.parse(shell.readSave(previous)); } catch (e) { return null; }
++  }
++  var current = read(false);
++  var mirror = current || read(true);
++  // The copy counts its own writes. A higher number than the one in localStorage
++  // means that localStorage was lost, or that it missed the last writes.
++  if (mirror && Number(mirror[SEQ]) > Number(store.getItem(SEQ) || 0)) {
++    store.clear();
++    for (var key in mirror) store.setItem(key, mirror[key]);
++    console.info("[native] farm restored from the app's copy");
++  }
++
++  var seq = Number(store.getItem(SEQ) || 0);
++  // Keep the copy of the last session beside the new one, unless it is unreadable.
++  var keepPrevious = current !== null;
++  var last = "";
++  function save() {
++    var all = {}, farm = false;
++    for (var i = 0; i < store.length; i++) {
++      var k = store.key(i);
++      if (k === SEQ) continue;
++      all[k] = store.getItem(k);
++      if (k.indexOf(FARM) === 0) farm = true;
++    }
++    var text = JSON.stringify(all);
++    if (!farm || text === last) return; // never replace a farm with an empty store
++    all[SEQ] = String(seq + 1);
++    if (!shell.writeSave(JSON.stringify(all), keepPrevious)) return;
++    seq++;
++    keepPrevious = false;
++    last = text;
++    store.setItem(SEQ, String(seq));
++  }
++  // The event reaches window after document, so the game has already saved.
++  window.addEventListener("visibilitychange", function () { if (document.hidden) save(); });
++  setInterval(save, 30000);
++})();
+diff --git a/src/GameState.ts b/src/GameState.ts
+index fa1b6bc..686af33 100644
+--- a/src/GameState.ts
++++ b/src/GameState.ts
+@@ -916,6 +916,12 @@ export class GameState {
+     this.emit();
+   }
+ 
++  /** The Local Farm player's own name (Settings → Name). */
++  rename(name: string) {
++    this.name = name;
++    this.emit();
++  }
++
+   // Overwrite the persisted progression fields (used when loading a save) and
+   // notify listeners once.
+   apply(p: {
+diff --git a/src/game/camera.ts b/src/game/camera.ts
+index b8e3a8c..357acd3 100644
+--- a/src/game/camera.ts
++++ b/src/game/camera.ts
+@@ -263,6 +263,19 @@ export function createCamera(deps: CameraDeps) {
+     clampCamera();
+   };
+   recenter();
++  let viewW = deps.app.screen.width;
++  let viewH = deps.app.screen.height;
++  /** After a rotation, a new window size or the keyboard: show the same place again. */
++  const keepView = () => {
++    const x = deps.world.position.x - viewW / 2;
++    const y = deps.world.position.y - viewH / 2;
++    viewW = deps.app.screen.width;
++    viewH = deps.app.screen.height;
++    recenter();
++    deps.world.position.x += x;
++    deps.world.position.y += y;
++    clampCamera();
++  };
+ 
+   // Hold WASD to pan the farm camera. Movement is frame-rate independent and
+   // screen-space based, so it feels consistent at every zoom level.
+@@ -296,5 +309,5 @@ export function createCamera(deps: CameraDeps) {
+     clampCamera(); // don't let zoom-out reveal above the sky
+   };
+ 
+-  return { syncWorldToFarm, dressBackdrop, clampCamera, recenter, cameraKeys, zoomAt };
++  return { syncWorldToFarm, dressBackdrop, clampCamera, recenter, keepView, cameraKeys, zoomAt };
+ }
+diff --git a/src/game/pointerInput.ts b/src/game/pointerInput.ts
+index 30bc98c..0b22536 100644
+--- a/src/game/pointerInput.ts
++++ b/src/game/pointerInput.ts
+@@ -13,7 +13,7 @@ import { AudioManager } from "../audio";
+ import { SaveManager } from "../save/SaveManager";
+ import { EconomyClient } from "../net/economy";
+ import { TutorialController } from "../tutorial/TutorialController";
+-import { captureTouchPointer, gestureMoved, isDeferredTouchMode, isOutsideFarmPanGesture, isTouchPointer, isSelectTapGesture, plotOwnsObjectTap, shouldRecoverTouchPointerUp } from "../touchInput";
++import { captureTouchPointer, dropsOnTouchRelease, gestureMoved, isDeferredTouchMode, isOutsideFarmPanGesture, isTouchPointer, isSelectTapGesture, plotOwnsObjectTap, shouldRecoverTouchPointerUp } from "../touchInput";
+ import { sampleStrokeSegment, type HarvestTarget } from "../harvestStroke";
+ import type { CancelTarget } from "../cancelStroke";
+ import type { ZombieUnit } from "../zombie/ZombieUnit";
+@@ -269,7 +269,13 @@ export function createPointerInput(deps: PointerInputDeps) {
+         deps.pressMaxDistance,
+         Math.hypot(e.global.x - deps.pressStart.x, e.global.y - deps.pressStart.y),
+       );
++      const wasMoved = deps.moved;
+       if (!deps.moved) deps.moved = gestureMoved(deps.pressStart.x, deps.pressStart.y, e.global.x, e.global.y, deps.pressPointerType);
++      if (deps.moved && !deps.temporaryPanGesture && dropsOnTouchRelease(deps.pressPointerType, deps.hud.mode)) {
++        // A Move drag that starts on something picks it up first.
++        if (!wasMoved && !deps.carrying && !deps.carryingPlot) editTapAt(deps.pressStart);
++        deps.last.copyFrom(e.global); // where the finger lifts: the recovered pointer-up does not know it
++      }
+       if (deps.moved) deps.cancelZombieLongPress();
+       if (deps.moved && !deps.harvestStrokeActive && deps.harvestStrokeCandidate && deps.hud.mode === "walk" &&
+           !deps.temporaryPanGesture) deps.beginHarvestStroke(e.global.x, e.global.y);
+@@ -455,7 +461,13 @@ export function createPointerInput(deps: PointerInputDeps) {
+     deps.hoveredCrop = null;
+     deps.hud.showCropHover(null);
+   });
++  const editTapAt = (at: Point) => {
++    const { col, row, wx, wy } = deps.tileAt({ global: at } as FederatedPointerEvent);
++    if (!deps.tutorial.active || deps.tutorial.allowsTile(col, row)) deps.performEditTap(deps.hud.mode, col, row, wx, wy);
++  };
+   const endDrag = (e: FederatedPointerEvent) => {
++    if (deps.dragging && deps.moved && dropsOnTouchRelease(deps.pressPointerType, deps.hud.mode) &&
++        (deps.carrying || deps.carryingPlot)) editTapAt(deps.last);
+     const selectTap = deps.hud.mode === "walk" &&
+       isSelectTapGesture(deps.pressPointerType, deps.moved, deps.pressMaxDistance);
+     if (deps.dragging && (!deps.moved || selectTap)) {
+diff --git a/src/game/profileHooks.ts b/src/game/profileHooks.ts
+index 40c6ec9..a172a25 100644
+--- a/src/game/profileHooks.ts
++++ b/src/game/profileHooks.ts
+@@ -6,6 +6,7 @@ import * as profiles from "../save/profiles";
+ import { EconomyClient } from "../net/economy";
+ import { checkForUpdate } from "../pwa";
+ import { setPreferredPlayMode, type PlayMode } from "../playMode";
++import { nativeShell } from "../nativeShell";
+ 
+ /** Everything this module reads from main()'s scope. Getters, so values are read live;
+  *  the writable ones are variables main() still owns and this module assigns. */
+@@ -69,7 +70,7 @@ export function createProfileHooks(deps: ProfileHooksDeps) {
+       return;
+     }
+     deps.downloadSaveFile(raw, "local");
+-    deps.hud.showToast("Local Farm backup exported.");
++    if (!nativeShell) deps.hud.showToast("Local Farm backup exported."); // the app reports it itself
+   } : () => { void exportOnlineFarm(); };
+   deps.hud.onImportLocal = deps.playMode === "local" ? (raw) => {
+     if (!deps.saveManager.importLocal(raw)) return false;
+diff --git a/src/game/socialHooks.ts b/src/game/socialHooks.ts
+index 65b51cc..ba203fe 100644
+--- a/src/game/socialHooks.ts
++++ b/src/game/socialHooks.ts
+@@ -41,6 +41,8 @@ export function createSocialHooks(deps: SocialHooksDeps) {
+   deps.hud.onlineAvailable = () => deps.playMode === "online" && auth.isOnlineAvailable();
+   deps.hud.socialOnline = () => deps.onlineFarm && auth.isSignedIn();
+   deps.hud.myAccount = () => {
++    // A Local Farm has no account; its player's name travels in the save itself.
++    if (deps.playMode === "local") return { name: deps.state.name, friendCode: "" };
+     const s = api.getSession();
+     return s ? { name: api.displayName(s), friendCode: s.friendCode } : null;
+   };
+@@ -95,6 +97,11 @@ export function createSocialHooks(deps: SocialHooksDeps) {
+     return null;
+   };
+   deps.hud.onSetUsername = async (name) => {
++    if (deps.playMode === "local") {
++      deps.state.rename(name);
++      deps.saveManager.flushCritical();
++      return null;
++    }
+     try {
+       await api.setUsername(name);
+       deps.hud.refreshAccount();
+diff --git a/src/main.ts b/src/main.ts
+index d8cb188..d994484 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -53,6 +53,7 @@ import { DR_GROUNDHOG, epicBossById } from "./epicBoss/catalog";
+ import { EpicBossManager } from "./epicBoss/EpicBossManager";
+ import { harvestDropsEpicBossToken } from "./epicBoss/favoriteCrops";
+ import { offerFullscreenPrompt } from "./ui/panels/fullscreenPrompt";
++import { nativeShell } from "./nativeShell";
+ import {
+   choosePlayMode, getPreferredPlayMode, setPreferredPlayMode, showOnlineUnavailable,
+   showLocalUnavailable, usesOnlineGameplay, type PlayMode,
+@@ -103,10 +104,12 @@ const boot = (window as unknown as {
+ // Local Farm's Import reads one, so an export never travels back online. Module scope
+ // because the closedown export screen runs long before the Settings wiring exists.
+ function downloadSaveFile(raw: string, name: string): void {
++  const fileName = `zombie-farm-${name}-${new Date().toISOString().slice(0, 10)}.json`;
++  if (nativeShell) return nativeShell.exportSave(raw, fileName);
+   const url = URL.createObjectURL(new Blob([raw], { type: "application/json" }));
+   const link = document.createElement("a");
+   link.href = url;
+-  link.download = `zombie-farm-${name}-${new Date().toISOString().slice(0, 10)}.json`;
++  link.download = fileName;
+   link.click();
+   URL.revokeObjectURL(url);
+ }
+@@ -182,17 +185,21 @@ async function main() {
+     background: "#67bb4e",
+     resizeTo: window,
+     antialias: false,
+-    resolution: Math.min(window.devicePixelRatio || 1, 2),
++    resolution: Math.min(window.devicePixelRatio || 1, nativeShell ? 4 : 2),
+     autoDensity: true,
+   });
+   // The game is designed around a 60 Hz cadence; without a cap Pixi redraws the
+   // whole scene at the monitor's refresh rate (165+ Hz on gaming displays), which
+   // saturates the GPU and starves other applications even while the farm idles.
+-  app.ticker.maxFPS = 60;
++  // On a phone the display itself is the cap (0 = none): a cap of 120 on a 120 Hz
++  // panel drops the frames that arrive a fraction early.
++  app.ticker.maxFPS = nativeShell ? 0 : 60;
+   document.getElementById("app")!.appendChild(app.canvas);
+   watchRenderer(app.canvas, app.renderer.name,
+     (app.renderer as { gl?: WebGLRenderingContext | WebGL2RenderingContext }).gl);
+ 
++  // Requests from a worker may not reach the app's own file handler.
++  if (nativeShell) Assets.setPreferences({ preferWorkers: false });
+   const assets = await loadAssets();
+   boot?.progress(0.8); // heaviest step done — art is in
+   const state = new GameState();
+@@ -209,7 +216,10 @@ async function main() {
+   // Give Android/browser Back an in-app dismissal layer. One guard entry keeps the
+   // URL unchanged; if the HUD has nothing to close, the second back continues to
+   // the page that preceded the game instead of trapping the player here.
+-  if (isMobile()) {
++  if (nativeShell) {
++    // The app calls this on Back; false means that nothing was open.
++    (window as unknown as { __zfBack?: () => boolean }).__zfBack = () => hud.handleMobileBack();
++  } else if (isMobile()) {
+     const armMobileBack = () => history.pushState(
+       { ...(history.state ?? {}), zfMobileBackGuard: true }, "", location.href
+     );
+@@ -502,7 +512,7 @@ async function main() {
+   });
+ 
+   // camera.ts: zoom, backdrop fitting, clamping, keyboard panning and wheel zoom.
+-  const { syncWorldToFarm, dressBackdrop, clampCamera, recenter, cameraKeys, zoomAt } = createCamera({
++  const { syncWorldToFarm, dressBackdrop, clampCamera, recenter, keepView, cameraKeys, zoomAt } = createCamera({
+     get BG_GAP_TILES() { return BG_GAP_TILES; },
+     get app() { return app; },
+     get assets() { return assets; },
+@@ -1248,6 +1258,17 @@ async function main() {
+ 
+   // Live battle scene — the ONLY way a raid is played out (no instant/auto-resolve in
+   // the game; `raids.start` remains only for the `ZF.runRaid` dev hook + headless tests).
++  // Android can take the graphics from an app in the background. Labels and the farmer do
++  // not come back with them: start again from the save, after a fight that is going on.
++  if (nativeShell) app.canvas.addEventListener("webglcontextrestored", () => {
++    const wait = setInterval(() => {
++      if (raidActive) return;
++      clearInterval(wait);
++      saveManager.flushCritical();
++      location.reload();
++    }, 500);
++  });
++
+   // `raidActive` gates farm input synchronously (the scene loads its textures async);
+   // `raidScene` is the running scene once ready.
+   let raidScene: RaidScene | null = null;
+@@ -1510,7 +1531,9 @@ async function main() {
+     hud.showCropHover(null);
+   };
+ 
+-  window.addEventListener("resize", recenter);
++  // Not the window's own event: Pixi takes the new size one frame after it, so the
++  // camera would be set for the old screen.
++  app.renderer.on("resize", keepView);
+ 
+   // gameLoop.ts: the per-frame ticker and the hidden-tab catch-up.
+   createGameLoop({
+diff --git a/src/native.test.ts b/src/native.test.ts
+new file mode 100644
+index 0000000..56cce3d
+--- /dev/null
++++ b/src/native.test.ts
+@@ -0,0 +1,64 @@
++// @ts-ignore - node types are test-environment only, as in clipData.test.ts
++import { readFileSync } from "node:fs";
++import { expect, it } from "vitest";
++
++const SCRIPT = readFileSync("public/native.js", "utf8");
++const FARM = "zf2r.local.save.v1::p1", SEQ = "zf-android.mirror-seq";
++
++/** Start the page once: `files` is what the app has on disk, `stored` is localStorage. */
++function start(files: { current: string; previous: string }, stored: Record<string, string>) {
++  const map = new Map(Object.entries(stored));
++  const localStorage = {
++    get length() { return map.size; },
++    key: (i: number) => [...map.keys()][i] ?? null,
++    getItem: (k: string) => map.get(k) ?? null,
++    setItem: (k: string, v: string) => void map.set(k, String(v)),
++    clear: () => map.clear(),
++  };
++  let hide = () => {};
++  const window = {
++    localStorage,
++    addEventListener: (_: string, run: () => void) => { hide = run; },
++    ZFNative: {
++      readSave: (old: boolean) => (old ? files.previous : files.current),
++      writeSave: (text: string, keepOld: boolean) => {
++        if (keepOld) files.previous = files.current;
++        files.current = text;
++        return true;
++      },
++    },
++  };
++  new Function("window", "document", "setInterval", "console", SCRIPT)(
++    window, { hidden: true }, () => 0, { info() {} });
++  return { map, hide: () => hide() };
++}
++
++it("copies the farm on hide and restores it into an empty store", () => {
++  const files = { current: "", previous: "" };
++  const first = start(files, { [FARM]: "one", other: "x" });
++  first.hide();
++  const second = start(files, {});
++  expect(second.map.get(FARM)).toBe("one");
++  expect(second.map.get("other")).toBe("x");
++});
++
++it("replaces a store that missed the last writes, and keeps one that did not", () => {
++  const files = { current: JSON.stringify({ [FARM]: "new", [SEQ]: "5" }), previous: "" };
++  expect(start(files, { [FARM]: "old", [SEQ]: "4" }).map.get(FARM)).toBe("new");
++  expect(start(files, { [FARM]: "later", [SEQ]: "5" }).map.get(FARM)).toBe("later");
++});
++
++it("never replaces the copy with a store that holds no farm", () => {
++  const files = { current: "", previous: "" };
++  start(files, { other: "x" }).hide();
++  expect(files.current).toBe("");
++});
++
++it("falls back to the previous copy and does not overwrite it with a damaged one", () => {
++  const files = { current: "{damaged", previous: JSON.stringify({ [FARM]: "good", [SEQ]: "3" }) };
++  const page = start(files, {});
++  expect(page.map.get(FARM)).toBe("good");
++  page.hide();
++  expect(JSON.parse(files.previous)[FARM]).toBe("good");
++  expect(JSON.parse(files.current)[SEQ]).toBe("4");
++});
+diff --git a/src/nativeShell.ts b/src/nativeShell.ts
+new file mode 100644
+index 0000000..688f11f
+--- /dev/null
++++ b/src/nativeShell.ts
+@@ -0,0 +1,6 @@
++/** The bridge the Android app injects (android/java/.../MainActivity.java).
++ *  Undefined in a browser, where every caller keeps its ordinary web path. */
++interface NativeShell {
++  exportSave(raw: string, fileName: string): void;
++}
++export const nativeShell = (globalThis as { ZFNative?: NativeShell }).ZFNative;
+diff --git a/src/raid/RaidScene.ts b/src/raid/RaidScene.ts
+index df9b76d..3f81f7b 100644
+--- a/src/raid/RaidScene.ts
++++ b/src/raid/RaidScene.ts
+@@ -197,7 +197,9 @@ export class RaidScene {
+   stunParticles = new ParticleField(starTexture());
+   // Foreground aperture matte: battlefield art stays inside the stage image even
+   // while units, projectiles, and hazards travel beyond any of its four edges.
+-  stageMatte = new Graphics();
++  stageMatte = new Container();
++  /** Blurred stage picture that the matte is cut from; made on the first layout. */
++  surroundTex: Texture | null = null;
+   bashCfg: ParticleConfig | null = null;
+   confettiCfg: ParticleConfig | null = null;
+   smokeCfg: ParticleConfig | null = null; // enemy death poof (source: playDeathEffect → smoke.plist)
+@@ -783,6 +785,7 @@ export class RaidScene {
+ 
+   destroy() {
+     this.container.destroy({ children: true });
++    this.surroundTex?.destroy(true);
+   }
+ 
+   // Forwarders to the code in src/raid/scene/: the few scene steps that something outside
+diff --git a/src/raid/scene/layout.ts b/src/raid/scene/layout.ts
+index bf582a8..9f7944f 100644
+--- a/src/raid/scene/layout.ts
++++ b/src/raid/scene/layout.ts
+@@ -1,6 +1,6 @@
+ // The per-frame layout pass: places and animates every token, bar and overlay from the
+ // sim's state. Split out of RaidScene.ts.
+-import { Sprite, type Texture } from "pixi.js";
++import { BlurFilter, Container, Rectangle, Sprite, Texture } from "pixi.js";
+ import type { RaidScene } from "../RaidScene";
+ import {
+   BOSS_STRUCT_X, BOSS_STRUCT_Y, CHARGE_X, ENEMY_HOLD_X, ENEMY_SPAWN_X, SimUnit, TELEPORT_PX,
+@@ -15,7 +15,7 @@ import { isMobile } from "../../platform";
+ import { readSafeAreaInsets } from "../../safeArea";
+ import { computeRaidHudLayout } from "../raidHudLayout";
+ import {
+-  ALIEN_BOSS_KEY, BOSS_HAND_DX, BOSS_HAND_FY, CENTER_Y, CIRCUS_BOSS_KEY, DEATH_FADE, DESIGN_H,
++  ALIEN_BOSS_KEY, BOSS_HAND_DX, BOSS_HAND_FY, CENTER_Y, CIRCUS_BOSS_KEY, DEATH_FADE, DESIGN_H, DESIGN_W,
+   EPIC_BOSS_EXIT_MS, FUSE_SPARKS, FUSE_SPARK_S, HEAL_POSE_S, LETTERBOX_BOT, LETTERBOX_TOP,
+   NINJA_BOSS_KEY, PLAYER_STAGING_NUDGE_FX, STUN_PRIMED, UFO_HOVER_HALF_PERIOD_SEC, UFO_HOVER_PX,
+   UNIT_GROUND_NUDGE, parseVec, type Token,
+@@ -152,24 +152,50 @@ function layoutStage(scene: RaidScene, W: number, H: number, r: LayoutFrame["r"]
+     .clear()
+     .rect(0, 0, W, r.groundY).fill(LETTERBOX_TOP)
+     .rect(0, r.groundY, W, Math.max(0, H - r.groundY)).fill(LETTERBOX_BOT);
+-  // Repeat the backdrop colors in front of the battlefield layers. This makes all
+-  // four letterbox areas behave as an aperture: moving characters, hazards, and
+-  // projectiles cannot leak outside the authored stage image.
++  // Cover the areas around the stage in front of the battlefield layers. This makes all
++  // four of them behave as an aperture: moving characters, hazards, and projectiles
++  // cannot leak outside the authored stage image.
+   const right = r.left + r.w;
+   const bottom = r.top + r.h;
+-  scene.stageMatte.clear();
+-  if (r.left > 0) {
+-    scene.stageMatte
+-      .rect(0, 0, r.left, r.groundY).fill(LETTERBOX_TOP)
+-      .rect(0, r.groundY, r.left, Math.max(0, H - r.groundY)).fill(LETTERBOX_BOT);
+-  }
+-  if (right < W) {
+-    scene.stageMatte
+-      .rect(right, 0, W - right, r.groundY).fill(LETTERBOX_TOP)
+-      .rect(right, r.groundY, W - right, Math.max(0, H - r.groundY)).fill(LETTERBOX_BOT);
+-  }
+-  if (r.top > 0) scene.stageMatte.rect(r.left, 0, r.w, r.top).fill(LETTERBOX_TOP);
+-  if (bottom < H) scene.stageMatte.rect(r.left, bottom, r.w, H - bottom).fill(LETTERBOX_BOT);
++  for (const old of scene.stageMatte.removeChildren()) old.destroy({ texture: true });
++  scene.surroundTex ??= surroundTexture(scene);
++  const { source } = scene.surroundTex;
++  const cover = Math.max(W / DESIGN_W, H / DESIGN_H);
++  for (const [x, y, w, h] of [
++    [0, 0, r.left, H], [right, 0, W - right, H],
++    [r.left, 0, r.w, r.top], [r.left, bottom, r.w, H - bottom],
++  ]) {
++    if (w < 0.5 || h < 0.5) continue;
++    const frame = new Rectangle(
++      (x - W / 2) / cover + DESIGN_W / 2, (y - H / 2) / cover + DESIGN_H / 2, w / cover, h / cover
++    );
++    const strip = new Sprite(new Texture({ source, frame }));
++    strip.position.set(x, y);
++    strip.scale.set(cover);
++    scene.stageMatte.addChild(strip);
++  }
++}
++
++/** The stage's own picture, blurred and darkened, for the areas around the stage. */
++function surroundTexture(scene: RaidScene): Texture {
++  const art = new Container();
++  // A little larger than the frame, so that the blur does not pull in its empty edge.
++  art.scale.set(1.1);
++  art.position.set(-0.05 * DESIGN_W, -0.05 * DESIGN_H);
++  for (const { sp, asset } of [...scene.stageLayers].sort((p, q) => p.asset.z - q.asset.z)) {
++    const [px, py] = parseVec(asset.position);
++    const copy = new Sprite({ texture: sp.texture, tint: 0x8c8c8c });
++    copy.anchor.copyFrom(sp.anchor);
++    copy.position.set(px, DESIGN_H - py);
++    art.addChild(copy);
++  }
++  art.filters = [new BlurFilter({ strength: 10, quality: 4 })];
++  const target = new Container({ children: [art] });
++  const texture = scene.app.renderer.generateTexture({
++    target, frame: new Rectangle(0, 0, DESIGN_W, DESIGN_H), resolution: 1, clearColor: LETTERBOX_BOT,
++  });
++  target.destroy({ children: true });
++  return texture;
+ }
+ 
+ /** Everything one unit's token does this frame. */
+diff --git a/src/touchInput.test.ts b/src/touchInput.test.ts
+index f514498..2273bff 100644
+--- a/src/touchInput.test.ts
++++ b/src/touchInput.test.ts
+@@ -1,6 +1,7 @@
+ import { describe, expect, it } from "vitest";
+ import {
+   captureTouchPointer,
++  dropsOnTouchRelease,
+   gestureMoved,
+   isDeferredTouchMode,
+   isOutsideFarmPanGesture,
+@@ -25,6 +26,12 @@ describe("farm touch gesture classification", () => {
+     expect(gestureMoved(100, 100, 100 + TOUCH_TAP_SLOP + 1, 100, "touch")).toBe(true);
+   });
+ 
++  it("sets a dragged object down on lift, only for touch Move", () => {
++    expect(dropsOnTouchRelease("touch", "move")).toBe(true);
++    expect(dropsOnTouchRelease("touch", "place")).toBe(false);
++    expect(dropsOnTouchRelease("mouse", "move")).toBe(false);
++  });
++
+   it("retains the precise desktop mouse threshold", () => {
+     expect(gestureMoved(0, 0, MOUSE_TAP_SLOP, 0, "mouse")).toBe(false);
+     expect(gestureMoved(0, 0, MOUSE_TAP_SLOP + 1, 0, "mouse")).toBe(true);
+diff --git a/src/touchInput.ts b/src/touchInput.ts
+index 51e98f4..c009fc1 100644
+--- a/src/touchInput.ts
++++ b/src/touchInput.ts
+@@ -49,6 +49,12 @@ export function isDeferredTouchMode(mode: string): boolean {
+   return DEFERRED_TOUCH_MODES.has(mode);
+ }
+ 
++/** Move shows a ghost under a dragging finger, so lifting the finger sets the object down
++ * there. Place does not: it stays armed after a purchase, and a drag must never buy. */
++export function dropsOnTouchRelease(pointerType: string, mode: string): boolean {
++  return isTouchPointer(pointerType) && mode === "move";
++}
++
+ /** Plant/plow drags normally paint farm actions, but a finger that starts beyond
+  * the farm has no valid target and should retain the camera-pan affordance. */
+ export function isOutsideFarmPanGesture(
+diff --git a/src/tutorial/TutorialController.ts b/src/tutorial/TutorialController.ts
+index efe3423..ac09a01 100644
+--- a/src/tutorial/TutorialController.ts
++++ b/src/tutorial/TutorialController.ts
+@@ -34,8 +34,10 @@ const SIDE_BUTTONS = ["Zombies", "Boosts", "Storage", "Market", "Social", "Guide
+ const TAP_MAX_MS = 500;
+ const TAP_MAX_MOVE_PX = 10;
+ /** Things a tap on must not also advance Tim: the skip button, his own bubble (which
+- *  advances itself) and the popups a beat can trigger (Quest Complete, Level Up, ...). */
+-const TAP_IGNORED = ".tut-skip, .tut-bubble, .qc-bg, .lvl-bg, .game-confirm-bg, .info-bg, .tim-notice-bg";
++ *  advances itself), the popups a beat can trigger (Quest Complete, Level Up, ...), and what
++ *  covers him: the title screen and the panels in hud.css. He must not lose unseen words. */
++const TAP_IGNORED = ".tut-skip, .tut-bubble, .qc-bg, .lvl-bg, .game-confirm-bg, .info-bg, .tim-notice-bg, " +
++  "#boot, .panelbg, .st-bg, .mkt-bg:not(.tut-market)";
+ 
+ const SKIP_LABEL = "Skip tutorial";
+ const SKIP_CONFIRM_LABEL = "Tap again to skip";
+diff --git a/src/ui/hud.css b/src/ui/hud.css
+index 8f24ad2..c632aa5 100644
+--- a/src/ui/hud.css
++++ b/src/ui/hud.css
+@@ -109,6 +109,9 @@
+   background: transparent; cursor: default; pointer-events: auto; -webkit-appearance: none;
+   appearance: none; flex: 0 0 auto; }
+ 
++/* A button's own grey would show in the clear corners of the frame art. */
++:where(#hud button) { background: none; }
++
+ /* left: active quests (dark recessed slots) */
+ #hud .questcol { position: fixed; left: 8px; top: 66px; display: flex;
+   flex-direction: column; gap: 6px; pointer-events: auto; }
+@@ -773,7 +776,7 @@
+ #hud .set-username-status { min-height: 15px; margin: 3px 2px 0; font-size: 12px; color: #cbe6a0; }
+ #hud .set-username-status.error { color: #ffb09f; }
+ #hud .set-version { margin-top: 12px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.15);
+-  color: #b6a986; font: 700 11px system-ui, sans-serif; text-align: center; text-shadow: none; }
++  color: #b6a986; font: 700 11px/1.5 system-ui, sans-serif; text-align: center; text-shadow: none; white-space: pre-line; }
+ #hud .toggle { width: 62px; height: 28px; border-radius: 15px; border: 2px solid #1e1207;
+   background: #5a3a1a; cursor: pointer; position: relative; padding: 0;
+   font: 700 11px system-ui, sans-serif; color: #fff; }
+@@ -783,6 +786,7 @@
+ #hud .toggle.on .knob { left: 36px; }
+ #hud .toggle .txt { position: absolute; top: 6px; width: 26px; text-align: center; text-shadow: 0 1px 1px #000; }
+ #hud .toggle .txt.l { left: 4px; } #hud .toggle .txt.r { right: 4px; }
++#hud .toggle.on .txt.r, #hud .toggle:not(.on) .txt.l { display: none; } /* the word under the knob */
+ #hud .set-row-choice { flex-wrap: wrap; gap: 10px 24px; }
+ #hud .set-choice { display: flex; gap: 6px; }
+ #hud .choice { padding: 6px 12px; border-radius: 13px; border: 2px solid #1e1207;
+@@ -2212,6 +2216,9 @@
+   #hud .nameplate { display: none; }
+   #hud .gear { width: 40px; height: 40px; }
+   #hud .touch-cancel.active { display: block; }
++  /* The label stands beside the cancel button, not on it. */
++  #hud .touch-cancel.active ~ .plant-label { bottom: calc(28px + env(safe-area-inset-bottom, 0px));
++    right: calc(148px + env(safe-area-inset-right, 0px)); }
+ 
+   /* Keep the centered vertical dock compact on touch screens. */
+   #hud .menucol { width: 62px; gap: 4px; }
+@@ -2273,10 +2280,18 @@
+   #hud .st-seltally { flex: 1 0 100%; text-align: center; }
+ }
+ 
++/* A phone held sideways has room for the name again. */
++@media (pointer: coarse) and (orientation: landscape) and (min-width: 760px) {
++  #hud .nameplate { display: block; max-width: 150px; border-width: 8px 12px; font-size: 12px; }
++}
++
+ /* In portrait, the full ONLINE · SYNCED badge crowds the currency bar. Keep its
+    account-menu hit target, but reduce the visible status to a small dot: green
+    when fully synced and blue whenever work may still need to reach the server. */
+ @media (orientation: portrait) and (max-width: 760px) {
++  /* No room between Invade and the cancel button: the label goes above them. */
++  #hud .touch-cancel.active ~ .plant-label { bottom: calc(80px + env(safe-area-inset-bottom, 0px));
++    right: calc(14px + env(safe-area-inset-right, 0px)); }
+   /* Keep the quest rail below the compact top bar and its settings gear. The
+      previous narrow-phone override put it at the bar edge, so button shadows and
+      mobile safe-area rounding could make the first quest card cover the gear. */
+@@ -2609,6 +2624,9 @@
+ /* Raid select and army select carry their own instructions and launch control.
+    Remove Tim once either panel opens so he cannot cover Start Invasion. */
+ #hud .tut-layer.invasion-menu-open .tut-tim { display: none; }
++/* Settings, Guide, Storage and the other panels of the player's own choice: Tim waits until
++   they close. The plant menu and the tutorial's own market keep him: he explains them. */
++#hud:has(.panelbg, .st-bg, .mkt-bg:not(.tut-market)) .tut-tim { display: none; }
+ /* The single element a gating step allows through: raised above the layer with
+    its own stacking context + a pulsing glow ring. */
+ #hud .tut-highlight { position: relative; z-index: 41 !important; pointer-events: auto !important;
+diff --git a/src/ui/hud/topBar.ts b/src/ui/hud/topBar.ts
+index 60031cb..8bff290 100644
+--- a/src/ui/hud/topBar.ts
++++ b/src/ui/hud/topBar.ts
+@@ -5,6 +5,7 @@ import { fitRow, fitTexts } from "../fitText";
+ import { lifeForceProgress } from "../../lifeForce";
+ import { openLifeForce as openLifeForcePanel } from "../panels/lifeForce";
+ import { UI } from "../hudHelpers";
++import { isConfigured } from "../../net/api";
+ 
+ export function chip(_hud: Hud, icon: string): [HTMLElement, HTMLElement] {
+   const c = document.createElement("div");
+@@ -153,6 +154,7 @@ export function buildTopBar(hud: Hud) {
+   hud.playStatusEl.setAttribute("type", "button");
+   hud.playStatusEl.setAttribute("aria-label", "Current farm: Local Farm. Choose Local or Online.");
+   hud.playStatusEl.title = "Choose Local or Online";
++  if (!isConfigured()) hud.playStatusEl.style.display = "none"; // nothing to choose without a server
+   hud.playStatusEl.onclick = () => {
+     if (hud.playMode === "online" && hud.onSyncRequested) hud.onSyncRequested();
+     else hud.openProfiles();
+diff --git a/src/ui/panels/account.ts b/src/ui/panels/account.ts
+index 146e65a..59498bf 100644
+--- a/src/ui/panels/account.ts
++++ b/src/ui/panels/account.ts
+@@ -4,6 +4,7 @@
+ import type { Hud } from "../../hud";
+ import { deleteRefusalCopy } from "../hudHelpers";
+ import { otherPlayMode, playModeDestinationLabel } from "../../playMode";
++import { isConfigured } from "../../net/api";
+ import { openModal } from "../Modal";
+ import { buildAccountBlock, buildDevicesBlock } from "./settings";
+ import { openStats } from "./stats";
+@@ -30,7 +31,9 @@ export function openProfiles(hud: Hud) {
+     // Local Farm has no account or social state.
+     const note = document.createElement("div");
+     note.className = "fr-empty";
+-    note.textContent = "Local Farm is saved on this device. Online Farm has separate progress.";
++    note.textContent = isConfigured()
++      ? "Local Farm is saved on this device. Online Farm has separate progress."
++      : "Local Farm is saved on this device.";
+     panel.append(note);
+   }
+ 
+@@ -56,7 +59,7 @@ export function openProfiles(hud: Hud) {
+     close();
+     hud.onSwitchFarm?.(destination);
+   };
+-  switchActions.appendChild(switchFarm);
++  if (isConfigured()) switchActions.appendChild(switchFarm);
+   panel.appendChild(switchActions);
+ 
+   // Deletion is last, visually separated, and labelled for the farm it will
+diff --git a/src/ui/panels/farmersGuide.ts b/src/ui/panels/farmersGuide.ts
+index dbe017f..a0d6606 100644
+--- a/src/ui/panels/farmersGuide.ts
++++ b/src/ui/panels/farmersGuide.ts
+@@ -1,3 +1,4 @@
++import { isConfigured } from "../../net/api";
+ import { openModal } from "../Modal";
+ 
+ export interface GuidePage {
+@@ -235,6 +236,8 @@ export const FARMERS_GUIDE_PAGES: GuidePage[] = [
+   },
+ ];
+ 
++/** About accounts, friends and browsers: of no use in a build without a server. */
++const ONLINE_PAGES = new Set(["saves", "install", "social", "privacy"]);
+ const GITHUB_URL = "https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged";
+ 
+ function externalLink(label: string, href: string): HTMLAnchorElement {
+@@ -248,6 +251,7 @@ function externalLink(label: string, href: string): HTMLAnchorElement {
+ }
+ 
+ export function openFarmersGuide(host: HTMLElement): void {
++  const pages = FARMERS_GUIDE_PAGES.filter((page) => isConfigured() || !ONLINE_PAGES.has(page.id));
+   const { panel } = openModal({
+     host,
+     bgClass: "guide-bg",
+@@ -290,7 +294,7 @@ export function openFarmersGuide(host: HTMLElement): void {
+   footer.append(position, controls);
+ 
+   let activeIndex = 0;
+-  const navButtons = FARMERS_GUIDE_PAGES.map((page, index) => {
++  const navButtons = pages.map((page, index) => {
+     const button = document.createElement("button");
+     button.className = "guide-nav-button";
+     button.textContent = page.label;
+@@ -301,7 +305,7 @@ export function openFarmersGuide(host: HTMLElement): void {
+ 
+   const render = (index: number) => {
+     activeIndex = index;
+-    const page = FARMERS_GUIDE_PAGES[index];
++    const page = pages[index];
+     article.replaceChildren();
+ 
+     const title = document.createElement("h3");
+@@ -333,13 +337,13 @@ export function openFarmersGuide(host: HTMLElement): void {
+       button.classList.toggle("active", buttonIndex === activeIndex);
+       button.setAttribute("aria-current", buttonIndex === activeIndex ? "page" : "false");
+     });
+-    position.textContent = `${activeIndex + 1} of ${FARMERS_GUIDE_PAGES.length}`;
++    position.textContent = `${activeIndex + 1} of ${pages.length}`;
+     previous.disabled = activeIndex === 0;
+-    next.disabled = activeIndex === FARMERS_GUIDE_PAGES.length - 1;
++    next.disabled = activeIndex === pages.length - 1;
+   };
+ 
+   previous.onclick = () => render(Math.max(0, activeIndex - 1));
+-  next.onclick = () => render(Math.min(FARMERS_GUIDE_PAGES.length - 1, activeIndex + 1));
++  next.onclick = () => render(Math.min(pages.length - 1, activeIndex + 1));
+ 
+   layout.append(nav, article);
+   panel.append(header, layout, footer);
+diff --git a/src/ui/panels/market.ts b/src/ui/panels/market.ts
+index 93b9f68..db2d483 100644
+--- a/src/ui/panels/market.ts
++++ b/src/ui/panels/market.ts
+@@ -92,6 +92,16 @@ export function openMarket(hud: Hud, initialTab?: string) {
+   const pageInfo = document.createElement("span");
+   pageInfo.className = "mkt-pageinfo";
+   pager.append(prevBtn, pageInfo, nextBtn);
++  // A sideways swipe over the cards turns the page.
++  let swipe: Touch | null = null;
++  grid.addEventListener("touchstart", (e) => { swipe = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
++  grid.addEventListener("touchend", (e) => {
++    const end = e.changedTouches[0];
++    if (!swipe || pager.style.display === "none") return;
++    const dx = end.clientX - swipe.clientX;
++    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(end.clientY - swipe.clientY)) (dx < 0 ? nextBtn : prevBtn).click();
++    swipe = null;
++  }, { passive: true });
+ 
+   const SUBTABS: Record<string, string[]> = {
+     Crops: ["Plants", "Zombies"],
+diff --git a/src/ui/panels/settings.ts b/src/ui/panels/settings.ts
+index 39305cf..0d8c8af 100644
+--- a/src/ui/panels/settings.ts
++++ b/src/ui/panels/settings.ts
+@@ -4,7 +4,7 @@
+ // Hud.openProfiles (which stays in the class and calls them here).
+ import type { Hud } from "../../hud";
+ import { openModal } from "../Modal";
+-import { BUILD_ID } from "../../version";
++import { BUILD_ID, EDITION } from "../../version";
+ import { diagnosticsReport, diagnosticsCount, clearDiagnostics } from "../../diagnostics";
+ import {
+   FARM_BACKGROUNDS,
+@@ -18,6 +18,8 @@ import { getUiScale, setUiScale, UI_SCALES } from "../uiScale";
+ import { otherPlayMode, playModeDestinationLabel } from "../../playMode";
+ import { updateCheckMessage, type UpdateCheckResult } from "../../updateCheck";
+ import { usernameRefusalMessage } from "../../net/serviceStatus";
++import { isConfigured } from "../../net/api";
++import { nativeShell } from "../../nativeShell";
+ import {
+   checkShellUpdate,
+   openReleasePage,
+@@ -206,13 +208,14 @@ export function openSettings(hud: Hud): void {
+   // The server remains the source of truth for normalization and validation.
+   const accountBlock: HTMLElement[] = [];
+   const acct = hud.myAccount?.();
+-  if (hud.socialOnline?.() && acct && hud.onSetUsername) {
++  if ((hud.playMode === "local" || hud.socialOnline?.()) && acct && hud.onSetUsername) {
+     const wrap = document.createElement("div");
+     wrap.className = "set-username";
+     const r = document.createElement("div");
+     r.className = "set-row";
+     const label = document.createElement("span");
+-    label.textContent = "Username";
++    const noun = hud.playMode === "local" ? "Name" : "Username";
++    label.textContent = noun;
+     const controls = document.createElement("div");
+     controls.className = "set-username-controls";
+     const input = document.createElement("input");
+@@ -221,7 +224,7 @@ export function openSettings(hud: Hud): void {
+     input.maxLength = 20;
+     input.autocomplete = "off";
+     input.value = acct.name;
+-    input.setAttribute("aria-label", "Username");
++    input.setAttribute("aria-label", noun);
+     const save = document.createElement("button");
+     save.className = "set-username-save";
+     save.textContent = "Save";
+@@ -243,7 +246,7 @@ export function openSettings(hud: Hud): void {
+         return;
+       }
+       input.value = hud.myAccount?.()?.name ?? name;
+-      status.textContent = "Username updated.";
++      status.textContent = `${noun} updated.`;
+     };
+     save.onclick = () => void submit();
+     input.onkeydown = (e) => { if (e.key === "Enter") void submit(); };
+@@ -400,7 +403,7 @@ export function openSettings(hud: Hud): void {
+     actions.append(label, controls);
+     localStorageControls.push(
+       actions,
+-      noteEl("Clearing browser data can remove Local Farm. Export a backup to keep it safe. Import also accepts an Online Farm export."),
++      noteEl(`${nativeShell ? "Uninstalling the app removes" : "Clearing browser data can remove"} Local Farm. Export a backup to keep it safe. Import also accepts an Online Farm export.`),
+     );
+   } else {
+     // Online Farm export: a one-way copy out to a file. There is no Import here —
+@@ -543,16 +546,14 @@ export function openSettings(hud: Hud): void {
+ 
+   const tabContent: Record<SettingsTab, HTMLElement[]> = {
+     game: [
+-      farmMode,
+-      farmModeNote,
++      ...accountBlock,
++      ...(isConfigured() ? [farmMode, farmModeNote] : []),
+       settingRow("Insta-Harvest Zombies", getInstaHarvestZombies(), setInstaHarvestZombies),
+       noteEl("Off, Insta-Harvest picks your crops and fruit trees but leaves ripe zombies in the ground for you to harvest by hand."),
+       ...localStorageControls,
+-      ...accountBlock,
+       diagnostics,
+       noteEl("Copies this build's id, your browser, a short list of what the game has just been doing, and any recorded errors. No save data, no account details, nothing you have typed. Nothing is sent anywhere — paste it into a bug report."),
+-      updates,
+-      updatesNote,
++      ...(isConfigured() || shell ? [updates, updatesNote] : []),
+       ...(hud.onOpenAnnouncements ? [announcements] : []),
+     ],
+     audio: [
+@@ -572,10 +573,9 @@ export function openSettings(hud: Hud): void {
+     display: [
+       settingChoiceRow("UI Scale", UI_SCALES, getUiScale(), setUiScale),
+       noteEl("Makes the menus, buttons and panels bigger. The farm itself keeps its own zoom."),
+-      fullscreenRow,
+-      noteEl(canFullscreen
++      ...(nativeShell ? [] : [fullscreenRow, noteEl(canFullscreen
+         ? "Press F to toggle fullscreen. Escape also exits."
+-        : "This browser doesn't support app-controlled fullscreen."),
++        : "This browser doesn't support app-controlled fullscreen.")]),
+       ...ambienceBlock,
+       ...bgBlock,
+       ...appearanceBlock,
+@@ -603,7 +603,9 @@ export function openSettings(hud: Hud): void {
+ 
+   const version = document.createElement("div");
+   version.className = "set-version";
+-  version.textContent = `Version ${BUILD_ID}`;
++  version.textContent = EDITION
++    ? `Zombie Farm 2 Reforged ${BUILD_ID} by DoctorNerd and contributors\n${EDITION}`
++    : `Version ${BUILD_ID}`;
+   panel.append(version);
+ }
+ 
+diff --git a/src/version.ts b/src/version.ts
+index 5089b51..7b701b1 100644
+--- a/src/version.ts
++++ b/src/version.ts
+@@ -9,6 +9,10 @@ export const APP_VERSION = packageJson.version.replace(/\.0$/, "");
+  *  build in a crash report. */
+ export const BUILD_SHA = typeof __BUILD_SHA__ === "string" ? __BUILD_SHA__ : "dev";
+ 
++/** Release of the Android edition, from the build argument EDITION_VERSION; empty in other builds. */
++export const EDITION = typeof __EDITION_VERSION__ === "string" && __EDITION_VERSION__
++  ? `MattFor Edition v${__EDITION_VERSION__}` : "";
++
+ /** Version string for diagnostics and support: "0.1 (a1b2c3d)". */
+ export const BUILD_ID = `${APP_VERSION} (${BUILD_SHA})`;
+ 
+diff --git a/src/vite-env.d.ts b/src/vite-env.d.ts
+index de87428..1b6f813 100644
+--- a/src/vite-env.d.ts
++++ b/src/vite-env.d.ts
+@@ -16,3 +16,4 @@ interface ImportMeta {
+ /** Short commit SHA of this build, injected by vite.config.ts `define`.
+  *  "dev" for local builds. Surfaced in diagnostics reports. */
+ declare const __BUILD_SHA__: string;
++declare const __EDITION_VERSION__: string;
+diff --git a/vite.config.ts b/vite.config.ts
+index 082c145..b2b6c09 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -15,7 +15,19 @@ import { VitePWA } from "vite-plugin-pwa";
+  *  'unsafe-inline' (the app and GIS inject <style>/inline styles — low risk). */
+ function cspPlugin(apiUrl: string): Plugin {
+   const api = apiUrl?.replace(/\/$/, "") ?? "";
+-  const csp = [
++  // Without a server there is no sign-in either, so the page may reach nothing but itself.
++  const csp = (!api ? [
++    `default-src 'self'`,
++    `base-uri 'self'`,
++    `object-src 'none'`,
++    `style-src 'self' 'unsafe-inline'`,
++    `img-src 'self' data: blob:`,
++    `font-src 'self' data:`,
++    `connect-src 'self' data: blob:`,
++    `frame-src 'none'`,
++    `worker-src 'self' blob:`,
++    `form-action 'self'`,
++  ] : [
+     `default-src 'self'`,
+     `base-uri 'self'`,
+     `object-src 'none'`,
+@@ -36,7 +48,7 @@ function cspPlugin(apiUrl: string): Plugin {
+     `frame-src https://accounts.google.com`,
+     `worker-src 'self' blob:`,
+     `form-action 'self'`,
+-  ].join("; ");
++  ]).join("; ");
+   return {
+     name: "inject-csp",
+     apply: "build",
+@@ -114,12 +126,13 @@ export default defineConfig(({ mode }) => {
+     // names the exact bundle. Falls back to "dev" for local builds.
+     define: {
+       __BUILD_SHA__: JSON.stringify((process.env.GITHUB_SHA ?? "dev").slice(0, 7)),
++      __EDITION_VERSION__: JSON.stringify(process.env.EDITION_VERSION ?? ""),
+     },
+     build: {
+       // Diagnostics are close to useless against minified frames ("t is not a function
+       // at a.qX"). The repo is public, so shipping maps costs nothing but bytes, and
+       // they are only fetched when devtools is open.
+-      sourcemap: true,
++      sourcemap: !process.env.ZF_ANDROID,
+     },
+     plugins: [
+       captureEndpointPlugin(),
+@@ -130,6 +143,7 @@ export default defineConfig(({ mode }) => {
+       // we precache only the app shell (JS/CSS/HTML + boot + icons + boot art) and
+       // runtime cache-first the big art/audio so each asset caches on first view.
+       VitePWA({
++        disable: !!process.env.ZF_ANDROID, // the app serves its own files; a worker would bypass it
+         registerType: "prompt", // show a "new version" toast; never auto-reload (bad mid-raid)
+         injectRegister: false, // we register manually in src/pwa.ts — the CSP forbids inline scripts
+         manifest: false, // we already ship public/manifest.webmanifest + <head> tags

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No appCategory="game": Android 15 and later hold a declared game at 60 Hz unless it asks for more itself, and a WebView does not. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.playforge.zombiefarm2">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Zombie Farm 2"
+        android:theme="@style/Game">
+
+        <meta-data android:name="android.webkit.WebView.MetricsOptOut" android:value="true" />
+        <meta-data android:name="android.webkit.WebView.EnableSafeBrowsing" android:value="false" />
+        <!-- files/farm.json holds the whole save. The WebView's own store (Default) may be half written while the
+             game runs; a restore clears it, and the game then starts from farm.json. The rest are caches and logs. -->
+        <meta-data android:name="port.saves.skip" android:value="data/app_webview/Default,data/app_webview/GrShaderCache,data/app_webview/GraphiteDawnCache,data/app_webview/ShaderCache,data/app_webview/BrowserMetrics,data/app_webview/BrowserMetrics-spare.pma,data/app_webview/Crashpad" />
+        <!-- KIT -->
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboard|keyboardHidden|navigation|uiMode|fontScale|locale|layoutDirection|colorMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="fullUser"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

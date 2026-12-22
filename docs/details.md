@@ -1,0 +1,79 @@
+# Details
+
+## What each game needs
+
+`./build GAME INPUT` stops when `INPUT` is a different file or lacks the right commit.
+
+| Game                         | `INPUT`                                                                                            | Also needs              | Android |
+|------------------------------|----------------------------------------------------------------------------------------------------|-------------------------|---------|
+| `pixel-mall`                 | APK of version 2.2, `com.animoca.pixelmall`                                                        | Apktool, ImageMagick    | 8       |
+| `sky-gamblers-rise-of-glory` | APK of version 1.0.0, GameStick edition, `com.namcobandaigames.gamestick.riseofglory`              | Apktool, translator     | 8       |
+| `zombie-farm-2`              | a clone of [Zombie Farm 2 Reforged](https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged) | Node.js 20, ImageMagick | 13      |
+
+The SHA-256 of each APK is in `games/GAME/game.sh`.
+
+`./build translator` makes the translator once, in `work/translator`. It needs Docker and Go. It downloads the Android NDK r25c, the system libraries of Android 6 and its own sources, some hundred megabytes in all.
+
+## Options
+
+| Variable          | Default                | Use                                               |
+|-------------------|------------------------|---------------------------------------------------|
+| `ANDROID_HOME`    | none                   | the Android SDK                                   |
+| `APKTOOL`         | none                   | the Apktool jar                                   |
+| `WORK`            | `work/` in this folder | the build folder; the translator takes about 3 GB |
+| `KEYSTORE`        | made on first use      | the signing key; `none` leaves the APK unsigned   |
+| `KEY_ALIAS`       | `port`                 | the name of the key in the keystore               |
+| `KEY_PASS_FILE`   | none                   | a file with the password of your keystore         |
+| `EDITION_VERSION` | newest release         | the version after `MattFor Edition` in the game   |
+
+The key is in `~/.local/share/android-game-ports/key.jks`. Keep it: Android installs an update only when it has the same signature. Without the key you must remove the app, and that deletes its progress. An original copy has the signature of its publisher, so remove it before the first installation.
+
+The builds run code of other projects. To run one in a sandbox, make this folder and `INPUT` visible there and set `KEYSTORE=none`. Then sign the APK outside with `apksigner`. In a throwaway sandbox without Docker, `NO_DOCKER=1 ./build translator` runs the same steps in place. It makes links in `/`, so do not use it on your own system.
+
+## What the recipes change
+
+All games:
+
+- The picture goes to the edges of a tall screen, also beside the camera.
+- Advertising, statistics and push services are gone.
+- An info page or a menu of the game shows `MattFor Edition` and its version.
+- The save backup is on the icon. A backup is one ZIP file.
+
+**Pixel Mall.** The game is pure Java, so it needs no translator. The store gives an item at once. When you leave the app, the game saves the running day. The sound effects also play the first time.
+
+**Sky Gamblers: Rise of Glory.** This edition is the full version. The store gives an item at once. The buttons for the closed server are gone, and play over Wi-Fi stays. The menu scene and the market fill a wide screen.
+
+**Zombie Farm 2.** The original is an iOS game. The app shows the Reforged remake with no network permission. It keeps a second copy of the farm outside the browser storage.
+
+## Save backup
+
+On the phone, hold the icon of the game and tap **Back up save** or **Restore save**. Over a cable or wireless debugging, `game-saves` does the same for all games:
+
+```sh
+game-saves                       # the games on the phone and their newest backup
+game-saves backup                # back up every game
+game-saves restore pixel-mall    # put back the newest backup
+game-saves reset pixel-mall      # back up, then start as new
+```
+
+`game-saves` writes to `~/games/save-backups`. The variable `GAME_SAVES` or the first line of `~/.config/game-saves` sets a different folder.
+
+`save-kit/` is the part inside the games. To add it to an app, compile `save-kit/java` into it and put `save-kit/manifest.xml` inside `<application>`, with the package name in place of `PACKAGE`. `save-kit/build.sh OUT_DIR` makes a finished `save-kit.dex` and a small test app.
+
+## Add a game
+
+Make a folder `games/NAME` with a `game.sh`:
+
+- `INPUT` says in words what the user must have. `INPUT_SHA256` is the hash of that APK, or `INPUT_COMMIT` the commit of a source clone.
+- With a script `steps.sh WORK`, the game has its own build. It reads `WORK/input.apk` or `WORK/input/` and writes `WORK/unsigned.apk`.
+- Without one, `translator/pack.sh` builds a 32-bit game. It runs `patch.py`, and `assets.py` when it is there, with the functions of `translator/port.py`. Then it adds the Java code in `java/` and the C code in `jni/`.
+
+## Licences
+
+| Part                                                   | Licence                                                   |
+|--------------------------------------------------------|-----------------------------------------------------------|
+| everything not named below                             | MIT, [LICENSE](../LICENSE)                                |
+| `translator/patches/`: lines of arm32on64              | MIT, [its notice](../translator/patches/LICENSE)          |
+| `games/zombie-farm-2/patches/`: lines of Reforged code | MIT, [its notice](../games/zombie-farm-2/patches/LICENSE) |
+
+The repository holds no files of a game. Each game, its name, art and sound belong to its owners. The licence of Zombie Farm 2 Reforged covers its code and documents only, not the art and sound of The Playforge.

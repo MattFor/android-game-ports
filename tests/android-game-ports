@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# Checks of build, game-saves, the save kit and the Java of the games. Needs a JDK, git, zip and unzip;
+# the Pixel Mall checks also need the Android SDK in ANDROID_HOME.
+set -euo pipefail
+
+src=$(cd "$(dirname "$0")/.." && pwd)
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+fail() {
+    echo "FAIL: $*" >&2
+    exit 1
+}
+
+# --- build: a copy of it with two small games in place of the real ones
+repo=$tmp/repo
+mkdir -p "$repo"/games/{hash,commit} "$tmp/sdk/build-tools/36.0.0" "$tmp/source" "$tmp/out"
+cp "$src/build" "$repo/"
+printf '## [Unreleased]\n\n## [1.2.0] - today\n\n## [1.0.0] - before\n' >"$repo/CHANGELOG.md"
+echo game >"$tmp/game.apk"
+git -C "$tmp/source" init -q
+echo first >"$tmp/source/a.txt"
+git -C "$tmp/source" add -A
+git -C "$tmp/source" -c user.name=test -c user.email=test@example.com commit -q -m first
+echo local change >"$tmp/source/a.txt"
+printf 'INPUT="game file"\nINPUT_SHA256=%s\n' "$(sha256sum <"$tmp/game.apk" | cut -d' ' -f1)" >"$repo/games/hash/game.sh"
+printf 'INPUT="source clone"\nINPUT_COMMIT=%s\n' "$(git -C "$tmp/source" rev-parse HEAD)" >"$repo/games/commit/game.sh"
+cat >"$repo/games/hash/steps.sh" <<'END'
+#!/bin/sh
+{ cat "$1/input.apk" && echo "$EDITION_VERSION"; } >"$1/unsigned.apk"
+END
+cat >"$repo/games/commit/steps.sh" <<'END'
+#!/bin/sh
+cp "$1/input/a.txt" "$1/unsigned.apk"
+END
+# stands in for apksigner: "sign ... --ks-pass WHERE --out FILE INPUT"
+cat >"$tmp/sdk/build-tools/36.0.0/apksigner" <<'END'
+#!/bin/sh
+[ "$1" = sign ] || exit 0
+while [ $# -gt 2 ]; do
+    case $1 in --ks-pass) pass=$2 ;; --out) out=$2 ;; esac
+    shift
+done
+{ echo "signed $pass" && cat "$2"; } >"$out"
+END
+chmod +x "$tmp/sdk/build-tools/36.0.0/apksigner" "$repo"/games/*/steps.sh
+touch "$tmp/key.jks"
+export ANDROID_HOME_REAL=${ANDROID_HOME:-} ANDROID_HOME=$tmp/sdk WORK=$tmp/work KEYSTORE=none
+unset EDITION_VERSION KEY_ALIAS KEY_PASS_FILE
+build=$repo/build
+
+"$build" -h >/dev/null
+[[ $("$build" | grep -c 'game file\|source clone') == 2 ]] || fail 'the list of games is wrong'
+[[ $("$build" hash "$tmp/game.apk" "$tmp/out/a.apk") == "$tmp/out/a.apk" ]] || fail 'the path of the package is missing'
+[[ $(<"$tmp/out/a.apk") == $'game\n1.2.0' ]] || fail 'wrong package or wrong default version'
+EDITION_VERSION=3.4.5 "$build" hash "$tmp/game.apk" "$tmp/out/a.apk" >/dev/null
+grep -q '3\.4\.5' "$tmp/out/a.apk" || fail 'EDITION_VERSION had no effect'
+"$build" commit "$tmp/source" "$tmp/out/b.apk" >/dev/null
+[[ $(<"$tmp/out/b.apk") == first ]] || fail 'the source is not the pinned commit'
+KEYSTORE=$tmp/key.jks KEY_PASS_FILE=$tmp/pass "$build" hash "$tmp/game.apk" "$tmp/out/c.apk" >/dev/null
+grep -q "signed file:$tmp/pass" "$tmp/out/c.apk" || fail 'the key was not used'
+echo other >"$tmp/other.apk"
+rm "$tmp/out/a.apk"
+for wrong in "hash $tmp/other.apk" "commit $repo" "none $tmp/game.apk" "../games/hash $tmp/game.apk" "hash $tmp/lost.apk"; do
+    # shellcheck disable=SC2086
+    if "$build" $wrong "$tmp/out/a.apk" >/dev/null 2>&1; then fail "took: $wrong"; fi
+done
+if EDITION_VERSION='1"' "$build" hash "$tmp/game.apk" "$tmp/out/a.apk" 2>/dev/null; then fail 'took a wrong EDITION_VERSION'; fi
+if KEYSTORE=$tmp/lost.jks "$build" hash "$tmp/game.apk" "$tmp/out/a.apk" 2>/dev/null; then fail 'took a key that is not there'; fi
+[[ ! -e $tmp/out/a.apk ]] || fail 'wrote a package after an error'
+echo "build ok"
+
+# --- game-saves: a phone with one game, whose save is the file $PHONE
+export PHONE=$tmp/phone.zip LOG=$tmp/adb.log GAME_SAVES=$tmp/saves
+mkdir "$tmp/bin"
+cat >"$tmp/bin/adb" <<'END'
+#!/bin/sh
+echo "$*" >>"$LOG"
+case $* in
+    *'dumpsys package providers'*) echo '  [a.game.saves]:' ;;
+    *'method name'*) echo 'a.game Result: Bundle[{name=small-game}]' ;;
+    *'content read'*) cat "$PHONE" ;;
+    *'content write'*) cat >"$PHONE" ;;
+    *'method restore'*) echo 'Result: Bundle[{restore=ok}]' ;;
+    *'pm clear'*) echo Success ;;
+esac
+END
+chmod +x "$tmp/bin/adb"
+(cd "$tmp" && echo old >save.txt && zip -q old.zip save.txt && echo new >save.txt && zip -q new.zip save.txt)
+saves() { PATH=$tmp/bin:$PATH "$src/bin/game-saves" "$@"; }
+cp "$tmp/new.zip" "$PHONE"
+saves restore small "$tmp/old.zip" >/dev/null
+cmp -s "$PHONE" "$tmp/old.zip" || fail 'the save was not put back'
+cmp -s "$GAME_SAVES"/small-game/*.zip "$tmp/new.zip" || fail 'the replaced save has no backup'
+: >"$LOG"
+echo 'broken' >"$PHONE"
+if saves restore small "$tmp/old.zip" >/dev/null 2>&1; then fail 'restored without a backup of the present save'; fi
+if saves reset small >/dev/null 2>&1; then fail 'reset without a backup'; fi
+if grep -q 'content write\|pm clear' "$LOG"; then fail 'changed the phone without a backup'; fi
+echo "game-saves ok"
+
+# --- Java that needs no Android
+javac -d "$tmp/kit" "$src/save-kit/java/port/saves/SaveArchive.java" "$src"/save-kit/test/*.java
+java -cp "$tmp/kit" port.saves.SaveArchiveTest
+
+if [[ -f $ANDROID_HOME_REAL/platforms/android-36/android.jar ]]; then
+    ANDROID_HOME=$ANDROID_HOME_REAL "$src/games/pixel-mall/test/run.sh"
+else
+    echo "pixel-mall: not checked, ANDROID_HOME has no platform android-36"
+fi
+echo ok

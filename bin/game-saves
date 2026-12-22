@@ -1,0 +1,133 @@
+#!/usr/bin/env bash
+# game-saves: back up and restore the saves of the phone games that contain the save kit, over adb
+set -euo pipefail
+
+usage() {
+    cat <<'U'
+game-saves                       the games on the phone and their newest backup
+game-saves backup [GAME...]      back up these games, or all
+game-saves restore GAME [FILE]   put back FILE or the newest backup; the save on the phone is backed up first
+game-saves reset GAME...         back up, then start the game as new ("all": every game)
+
+GAME is the name from the list, or a part of it. Backups go to $GAME_SAVES (now: DIR),
+one folder for each game. The variable or the first line of ~/.config/game-saves sets the place.
+U
+}
+
+die() {
+    echo "game-saves: $*" >&2; exit 1
+}
+
+config=${XDG_CONFIG_HOME:-$HOME/.config}/game-saves
+[ -n "${GAME_SAVES:-}" ] || { [ -f "$config" ] && read -r GAME_SAVES <"$config"; } || GAME_SAVES=$HOME/games/save-backups
+dir=${GAME_SAVES/#\~\//$HOME/}
+case ${1:-} in -h | --help | help)
+    usage | sed "s|DIR|$dir|"; exit
+    ;;
+esac
+
+adb=$(PATH=$PATH:${ANDROID_HOME:-$HOME/Android/Sdk}/platform-tools:$HOME/applications/android-sdk/platform-tools command -v adb) || die "adb is not installed"
+phone() { "$adb" shell "$@" </dev/null | tr -d '\r'; }
+
+# A server that this command starts also ends with it
+pgrep -x -U "$(id -u)" adb >/dev/null || trap '"$adb" kill-server' EXIT
+for _ in 1 2 3 4 5 6 7 8; do
+    "$adb" get-state >/dev/null 2>&1 && break
+    sleep 1
+done
+"$adb" get-state >/dev/null || die "no phone: connect one, or set ANDROID_SERIAL to choose"
+
+declare -A package=()
+mapfile -t found < <(phone dumpsys package providers | grep -oE '^ +\[[A-Za-z0-9_.]+\.saves\]' | sed -E 's/^ +\[(.*)\.saves\]/\1/' | sort -u)
+# All games at once: each answer takes a second
+while read -r p n; do
+    n=$(sed -n 's/^Result: Bundle\[{name=\([a-z0-9.-]*\)}\]$/\1/p' <<<"$n")
+    package[${n:-$p}]=$p
+done < <([ ${#found[@]} = 0 ] || phone "for p in ${found[*]}; do (r=\$(content call --user 0 --uri content://\$p.saves --method name 2>&1 | grep Result); echo \"\$p \$r\") & done; wait")
+[ ${#package[@]} != 0 ] || die "no game with a save kit on the phone"
+mapfile -t all < <(printf '%s\n' "${!package[@]}" | sort)
+
+find_game() {
+    local hits
+    [ -n "${package[$1]:-}" ] && {
+        echo "$1"; return
+    }
+    mapfile -t hits < <(printf '%s\n' "${all[@]}" | grep -F -- "$1" || true)
+    [ ${#hits[@]} = 1 ] || die "\"$1\" fits ${#hits[@]} games${hits[*]:+: ${hits[*]}}"
+    echo "${hits[0]}"
+}
+
+newest() { [ ! -d "$dir/$1" ] || find "$dir/$1" -maxdepth 1 -name '*.zip' -printf '%f\n' | sort | tail -1; }
+
+backup() {
+    local g=$1 p=${package[$1]} to tmp front
+    # The game writes its save when it goes to the background
+    front=$(phone dumpsys activity activities | grep topResumed || true)
+    if [[ $front == *"$p/"* ]]; then
+        phone input keyevent HOME
+        sleep 2
+    fi
+    mkdir -p "$dir/$g"
+    to=$dir/$g/$g-save-$(date +%Y-%m-%d-%H%M%S).zip
+    tmp=$(mktemp "$dir/$g/.XXXXXX")
+    if ! "$adb" exec-out content read --user 0 --uri "content://$p.saves/save" >"$tmp" </dev/null || ! unzip -tqq "$tmp" >/dev/null 2>&1; then
+        if grep -aqF 'There is no save yet' "$tmp"; then
+            rm -f "$tmp"
+            echo "$g: no save yet"; return 0
+        fi
+        head -c 300 "$tmp" | tr -cd '[:print:]\n' >&2
+        rm -f "$tmp"
+        echo "$g: backup failed" >&2; return 1
+    fi
+    chmod 644 "$tmp"
+    mv "$tmp" "$to"
+    echo "$g: $to"
+}
+
+case ${1:-list} in
+    list) for g in "${all[@]}"; do
+        n=$(newest "$g")
+        printf '%-32s %s\n' "$g" "${n:-no backup}"
+    done ;;
+    backup)
+        shift
+        failed=0
+        games=("${all[@]}")
+        [ $# = 0 ] || [ "$*" = all ] || games=("$@")
+        for a in "${games[@]}"; do
+            g=$(find_game "$a")
+            backup "$g" || failed=1
+        done; exit $failed
+        ;;
+    restore)
+        [ $# -ge 2 ] || {
+            usage >&2; exit 2
+        }
+        g=$(find_game "$2")
+        file=${3:-$dir/$g/$(newest "$g")}
+        [ -f "$file" ] || die "$g has no backup"
+        unzip -tqq "$file" || die "$file is damaged"
+        backup "$g" || die "the present save could not be backed up, so nothing was changed"
+        "$adb" shell content write --user 0 --uri "content://${package[$g]}.saves/save" <"$file"
+        r=$(phone content call --user 0 --uri "content://${package[$g]}.saves" --method restore)
+        [ "$r" = 'Result: Bundle[{restore=ok}]' ] || die "$g: ${r:-no answer}"
+        echo "$g: restored $file"
+        ;;
+    reset)
+        shift
+        [ $# != 0 ] || {
+            usage >&2; exit 2
+        }
+        games=("$@")
+        [ "$*" = all ] && games=("${all[@]}")
+        for a in "${games[@]}"; do
+            g=$(find_game "$a")
+            backup "$g" || die "$g: no backup, so no reset"
+            [ "$(phone pm clear --user 0 "${package[$g]}")" = Success ] || die "$g: reset failed"
+            echo "$g: starts as new"
+        done
+        ;;
+    *)
+        usage >&2; exit 2
+        ;;
+esac

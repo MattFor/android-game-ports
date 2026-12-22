@@ -1,0 +1,19 @@
+#!/bin/sh
+# Stands in for docker in a throwaway sandbox: a mount becomes a link, the command runs in place.
+set -eu
+[ "$1" = run ] || exit 0
+shift
+while [ "$1" != sh ]; do
+    if [ "$1" = -v ]; then
+        from=${2%%:*} to=${2#*:} to=${to%%:*}
+        [ -e "$to" ] || ln -s "$from" "$to"
+        shift
+    elif [ "$1" = -e ]; then
+        # shellcheck disable=SC2163
+        export "$2"
+        shift
+    fi
+    shift
+done
+[ ! -d /r ] || cd /r
+exec "$@"
