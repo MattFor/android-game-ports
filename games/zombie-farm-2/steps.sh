@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # steps.sh WORK: patch and build WORK/input, the pinned Reforged source, and wrap it in an Android app: WORK/unsigned.apk.
-# Needs Node.js 22, ImageMagick, zip, JDK 17 and ANDROID_HOME (platform android-36, build-tools 36.0.0).
+# Needs Node.js 20, ImageMagick, zip, JDK 17 and ANDROID_HOME (platform android-36, build-tools 36.0.0).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 kit=$here/../../save-kit

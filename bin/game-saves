@@ -6,7 +6,7 @@ usage() {
     cat <<'U'
 game-saves                       the games on the phone and their newest backup
 game-saves backup [GAME...]      back up these games, or all
-game-saves restore GAME [FILE]   put back FILE or the newest backup; the save on the phone is backed up first
+game-saves restore GAME [FILE]   put back FILE or the newest backup; the save that it replaces goes to the folder "replaced"
 game-saves reset GAME...         back up, then start the game as new ("all": every game)
 
 GAME is the name from the list, or a part of it. Backups go to $GAME_SAVES (now: DIR),
@@ -39,11 +39,17 @@ done
 
 declare -A package=()
 mapfile -t found < <(phone dumpsys package providers | grep -oE '^ +\[[A-Za-z0-9_.]+\.saves\]' | sed -E 's/^ +\[(.*)\.saves\]/\1/' | sort -u)
-# All games at once: each answer takes a second
-while read -r p n; do
-    n=$(sed -n 's/^Result: Bundle\[{name=\([a-z0-9.-]*\)}\]$/\1/p' <<<"$n")
-    package[${n:-$p}]=$p
-done < <([ ${#found[@]} = 0 ] || phone "for p in ${found[*]}; do (r=\$(content call --user 0 --uri content://\$p.saves --method name 2>&1 | grep Result); echo \"\$p \$r\") & done; wait")
+# All games at once: each answer takes a second. An answer gets lost now and then, so ask those again
+for _ in 1 2 3; do
+    [ ${#found[@]} != 0 ] || break
+    silent=()
+    while read -r p n; do
+        n=$(sed -n 's/^Result: Bundle\[{name=\([a-z0-9.-]*\)}\]$/\1/p' <<<"$n")
+        if [ -n "$n" ]; then package[$n]=$p; else silent+=("$p"); fi
+    done < <(phone "for p in ${found[*]}; do (r=\$(content call --user 0 --uri content://\$p.saves --method name 2>&1 | grep Result); echo \"\$p \$r\") & done; wait")
+    found=("${silent[@]}")
+done
+[ ${#found[@]} = 0 ] || echo "game-saves: no answer from ${found[*]}" >&2
 [ ${#package[@]} != 0 ] || die "no game with a save kit on the phone"
 mapfile -t all < <(printf '%s\n' "${!package[@]}" | sort)
 
@@ -59,17 +65,18 @@ find_game() {
 
 newest() { [ ! -d "$dir/$1" ] || find "$dir/$1" -maxdepth 1 -name '*.zip' -printf '%f\n' | sort | tail -1; }
 
+# backup GAME [SUBFOLDER]: newest() does not look into a subfolder
 backup() {
-    local g=$1 p=${package[$1]} to tmp front
+    local g=$1 p=${package[$1]} into=$dir/$1${2:+/$2} to tmp front
     # The game writes its save when it goes to the background
     front=$(phone dumpsys activity activities | grep topResumed || true)
     if [[ $front == *"$p/"* ]]; then
         phone input keyevent HOME
         sleep 2
     fi
-    mkdir -p "$dir/$g"
-    to=$dir/$g/$g-save-$(date +%Y-%m-%d-%H%M%S).zip
-    tmp=$(mktemp "$dir/$g/.XXXXXX")
+    mkdir -p "$into"
+    to=$into/$g-save-$(date +%Y-%m-%d-%H%M%S).zip
+    tmp=$(mktemp "$into/.XXXXXX")
     if ! "$adb" exec-out content read --user 0 --uri "content://$p.saves/save" >"$tmp" </dev/null || ! unzip -tqq "$tmp" >/dev/null 2>&1; then
         if grep -aqF 'There is no save yet' "$tmp"; then
             rm -f "$tmp"
@@ -93,7 +100,11 @@ case ${1:-list} in
         shift
         failed=0
         games=("${all[@]}")
-        [ $# = 0 ] || [ "$*" = all ] || games=("$@")
+        [ ${#found[@]} = 0 ] || failed=1
+        [ $# = 0 ] || [ "$*" = all ] || {
+            games=("$@")
+            failed=0
+        }
         for a in "${games[@]}"; do
             g=$(find_game "$a")
             backup "$g" || failed=1
@@ -107,7 +118,7 @@ case ${1:-list} in
         file=${3:-$dir/$g/$(newest "$g")}
         [ -f "$file" ] || die "$g has no backup"
         unzip -tqq "$file" || die "$file is damaged"
-        backup "$g" || die "the present save could not be backed up, so nothing was changed"
+        backup "$g" replaced || die "the present save could not be backed up, so nothing was changed"
         "$adb" shell content write --user 0 --uri "content://${package[$g]}.saves/save" <"$file"
         r=$(phone content call --user 0 --uri "content://${package[$g]}.saves" --method restore)
         [ "$r" = 'Result: Bundle[{restore=ok}]' ] || die "$g: ${r:-no answer}"

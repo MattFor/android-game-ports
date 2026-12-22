@@ -5,7 +5,7 @@
 
 Rebuild old Android games from your own copy, so that they run on phones that take only 64-bit apps.
 
-<!-- TODO before the first release: one picture, docs/images/showcase.png -->
+![Four game views: a biplane in Sky Gamblers: Rise of Glory, a farm in Zombie Farm 2, and the title page and the shops of Pixel Mall](docs/images/showcase.png)
 
 | Game                        | Original by                     | How it runs now                        |
 |-----------------------------|---------------------------------|----------------------------------------|

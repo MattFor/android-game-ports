@@ -4,6 +4,7 @@
 # GAME_DIR has game.sh (SETTINGS of the translator) and patch.py, and where the game needs them assets.py, java/,
 # stubs/ (the classes of the game that java/ calls) and jni/ (C code; needs ANDROID_NDK_HOME).
 # Needs ANDROID_HOME (platform android-36, build-tools 36.0.0), JDK 17, Python 3, zip, and APKTOOL (the apktool jar).
+# The assets.py of Sky Gamblers also needs Pillow.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 game=$(cd "$2" && pwd)

@@ -77,7 +77,7 @@ cat >"$tmp/bin/adb" <<'END'
 echo "$*" >>"$LOG"
 case $* in
     *'dumpsys package providers'*) echo '  [a.game.saves]:' ;;
-    *'method name'*) echo 'a.game Result: Bundle[{name=small-game}]' ;;
+    *'method name'*) if [ -e "$PHONE.lost" ]; then rm "$PHONE.lost" && echo 'a.game '; else echo 'a.game Result: Bundle[{name=small-game}]'; fi ;;
     *'content read'*) cat "$PHONE" ;;
     *'content write'*) cat >"$PHONE" ;;
     *'method restore'*) echo 'Result: Bundle[{restore=ok}]' ;;
@@ -90,7 +90,14 @@ saves() { PATH=$tmp/bin:$PATH "$src/bin/game-saves" "$@"; }
 cp "$tmp/new.zip" "$PHONE"
 saves restore small "$tmp/old.zip" >/dev/null
 cmp -s "$PHONE" "$tmp/old.zip" || fail 'the save was not put back'
-cmp -s "$GAME_SAVES"/small-game/*.zip "$tmp/new.zip" || fail 'the replaced save has no backup'
+cmp -s "$GAME_SAVES"/small-game/replaced/*.zip "$tmp/new.zip" || fail 'the replaced save has no backup'
+saves backup small >/dev/null
+cp "$tmp/new.zip" "$PHONE"
+saves restore small >/dev/null
+saves restore small >/dev/null
+cmp -s "$PHONE" "$tmp/old.zip" || fail 'the second restore took the replaced save'
+touch "$PHONE.lost"
+[[ $(saves) == small-game* ]] || fail 'a lost answer was not asked again'
 : >"$LOG"
 echo 'broken' >"$PHONE"
 if saves restore small "$tmp/old.zip" >/dev/null 2>&1; then fail 'restored without a backup of the present save'; fi

@@ -4,11 +4,11 @@
 
 `./build GAME INPUT` stops when `INPUT` is a different file or lacks the right commit.
 
-| Game                         | `INPUT`                                                                                            | Also needs              | Android |
-|------------------------------|----------------------------------------------------------------------------------------------------|-------------------------|---------|
-| `pixel-mall`                 | APK of version 2.2, `com.animoca.pixelmall`                                                        | Apktool, ImageMagick    | 8       |
-| `sky-gamblers-rise-of-glory` | APK of version 1.0.0, GameStick edition, `com.namcobandaigames.gamestick.riseofglory`              | Apktool, translator     | 8       |
-| `zombie-farm-2`              | a clone of [Zombie Farm 2 Reforged](https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged) | Node.js 20, ImageMagick | 13      |
+| Game                         | `INPUT`                                                                                            | Also needs                  | Android |
+|------------------------------|----------------------------------------------------------------------------------------------------|-----------------------------|---------|
+| `pixel-mall`                 | APK of version 2.2, `com.animoca.pixelmall`                                                        | Apktool, ImageMagick        | 8       |
+| `sky-gamblers-rise-of-glory` | APK of version 1.0.0, GameStick edition, `com.namcobandaigames.gamestick.riseofglory`              | Apktool, Pillow, translator | 8       |
+| `zombie-farm-2`              | a clone of [Zombie Farm 2 Reforged](https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged) | Node.js 20, ImageMagick     | 13      |
 
 The SHA-256 of each APK is in `games/GAME/game.sh`.
 
@@ -41,7 +41,7 @@ All games:
 
 **Pixel Mall.** The game is pure Java, so it needs no translator. The store gives an item at once. When you leave the app, the game saves the running day. The sound effects also play the first time.
 
-**Sky Gamblers: Rise of Glory.** This edition is the full version. The store gives an item at once. The buttons for the closed server are gone, and play over Wi-Fi stays. The menu scene and the market fill a wide screen.
+**Sky Gamblers: Rise of Glory.** This edition is the full version. The store gives an item at once. The buttons for the closed server are gone, and play over Wi-Fi stays. The menu scene and the market fill a wide screen. The logo and the menu buttons stand away from the edges.
 
 **Zombie Farm 2.** The original is an iOS game. The app shows the Reforged remake with no network permission. It keeps a second copy of the farm outside the browser storage.
 
@@ -56,7 +56,7 @@ game-saves restore pixel-mall    # put back the newest backup
 game-saves reset pixel-mall      # back up, then start as new
 ```
 
-`game-saves` writes to `~/games/save-backups`. The variable `GAME_SAVES` or the first line of `~/.config/game-saves` sets a different folder.
+A restore first copies the present save to the folder `replaced` beside the backups. `game-saves` writes to `~/games/save-backups`. The variable `GAME_SAVES` or the first line of `~/.config/game-saves` sets a different folder.
 
 `save-kit/` is the part inside the games. To add it to an app, compile `save-kit/java` into it and put `save-kit/manifest.xml` inside `<application>`, with the package name in place of `PACKAGE`. `save-kit/build.sh OUT_DIR` makes a finished `save-kit.dex` and a small test app.
 

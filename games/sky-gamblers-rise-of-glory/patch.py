@@ -128,6 +128,24 @@ for place, old, new in (
 ):
 	poke(LIB, place, old, new)
 
+# Nothing to hit or read at the edge of the screen: the distances are thought for 960x640 and grow with the screen.
+poke(LIB, 0xE5438, "00002041", "00004042")  # MainMenuFrame, the options button: 10 -> 48
+for place in (0xE8D18, 0xE8924, 0xE8AD0, 0xDE868):  # the menu buttons and Back, and Back in the shop: 40 -> 47
+	poke(LIB, place, "00002042", "00003c42")
+for place in (0xE8D20, 0xE8928, 0xE8AD4):  # Back above the lower edge: 16 -> 20
+	poke(LIB, place, "00008041", "0000a041")
+# ControlsDpad::IsPointInside: the pad starts at half of its height, not a quarter: it took the lower pause button.
+poke(LIB, 0x9FDBA, "9b10", "5b10")
+# The logo of the title page: logo.s moves it in, and also lies in GetUpdateInfo.
+poke(
+	LIB,
+	0x11F480,
+	"1c031846",
+	"012966f06f811fb582b06a4601ab26f0f7fb0b4c7c44009a63689a1a52101a3a22eae2722b214b439b129a42c8bf1a4602b002990a440292"
+	"bde81f4026f052b9107e1300",
+)
+poke(LIB, 0xE896A, "5cf0fbfe", "36f089fd")  # MenuFrame::Draw: bl PaintFrame -> bl logo
+
 # The two haze layers of the menu scene: how far apart their copies are, times three (assets.py has the reason).
 poke(LIB, 0x107F08, "4e62c041", "ba499042")
 poke(LIB, 0x107F10, "34119041", "ce195842")
@@ -165,4 +183,4 @@ add_to_application('<uses-library android:name="org.apache.http.legacy" android:
 fill_screen(refresh=120)  # flight, camera and effects all move by the time of a frame
 save_kit()
 target(35)
-version_code(3)
+version_code(4)
