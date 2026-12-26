@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Run by `release`: a recipe has the version and the sources of its port, and only a build from the original can change it
+set -euo pipefail
+cd "$(dirname "$0")/.."
+status=0
+for recipe in games/*/recipe/recipe.txt; do
+    game=$(basename "${recipe%/recipe/*}")
+    grep -q "^version.[0-9]*.$1$" "$recipe" && grep -q "^sources.$(patcher/sources.sh "games/$game")$" "$recipe" && continue
+    echo "the recipe of $game is not for $1, or older than its sources. Run: EDITION_VERSION=$1 patcher/recipe $game INPUT" >&2
+    status=1
+done
+exit "$status"

@@ -67,7 +67,7 @@ public final class Port {
 
     /** Is a touch, in design units from the middle of the link line, on that line? */
     public static boolean onLink(float x, float y) {
-        return Math.abs(x) <= 140 && Math.abs(y) <= 13;
+        return Math.abs(x) <= 136 && Math.abs(y) <= 18;
     }
 
     /** The browser, or nothing where none answers. */

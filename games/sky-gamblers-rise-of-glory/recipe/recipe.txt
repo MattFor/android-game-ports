@@ -1,0 +1,856 @@
+game	Sky Gamblers: Rise of Glory
+package	com.namcobandaigames.gamestick.riseofglory
+version	4	1.2.0
+sources	1369d2f1f7a5b0a110c9e48c29ebd29b1434accaf10fef3dadcec297d27f080e
+input	028d6f985d09dbf24e1e34251fbc9aca9a762454764e1026c90edc1e85db09fb	APK of Sky Gamblers: Rise of Glory 1.0.0, GameStick edition (com.namcobandaigames.gamestick.riseofglory)	50461030
+file	resources.arsc	stored	delta	0	resources.arsc	0.delta	185d47293d7858c558fc357ef8f0197b128d1fbcf0994edfaf2fd60487c5c357
+file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	ec91da984ae60d749fce3dd077ec2a8dcffce09438525a15fcd7aecf80eeabdf
+file	classes.dex	deflated	delta	0	classes.dex	2.delta	dcc6a7050421511952e6d912aa99c664a1b669608d8e54f575d2476d462edc0f
+file	res/layout/of_two_line_notification.xml	deflated	delta	0	res/layout/of_two_line_notification.xml	3.delta	b3dccc129c65a425375cc61ffc5b5712242898e84439f6ccf11bec15a8254ab2
+file	res/layout/mrc_retry_screen.xml	deflated	delta	0	res/layout/mrc_retry_screen.xml	4.delta	30cf170a252c698c7c4135caf860f2d33c74c7f17463e9d5af11c795cf34d9e7
+file	res/layout/mrc_connecting_screen.xml	deflated	delta	0	res/layout/mrc_connecting_screen.xml	5.delta	8b61027715c52c811a7a6f9a9ccf0d3b897813909d0bb4293c019744992a618c
+file	res/layout/retryscreen.xml	deflated	delta	0	res/layout/retryscreen.xml	6.delta	0957be690a422903283f3360c309f9d2b59f3572d11b0450759f720968eb34bf
+file	res/layout/drmmenu.xml	deflated	delta	0	res/layout/drmmenu.xml	7.delta	6297569f08cf1dae7ae461adbcab4ddc99a1484d05aec649a44704b4b18b3908
+file	res/layout/busy_state.xml	deflated	delta	0	res/layout/busy_state.xml	8.delta	5df71564125bd05b4f340cc58496e2a9a5163a42aa116414b7759b694637056e
+file	res/layout/activity_empty.xml	deflated	delta	0	res/layout/activity_empty.xml	9.delta	dd1094ddcdcc37450c9a10bfe786eb3ad21fac33b439de0a394b3fed59600af7
+file	res/layout/of_native_loader.xml	deflated	delta	0	res/layout/of_native_loader.xml	10.delta	1b8c7064b395ff7675519d079ee1a2acadaa94252050b25dc306c71bfc0dfcc6
+file	res/layout/bn_retry_fail.xml	deflated	delta	0	res/layout/bn_retry_fail.xml	11.delta	581458c802c7881eb77107ae207697ef29122bef35d202ff1354148388a8f10c
+file	res/layout/of_achievement_notification.xml	deflated	delta	0	res/layout/of_achievement_notification.xml	12.delta	d55fd702d9fba8ad502ac1a298f586cb470465578495563f13b30d9d0821744c
+file	res/layout/buyscreen.xml	deflated	delta	0	res/layout/buyscreen.xml	13.delta	d230d1e9c0e06e20a768fffec0d964443b05ca0607de31c4858276ded82cf004
+file	res/layout/bn_retry_no_net.xml	deflated	delta	0	res/layout/bn_retry_no_net.xml	14.delta	0957be690a422903283f3360c309f9d2b59f3572d11b0450759f720968eb34bf
+file	res/layout/of_simple_notification.xml	deflated	delta	0	res/layout/of_simple_notification.xml	15.delta	3f660d92d6e760c55671874f501fb9be1f3bd8a76604a16f7838684ef140c4b2
+file	res/layout/main.xml	deflated	delta	0	res/layout/main.xml	16.delta	7b14b84beb94b36c2913a9f05c3e4f58d8821e2d6efa07d807cbba84470f5c92
+file	res/layout/of_nested_window.xml	deflated	delta	0	res/layout/of_nested_window.xml	17.delta	7d8b06f9b1743079341ebb7e3b92dd679152c1f8f349263a09d2aa64907f5b0f
+file	res/layout-xlarge-v4/of_native_loader.xml	deflated	delta	0	res/layout-xlarge/of_native_loader.xml	18.delta	7fe8a90af160a7a288e5396a52b5b58b67ba2e4d331027afe44ce87afdd0ca97
+file	res/layout-xlarge-v4/of_nested_window.xml	deflated	delta	0	res/layout-xlarge/of_nested_window.xml	19.delta	cac5892b3578b3891ea90d77351ea1f36e5d7b7bf44d7ad946477fd3504828b5
+file	res/drawable-hdpi-v4/of_achievement_notification_bkg.png	stored	same	0	res/drawable-hdpi/of_achievement_notification_bkg.png
+file	res/drawable-hdpi-v4/of_icon_dashboard_settings.png	stored	same	0	res/drawable-hdpi/of_icon_dashboard_settings.png
+file	res/drawable-hdpi-v4/of_notification_bkg.png	stored	same	0	res/drawable-hdpi/of_notification_bkg.png
+file	res/drawable-hdpi-v4/icon.png	stored	same	0	res/drawable-hdpi/icon.png
+file	res/drawable-hdpi-v4/of_icon_dashboard_home.png	stored	same	0	res/drawable-hdpi/of_icon_dashboard_home.png
+file	res/drawable-hdpi-v4/of_achievement_icon_frame.png	stored	same	0	res/drawable-hdpi/of_achievement_icon_frame.png
+file	res/drawable-hdpi-v4/of_achievement_notification_locked.png	stored	same	0	res/drawable-hdpi/of_achievement_notification_locked.png
+file	res/drawable-hdpi-v4/ic_launcher.png	stored	same	0	res/drawable-hdpi/ic_launcher.png
+file	res/drawable-hdpi-v4/of_icon_dashboard_exit.png	stored	same	0	res/drawable-hdpi/of_icon_dashboard_exit.png
+file	res/drawable-hdpi-v4/iconbig.png	stored	same	0	res/drawable-hdpi/iconbig.png
+file	res/drawable-hdpi-v4/ic_action_search.png	stored	same	0	res/drawable-hdpi/ic_action_search.png
+file	res/menu/of_dashboard.xml	deflated	delta	0	res/menu/of_dashboard.xml	20.delta	bb4745ab824d54c76e2ccc18e9ad6dd1c3d186f1653f2dca13288069ed372aac
+file	res/menu/activity_empty.xml	deflated	delta	0	res/menu/activity_empty.xml	21.delta	e8af1d9d1103f8c716154c30b5b4b180843fd9f889a7d756ff8b6ab27db002b5
+file	res/xml/iap_settings.xml	deflated	delta	0	res/xml/iap_settings.xml	22.delta	783b4c366aa6ae8408f156ef94f04edcf428ca1faa40b1de402bee4041658b76
+file	res/xml/iap_products.xml	deflated	delta	0	res/xml/iap_products.xml	23.delta	68dd82656b1f7de5487e6705d7422e81ec347381a91d50af00234a645aa55629
+file	res/drawable-mdpi-v4/icon.png	stored	same	0	res/drawable-mdpi/icon.png
+file	res/drawable-mdpi-v4/ic_launcher.png	stored	same	0	res/drawable-mdpi/ic_launcher.png
+file	res/drawable-mdpi-v4/iconbig.png	stored	same	0	res/drawable-hdpi/iconbig.png
+file	res/drawable-mdpi-v4/ic_action_search.png	stored	same	0	res/drawable-mdpi/ic_action_search.png
+file	res/drawable-xhdpi-v4/ic_launcher.png	stored	same	0	res/drawable-xhdpi/ic_launcher.png
+file	res/drawable-xhdpi-v4/ic_action_search.png	stored	same	0	res/drawable-xhdpi/ic_action_search.png
+file	res/drawable/of_native_loader.png	stored	same	0	res/drawable/of_native_loader.png
+file	res/drawable/of_native_loader_progress.xml	deflated	delta	0	res/drawable/of_native_loader_progress.xml	24.delta	b4eadadeac9c50d734c1e6d4d0d252b1b7850d76346ffef8127d9f1e300f8cb9
+file	res/drawable/of_native_loader_progress_01.png	stored	same	0	res/drawable/of_native_loader_progress_01.png
+file	res/drawable/of_achievement_notification_bkg.png	stored	same	0	res/drawable/of_achievement_notification_bkg.png
+file	res/drawable/of_native_loader_progress_10.png	stored	same	0	res/drawable/of_native_loader_progress_10.png
+file	res/drawable/of_icon_dashboard_settings.png	stored	same	0	res/drawable/of_icon_dashboard_settings.png
+file	res/drawable/of_native_loader_progress_05.png	stored	same	0	res/drawable/of_native_loader_progress_05.png
+file	res/drawable/of_notification_bkg.png	stored	same	0	res/drawable/of_notification_bkg.png
+file	res/drawable/icon.png	stored	same	0	res/drawable/icon.png
+file	res/drawable/of_icon_dashboard_home.png	stored	same	0	res/drawable/of_icon_dashboard_home.png
+file	res/drawable/of_achievement_icon_frame.png	stored	same	0	res/drawable/of_achievement_icon_frame.png
+file	res/drawable/of_achievement_notification_locked.png	stored	same	0	res/drawable/of_achievement_notification_locked.png
+file	res/drawable/of_native_loader_progress_06.png	stored	same	0	res/drawable/of_native_loader_progress_06.png
+file	res/drawable/of_native_loader_progress_11.png	stored	same	0	res/drawable/of_native_loader_progress_11.png
+file	res/drawable/of_icon_dashboard_exit.png	stored	same	0	res/drawable/of_icon_dashboard_exit.png
+file	res/drawable/of_native_loader_frame.9.png	stored	same	0	res/drawable/of_native_loader_frame.9.png
+file	res/drawable/of_ll_logo.png	stored	same	0	res/drawable/of_ll_logo.png
+file	res/drawable/of_native_loader_progress_03.png	stored	same	0	res/drawable/of_native_loader_progress_03.png
+file	res/drawable/of_native_loader_leaf.png	stored	same	0	res/drawable/of_native_loader_leaf.png
+file	res/drawable/of_achievement_icon_unlocked.png	stored	same	0	res/drawable/of_achievement_icon_unlocked.png
+file	res/drawable/of_native_loader_progress_08.png	stored	same	0	res/drawable/of_native_loader_progress_08.png
+file	res/drawable/frame_layout_shape.xml	deflated	delta	0	res/drawable/frame_layout_shape.xml	25.delta	8d33e3027d3df09fa04975e1b0682b2bcf76e46cd8281f6b86b932a47e405afc
+file	res/drawable/of_native_loader_progress_12.png	stored	same	0	res/drawable/of_native_loader_progress_12.png
+file	res/drawable/of_feint_points_white.png	stored	same	0	res/drawable/of_feint_points_white.png
+file	res/drawable/of_native_loader_progress_09.png	stored	same	0	res/drawable/of_native_loader_progress_09.png
+file	res/drawable/of_icon_highscore_notification.png	stored	same	0	res/drawable/of_icon_highscore_notification.png
+file	res/drawable/of_native_loader_progress_04.png	stored	same	0	res/drawable/of_native_loader_progress_04.png
+file	res/drawable/of_native_loader_progress_07.png	stored	same	0	res/drawable/of_native_loader_progress_07.png
+file	res/drawable/of_achievement_icon_locked.png	stored	same	0	res/drawable/of_achievement_icon_locked.png
+file	res/drawable/of_native_loader_progress_02.png	stored	same	0	res/drawable/of_native_loader_progress_02.png
+file	res/drawable-ldpi-v4/icon.png	stored	same	0	res/drawable-ldpi/icon.png
+file	res/drawable-ldpi-v4/ic_launcher.png	stored	same	0	res/drawable-ldpi/ic_launcher.png
+file	res/drawable-ldpi-v4/iconbig.png	stored	same	0	res/drawable-hdpi/iconbig.png
+file	assets/mng_close_off.png	stored	same	0	assets/mng_close_off.png
+file	assets/NUSDK_Italian.str	deflated	same	0	assets/NUSDK_French.str
+file	assets/mng_down.png	stored	same	0	assets/mng_down.png
+file	assets/mng_close_on.png	stored	same	0	assets/mng_close_on.png
+file	assets/NUSDK_English.str	deflated	same	0	assets/NUSDK_English.str
+file	assets/mng_right_up_corner.png	stored	same	0	assets/mng_right_up_corner.png
+file	assets/com.bda.controller.service.xml	deflated	same	0	assets/com.bda.controller.service.xml
+file	assets/mng_right_down_corner.png	stored	same	0	assets/mng_right_down_corner.png
+file	assets/data/campaigns/campaign1/mission12.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission12.cfg
+file	assets/data/campaigns/campaign1/mission11.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission11.cfg
+file	assets/data/campaigns/campaign1/mission10.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission10.cfg
+file	assets/data/campaigns/campaign1/mission06.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission06.cfg
+file	assets/data/campaigns/campaign1/mission08.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission08.cfg
+file	assets/data/campaigns/campaign1/mission04.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission04.cfg
+file	assets/data/campaigns/campaign1/mission01.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission01.cfg
+file	assets/data/campaigns/campaign1/mission03.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission03.cfg
+file	assets/data/campaigns/campaign1/mission02.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission02.cfg
+file	assets/data/campaigns/campaign1/mission05.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission05.cfg
+file	assets/data/campaigns/campaign1/mission09.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission09.cfg
+file	assets/data/campaigns/campaign1/mission07.cfg	deflated	same	0	assets/data/campaigns/campaign1/mission07.cfg
+file	assets/data/campaigns/campaign0/mission12.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission12.cfg
+file	assets/data/campaigns/campaign0/mission11.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission11.cfg
+file	assets/data/campaigns/campaign0/mission10.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission10.cfg
+file	assets/data/campaigns/campaign0/mission06.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission06.cfg
+file	assets/data/campaigns/campaign0/mission08.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission08.cfg
+file	assets/data/campaigns/campaign0/mission04.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission04.cfg
+file	assets/data/campaigns/campaign0/mission01.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission01.cfg
+file	assets/data/campaigns/campaign0/mission03.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission03.cfg
+file	assets/data/campaigns/campaign0/mission02.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission02.cfg
+file	assets/data/campaigns/campaign0/mission05.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission05.cfg
+file	assets/data/campaigns/campaign0/mission09.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission09.cfg
+file	assets/data/campaigns/campaign0/mission07.cfg	deflated	same	0	assets/data/campaigns/campaign0/mission07.cfg
+file	assets/data/planecfgs/default/fokkerd81.cfg	stored	same	0	assets/data/planecfgs/default/fokkerd81.cfg
+file	assets/data/planecfgs/default/sopwith_camel3.cfg	stored	same	0	assets/data/planecfgs/default/sopwith_camel3.cfg
+file	assets/data/planecfgs/default/curtiss_cr13.cfg	stored	same	0	assets/data/planecfgs/default/curtiss_cr13.cfg
+file	assets/data/planecfgs/default/spad_XIII2.cfg	stored	same	0	assets/data/planecfgs/default/spad_XIII2.cfg
+file	assets/data/planecfgs/default/sopwith_camel2.cfg	stored	same	0	assets/data/planecfgs/default/sopwith_camel2.cfg
+file	assets/data/planecfgs/default/albatros_d33.cfg	stored	same	0	assets/data/planecfgs/default/albatros_d33.cfg
+file	assets/data/planecfgs/default/raf_se_53.cfg	stored	same	0	assets/data/planecfgs/default/raf_se_53.cfg
+file	assets/data/planecfgs/default/spad_XIII1.cfg	stored	same	0	assets/data/planecfgs/default/spad_XIII1.cfg
+file	assets/data/planecfgs/default/fokker1.cfg	stored	same	0	assets/data/planecfgs/default/fokker1.cfg
+file	assets/data/planecfgs/default/pfalz_d122.cfg	stored	same	0	assets/data/planecfgs/default/pfalz_d122.cfg
+file	assets/data/planecfgs/default/sopwith_triplane2.cfg	stored	same	0	assets/data/planecfgs/default/sopwith_triplane2.cfg
+file	assets/data/planecfgs/default/albatros_d21.cfg	stored	same	0	assets/data/planecfgs/default/albatros_d21.cfg
+file	assets/data/planecfgs/default/curtiss_cr12.cfg	stored	same	0	assets/data/planecfgs/default/curtiss_cr12.cfg
+file	assets/data/planecfgs/default/fokkerd71.cfg	stored	same	0	assets/data/planecfgs/default/fokkerd71.cfg
+file	assets/data/planecfgs/default/bleriot_111.cfg	stored	same	0	assets/data/planecfgs/default/bleriot_111.cfg
+file	assets/data/planecfgs/default/albatros_d31.cfg	stored	same	0	assets/data/planecfgs/default/albatros_d31.cfg
+file	assets/data/planecfgs/default/bristol_f22.cfg	stored	same	0	assets/data/planecfgs/default/bristol_f22.cfg
+file	assets/data/planecfgs/default/nieuport_282.cfg	stored	same	0	assets/data/planecfgs/default/nieuport_282.cfg
+file	assets/data/planecfgs/default/sopwith_cuckoo2.cfg	stored	same	0	assets/data/planecfgs/default/sopwith_cuckoo2.cfg
+file	assets/data/planecfgs/default/sopwith_ilya_muromets.cfg	stored	same	0	assets/data/planecfgs/default/sopwith_ilya_muromets.cfg
+file	assets/data/planecfgs/default/raf_se_52.cfg	stored	same	0	assets/data/planecfgs/default/raf_se_52.cfg
+file	assets/data/planecfgs/default/curtiss_cr11.cfg	stored	same	0	assets/data/planecfgs/default/curtiss_cr11.cfg
+file	assets/data/planecfgs/default/fokkerd73.cfg	stored	same	0	assets/data/planecfgs/default/fokkerd73.cfg
+file	assets/data/planecfgs/default/fokker3.cfg	stored	same	0	assets/data/planecfgs/default/fokker3.cfg
+file	assets/data/planecfgs/default/pfalz_d121.cfg	stored	same	0	assets/data/planecfgs/default/pfalz_d121.cfg
+file	assets/data/planecfgs/default/raf_se_51.cfg	stored	same	0	assets/data/planecfgs/default/raf_se_51.cfg
+file	assets/data/planecfgs/default/raf_be21.cfg	stored	same	0	assets/data/planecfgs/default/raf_be21.cfg
+file	assets/data/planecfgs/default/fokker2.cfg	stored	same	0	assets/data/planecfgs/default/fokker2.cfg
+file	assets/data/planecfgs/default/albatros_d32.cfg	stored	same	0	assets/data/planecfgs/default/albatros_d32.cfg
+file	assets/data/planecfgs/default/fokkerd83.cfg	stored	same	0	assets/data/planecfgs/default/fokkerd83.cfg
+file	assets/data/planecfgs/default/raf_be22.cfg	stored	same	0	assets/data/planecfgs/default/raf_be22.cfg
+file	assets/data/planecfgs/default/albatros_d22.cfg	stored	same	0	assets/data/planecfgs/default/albatros_d22.cfg
+file	assets/data/planecfgs/default/raf_re81.cfg	stored	same	0	assets/data/planecfgs/default/raf_re81.cfg
+file	assets/data/planecfgs/default/fokkerd72.cfg	stored	same	0	assets/data/planecfgs/default/fokkerd72.cfg
+file	assets/data/planecfgs/default/sopwith_camel1.cfg	stored	same	0	assets/data/planecfgs/default/sopwith_camel1.cfg
+file	assets/data/planecfgs/default/nieuport_281.cfg	stored	same	0	assets/data/planecfgs/default/nieuport_281.cfg
+file	assets/data/planecfgs/default/bleriot_112.cfg	stored	same	0	assets/data/planecfgs/default/bleriot_112.cfg
+file	assets/data/planecfgs/default/fokkerd82.cfg	stored	same	0	assets/data/planecfgs/default/fokkerd82.cfg
+file	assets/data/planecfgs/default/curtiss_jn41.cfg	stored	same	0	assets/data/planecfgs/default/curtiss_jn41.cfg
+file	assets/data/planecfgs/default/sopwith_cuckoo1.cfg	stored	same	0	assets/data/planecfgs/default/sopwith_cuckoo1.cfg
+file	assets/data/planecfgs/default/raf_re82.cfg	stored	same	0	assets/data/planecfgs/default/raf_re82.cfg
+file	assets/data/planecfgs/default/spad_xiii3.cfg	stored	same	0	assets/data/planecfgs/default/spad_xiii3.cfg
+file	assets/data/planecfgs/default/curtiss_jn42.cfg	stored	same	0	assets/data/planecfgs/default/curtiss_jn42.cfg
+file	assets/data/planecfgs/default/sopwith_triplane.cfg	stored	same	0	assets/data/planecfgs/default/sopwith_triplane.cfg
+file	assets/data/planecfgs/default/bristol_f21.cfg	stored	same	0	assets/data/planecfgs/default/bristol_f21.cfg
+file	assets/data/planecfgs/planeslist.cfg	deflated	same	0	assets/data/planecfgs/planeslist.cfg
+file	assets/data/menu_xml/menuFrames.xml	deflated	same	0	assets/data/menu_xml/menuFrames.xml
+file	assets/data/water/wave1.png	stored	same	0	assets/data/water/wave1.png
+file	assets/data/water/wavesbump.raw	stored	same	0	assets/data/water/wavesbump.raw
+file	assets/data/water/wave0.png	stored	same	0	assets/data/water/wave0.png
+file	assets/data/localization/strings_DE.str	deflated	delta	0	assets/data/localization/strings_DE.str	26.delta	a8a9c3b0203ded7583a27dd7e33b549ea95e3ed0c81f353d722886269794f1f3
+file	assets/data/localization/strings_EN.str	deflated	delta	0	assets/data/localization/strings_EN.str	27.delta	0f220ba46f4f2864b6fe778ede44f4540c29753711d0678eb933a70d57892778
+file	assets/data/localization/strings_FR.str	deflated	delta	0	assets/data/localization/strings_FR.str	28.delta	f33fbabfd3862f33eb0afa87391a30b29602d95d5cfb3db6c300336faae8cf95
+file	assets/data/localization/strings_SP.str	deflated	delta	0	assets/data/localization/strings_SP.str	29.delta	b2fb436711679c1fe9683cb53933ab848e62575e61d0cc3318c5dc1ef0655951
+file	assets/data/localization/strings_IT.str	deflated	delta	0	assets/data/localization/strings_IT.str	30.delta	1ce28d6f7ae931ce92cf526f87eb000ccc8b66147ff51fa64460db757c035336
+file	assets/data/localization/strings_ID.str	deflated	same	0	assets/data/localization/strings_ID.str
+file	assets/data/ModelsGLM/rails.glm	deflated	same	0	assets/data/ModelsGLM/rails.glm
+file	assets/data/ModelsGLM/powerup.glm	deflated	same	0	assets/data/ModelsGLM/powerup.glm
+file	assets/data/ModelsGLM/blueflag.png	stored	same	0	assets/data/ModelsGLM/blueflag.png
+file	assets/data/ModelsGLM/truck.glm	deflated	same	0	assets/data/ModelsGLM/truck.glm
+file	assets/data/ModelsGLM/bomb.glm	deflated	same	0	assets/data/ModelsGLM/bomb.glm
+file	assets/data/ModelsGLM/powerup_2.png	stored	same	0	assets/data/ModelsGLM/powerup_2.png
+file	assets/data/ModelsGLM/struct.jpg	stored	same	0	assets/data/ModelsGLM/struct.jpg
+file	assets/data/ModelsGLM/trainwreck.glm	deflated	same	0	assets/data/ModelsGLM/trainwreck.glm
+file	assets/data/ModelsGLM/flak.glm	deflated	same	0	assets/data/ModelsGLM/flak.glm
+file	assets/data/ModelsGLM/building1.glm	deflated	same	0	assets/data/ModelsGLM/building1.glm
+file	assets/data/ModelsGLM/vagoanesimple.glm	deflated	same	0	assets/data/ModelsGLM/vagoanesimple.glm
+file	assets/data/ModelsGLM/bluebase.glm	deflated	same	0	assets/data/ModelsGLM/bluebase.glm
+file	assets/data/ModelsGLM/airtarg.jpg	stored	same	0	assets/data/ModelsGLM/airtarg.jpg
+file	assets/data/ModelsGLM/fog.png	stored	same	0	assets/data/ModelsGLM/fog.png
+file	assets/data/ModelsGLM/props7.glm	deflated	same	0	assets/data/ModelsGLM/props7.glm
+file	assets/data/ModelsGLM/tent.glm	deflated	same	0	assets/data/ModelsGLM/tent.glm
+file	assets/data/ModelsGLM/targetbox.glm	deflated	same	0	assets/data/ModelsGLM/targetbox.glm
+file	assets/data/ModelsGLM/locomotiva.glm	deflated	same	0	assets/data/ModelsGLM/locomotiva.glm
+file	assets/data/ModelsGLM/myjeep.glm	deflated	same	0	assets/data/ModelsGLM/myjeep.glm
+file	assets/data/ModelsGLM/tank.glm	deflated	same	0	assets/data/ModelsGLM/powerup.glm
+file	assets/data/ModelsGLM/balloon.glm	deflated	same	0	assets/data/ModelsGLM/balloon.glm
+file	assets/data/ModelsGLM/tankenemy.glm	deflated	same	0	assets/data/ModelsGLM/tankenemy.glm
+file	assets/data/ModelsGLM/vagoanearma.glm	deflated	same	0	assets/data/ModelsGLM/vagoanearma.glm
+file	assets/data/ModelsGLM/tree.glm	deflated	same	0	assets/data/ModelsGLM/tree.glm
+file	assets/data/ModelsGLM/zeppelin.glm	deflated	same	0	assets/data/ModelsGLM/zeppelin.glm
+file	assets/data/ModelsGLM/props1.glm	deflated	same	0	assets/data/ModelsGLM/props1.glm
+file	assets/data/ModelsGLM/sphere.glm	deflated	same	0	assets/data/ModelsGLM/sphere.glm
+file	assets/data/ModelsGLM/aamobile.glm	deflated	same	0	assets/data/ModelsGLM/aamobile.glm
+file	assets/data/ModelsGLM/barn1.glm	deflated	same	0	assets/data/ModelsGLM/barn1.glm
+file	assets/data/ModelsGLM/jeep.glm	deflated	same	0	assets/data/ModelsGLM/jeep.glm
+file	assets/data/ModelsGLM/props4.glm	deflated	same	0	assets/data/ModelsGLM/props4.glm
+file	assets/data/ModelsGLM/fence.glm	deflated	same	0	assets/data/ModelsGLM/fence.glm
+file	assets/data/ModelsGLM/checkpoint.glm	deflated	same	0	assets/data/ModelsGLM/checkpoint.glm
+file	assets/data/ModelsGLM/aa.glm	deflated	same	0	assets/data/ModelsGLM/aa.glm
+file	assets/data/ModelsGLM/props6.glm	deflated	same	0	assets/data/ModelsGLM/props6.glm
+file	assets/data/ModelsGLM/smallhouse3_s.glm	deflated	same	0	assets/data/ModelsGLM/smallhouse3_s.glm
+file	assets/data/ModelsGLM/groundu.jpg	stored	same	0	assets/data/ModelsGLM/groundu.jpg
+file	assets/data/ModelsGLM/powerup_1.png	stored	same	0	assets/data/ModelsGLM/powerup_1.png
+file	assets/data/ModelsGLM/checkp.png	stored	same	0	assets/data/ModelsGLM/checkp.png
+file	assets/data/ModelsGLM/flagpole.png	stored	same	0	assets/data/ModelsGLM/flagpole.png
+file	assets/data/ModelsGLM/mask.png	stored	same	0	assets/data/ModelsGLM/mask.png
+file	assets/data/ModelsGLM/flagpole.glm	deflated	same	0	assets/data/ModelsGLM/flagpole.glm
+file	assets/data/ModelsGLM/pole.glm	deflated	same	0	assets/data/ModelsGLM/pole.glm
+file	assets/data/ModelsGLM/powerup_3.png	stored	same	0	assets/data/ModelsGLM/powerup_3.png
+file	assets/data/ModelsGLM/parachut.glm	deflated	same	0	assets/data/ModelsGLM/parachut.glm
+file	assets/data/ModelsGLM/props5.glm	deflated	same	0	assets/data/ModelsGLM/props5.glm
+file	assets/data/ModelsGLM/building.jpg	stored	same	0	assets/data/ModelsGLM/building.jpg
+file	assets/data/ModelsGLM/building.glm	deflated	same	0	assets/data/ModelsGLM/building.glm
+file	assets/data/ModelsGLM/bomb.jpg	stored	same	0	assets/data/ModelsGLM/bomb.jpg
+file	assets/data/ModelsGLM/treemenu.png	stored	same	0	assets/data/ModelsGLM/treemenu.png
+file	assets/data/ModelsGLM/tree.png	stored	same	0	assets/data/ModelsGLM/tree.png
+file	assets/data/ModelsGLM/flags.png	stored	same	0	assets/data/ModelsGLM/flags.png
+file	assets/data/ModelsGLM/Planes/ilya_muromets_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/ilya_muromets_A_256.jpg
+file	assets/data/ModelsGLM/Planes/raf_re8_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/raf_re8_A_256.jpg
+file	assets/data/ModelsGLM/Planes/se_5_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/se_5_B.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d8_C.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d8_C.jpg
+file	assets/data/ModelsGLM/Planes/bleriot_11_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/bleriot_11_A_256.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_triplane_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/sopwith_triplane_low.glm
+file	assets/data/ModelsGLM/Planes/pfalz_d12_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/pfalz_d12_low.glm
+file	assets/data/ModelsGLM/Planes/bristol_f2.glm	deflated	same	0	assets/data/ModelsGLM/Planes/bristol_f2.glm
+file	assets/data/ModelsGLM/Planes/bristol_f2_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/bristol_f2_B_256.jpg
+file	assets/data/ModelsGLM/Planes/albatros_d3_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/albatros_d3_low.glm
+file	assets/data/ModelsGLM/Planes/sopwith_triplane_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_triplane_A_256.jpg
+file	assets/data/ModelsGLM/Planes/curtiss_cr1_C.jpg	stored	same	0	assets/data/ModelsGLM/Planes/curtiss_cr1_C.jpg
+file	assets/data/ModelsGLM/Planes/albatros_d2_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/albatros_d2_B.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d8_C_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d8_C_256.jpg
+file	assets/data/ModelsGLM/Planes/raf_re8.glm	deflated	same	0	assets/data/ModelsGLM/Planes/raf_re8.glm
+file	assets/data/ModelsGLM/Planes/ilya_muromets_A_256.png	stored	same	0	assets/data/ModelsGLM/Planes/ilya_muromets_A_256.png
+file	assets/data/ModelsGLM/Planes/ilya_muromets_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/ilya_muromets_low.glm
+file	assets/data/ModelsGLM/Planes/curtiss_cr1_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/curtiss_cr1_B.jpg
+file	assets/data/ModelsGLM/Planes/fokker_dr1_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_dr1_B_256.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_camel_C_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_camel_C_256.jpg
+file	assets/data/ModelsGLM/Planes/pfalz_d12.glm	deflated	same	0	assets/data/ModelsGLM/Planes/pfalz_d12.glm
+file	assets/data/ModelsGLM/Planes/spad_XIII_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/spad_XIII_A.jpg
+file	assets/data/ModelsGLM/Planes/bristol_f2_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/bristol_f2_B.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d7_C.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d7_C.jpg
+file	assets/data/ModelsGLM/Planes/raf_re8_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/raf_re8_A.jpg
+file	assets/data/ModelsGLM/Planes/fokker_dr1_C.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_dr1_C.jpg
+file	assets/data/ModelsGLM/Planes/se_5_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/se_5_A.jpg
+file	assets/data/ModelsGLM/Planes/spad_XIII_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/spad_XIII_B_256.jpg
+file	assets/data/ModelsGLM/Planes/raf_be2_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/raf_be2_A_256.jpg
+file	assets/data/ModelsGLM/Planes/raf_be2_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/raf_be2_A.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_cuckoo_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_cuckoo_B.jpg
+file	assets/data/ModelsGLM/Planes/raf_re8_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/raf_re8_low.glm
+file	assets/data/ModelsGLM/Planes/albatros_d3_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/albatros_d3_B.jpg
+file	assets/data/ModelsGLM/Planes/curtiss_cr1_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/curtiss_cr1_B_256.jpg
+file	assets/data/ModelsGLM/Planes/curtiss_jn4.glm	deflated	same	0	assets/data/ModelsGLM/Planes/curtiss_jn4.glm
+file	assets/data/ModelsGLM/Planes/spad_XIII_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/spad_XIII_A_256.jpg
+file	assets/data/ModelsGLM/Planes/bleriot_11_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/bleriot_11_B_256.jpg
+file	assets/data/ModelsGLM/Planes/curtiss_jn4_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/curtiss_jn4_A_256.jpg
+file	assets/data/ModelsGLM/Planes/curtiss_jn4_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/curtiss_jn4_B_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_dr1.glm	deflated	same	0	assets/data/ModelsGLM/Planes/fokker_dr1.glm
+file	assets/data/ModelsGLM/Planes/nieuport_28_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/nieuport_28_B_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_dr1_C_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_dr1_C_256.jpg
+file	assets/data/ModelsGLM/Planes/raf_re8_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/raf_re8_B.jpg
+file	assets/data/ModelsGLM/Planes/pfalz_d12_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/pfalz_d12_A_256.jpg
+file	assets/data/ModelsGLM/Planes/spad_XIII_C.jpg	stored	same	0	assets/data/ModelsGLM/Planes/spad_XIII_C.jpg
+file	assets/data/ModelsGLM/Planes/pfalz_d12_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/pfalz_d12_A.jpg
+file	assets/data/ModelsGLM/Planes/raf_re8_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/raf_re8_B_256.jpg
+file	assets/data/ModelsGLM/Planes/se_5_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/se_5_B_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d8_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d8_A_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_dr1_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_dr1_A_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d7.glm	deflated	same	0	assets/data/ModelsGLM/Planes/fokker_d7.glm
+file	assets/data/ModelsGLM/Planes/albatros_d3.glm	deflated	same	0	assets/data/ModelsGLM/Planes/albatros_d3.glm
+file	assets/data/ModelsGLM/Planes/se_5_C.jpg	stored	same	0	assets/data/ModelsGLM/Planes/se_5_C.jpg
+file	assets/data/ModelsGLM/Planes/se_5_C_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/se_5_C_256.jpg
+file	assets/data/ModelsGLM/Planes/bleriot_11_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/bleriot_11_B.jpg
+file	assets/data/ModelsGLM/Planes/albatros_d3_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/albatros_d3_A.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_cuckoo_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_cuckoo_A.jpg
+file	assets/data/ModelsGLM/Planes/albatros_d3_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/albatros_d3_A_256.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_triplane_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_triplane_A.jpg
+file	assets/data/ModelsGLM/Planes/curtiss_jn4_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/curtiss_jn4_A.jpg
+file	assets/data/ModelsGLM/Planes/ilya_muromets_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/ilya_muromets_A.jpg
+file	assets/data/ModelsGLM/Planes/nieuport_28_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/nieuport_28_B.jpg
+file	assets/data/ModelsGLM/Planes/albatros_d2_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/albatros_d2_A.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_camel_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_camel_A.jpg
+file	assets/data/ModelsGLM/Planes/fokker_dr1_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_dr1_A.jpg
+file	assets/data/ModelsGLM/Planes/curtiss_cr1.glm	deflated	same	0	assets/data/ModelsGLM/Planes/curtiss_cr1.glm
+file	assets/data/ModelsGLM/Planes/spad_XIII_C_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/spad_XIII_C_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d7_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d7_A_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_dr1_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_dr1_B.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_camel_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/sopwith_camel_low.glm
+file	assets/data/ModelsGLM/Planes/se_5_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/se_5_low.glm
+file	assets/data/ModelsGLM/Planes/fokker_d7_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/fokker_d7_low.glm
+file	assets/data/ModelsGLM/Planes/curtiss_cr1_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/curtiss_cr1_low.glm
+file	assets/data/ModelsGLM/Planes/bristol_f2_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/bristol_f2_low.glm
+file	assets/data/ModelsGLM/Planes/spad_xiii_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/spad_xiii_low.glm
+file	assets/data/ModelsGLM/Planes/curtiss_cr1_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/curtiss_cr1_A_256.jpg
+file	assets/data/ModelsGLM/Planes/pfalz_d12_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/pfalz_d12_B_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d8_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d8_B_256.jpg
+file	assets/data/ModelsGLM/Planes/bleriot_11_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/bleriot_11_low.glm
+file	assets/data/ModelsGLM/Planes/fokker_d8_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/fokker_d8_low.glm
+file	assets/data/ModelsGLM/Planes/fokker_d7_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d7_B.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_camel_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_camel_A_256.jpg
+file	assets/data/ModelsGLM/Planes/nieuport_28_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/nieuport_28_A.jpg
+file	assets/data/ModelsGLM/Planes/raf_be2_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/raf_be2_low.glm
+file	assets/data/ModelsGLM/Planes/nieuport_28_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/nieuport_28_A_256.jpg
+file	assets/data/ModelsGLM/Planes/curtiss_cr1_C_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/curtiss_cr1_C_256.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_triplane_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_triplane_B_256.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_camel_C.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_camel_C.jpg
+file	assets/data/ModelsGLM/Planes/se_5_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/se_5_A_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d8_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d8_A.jpg
+file	assets/data/ModelsGLM/Planes/bleriot_11_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/bleriot_11_A.jpg
+file	assets/data/ModelsGLM/Planes/albatros_d2.glm	deflated	same	0	assets/data/ModelsGLM/Planes/albatros_d2.glm
+file	assets/data/ModelsGLM/Planes/fokker_dr1_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/fokker_dr1_low.glm
+file	assets/data/ModelsGLM/Planes/albatros_d3_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/albatros_d3_B_256.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_cuckoo.glm	deflated	same	0	assets/data/ModelsGLM/Planes/sopwith_cuckoo.glm
+file	assets/data/ModelsGLM/Planes/albatros_d2_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/albatros_d2_A_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d8_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d8_B.jpg
+file	assets/data/ModelsGLM/Planes/bristol_f2_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/bristol_f2_A.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d7_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d7_B_256.jpg
+file	assets/data/ModelsGLM/Planes/bristol_f2_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/bristol_f2_A_256.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_camel_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_camel_B_256.jpg
+file	assets/data/ModelsGLM/Planes/raf_be2.glm	deflated	same	0	assets/data/ModelsGLM/Planes/raf_be2.glm
+file	assets/data/ModelsGLM/Planes/pfalz_d12_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/pfalz_d12_B.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_triplane.glm	deflated	same	0	assets/data/ModelsGLM/Planes/sopwith_triplane.glm
+file	assets/data/ModelsGLM/Planes/curtiss_cr1_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/curtiss_cr1_A.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_camel_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_camel_B.jpg
+file	assets/data/ModelsGLM/Planes/bleriot_11.glm	deflated	same	0	assets/data/ModelsGLM/Planes/bleriot_11.glm
+file	assets/data/ModelsGLM/Planes/ilya_muromets.glm	deflated	same	0	assets/data/ModelsGLM/Planes/ilya_muromets.glm
+file	assets/data/ModelsGLM/Planes/sopwith_camel.glm	deflated	same	0	assets/data/ModelsGLM/Planes/sopwith_camel.glm
+file	assets/data/ModelsGLM/Planes/curtiss_jn4_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/curtiss_jn4_low.glm
+file	assets/data/ModelsGLM/Planes/albatros_d2_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/albatros_d2_low.glm
+file	assets/data/ModelsGLM/Planes/sopwith_cuckoo_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/sopwith_cuckoo_low.glm
+file	assets/data/ModelsGLM/Planes/sopwith_cuckoo_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_cuckoo_B_256.jpg
+file	assets/data/ModelsGLM/Planes/raf_be2_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/raf_be2_B.jpg
+file	assets/data/ModelsGLM/Planes/albatros_d2_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/albatros_d2_B_256.jpg
+file	assets/data/ModelsGLM/Planes/spad_XIII_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/spad_XIII_B.jpg
+file	assets/data/ModelsGLM/Planes/nieuport_28.glm	deflated	same	0	assets/data/ModelsGLM/Planes/nieuport_28.glm
+file	assets/data/ModelsGLM/Planes/sopwith_triplane_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_triplane_B.jpg
+file	assets/data/ModelsGLM/Planes/spad_xiii.glm	deflated	same	0	assets/data/ModelsGLM/Planes/spad_xiii.glm
+file	assets/data/ModelsGLM/Planes/se_5.glm	deflated	same	0	assets/data/ModelsGLM/Planes/se_5.glm
+file	assets/data/ModelsGLM/Planes/raf_be2_B_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/raf_be2_B_256.jpg
+file	assets/data/ModelsGLM/Planes/curtiss_jn4_B.jpg	stored	same	0	assets/data/ModelsGLM/Planes/curtiss_jn4_B.jpg
+file	assets/data/ModelsGLM/Planes/sopwith_cuckoo_A_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/sopwith_cuckoo_A_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d7_A.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d7_A.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d7_C_256.jpg	stored	same	0	assets/data/ModelsGLM/Planes/fokker_d7_C_256.jpg
+file	assets/data/ModelsGLM/Planes/fokker_d8.glm	deflated	same	0	assets/data/ModelsGLM/Planes/fokker_d8.glm
+file	assets/data/ModelsGLM/Planes/nieuport_28_low.glm	deflated	same	0	assets/data/ModelsGLM/Planes/nieuport_28_low.glm
+file	assets/data/ModelsGLM/aircraftdamage.glm	deflated	same	0	assets/data/ModelsGLM/aircraftdamage.glm
+file	assets/data/ModelsGLM/airtarg.png	stored	same	0	assets/data/ModelsGLM/airtarg.png
+file	assets/data/ModelsGLM/basebuilding.glm	deflated	same	0	assets/data/ModelsGLM/basebuilding.glm
+file	assets/data/ModelsGLM/barn2.glm	deflated	same	0	assets/data/ModelsGLM/barn2.glm
+file	assets/data/ModelsGLM/menu.jpg	stored	same	0	assets/data/ModelsGLM/menu.jpg
+file	assets/data/ModelsGLM/redbase.glm	deflated	same	0	assets/data/ModelsGLM/redbase.glm
+file	assets/data/ModelsGLM/menu.png	stored	same	0	assets/data/ModelsGLM/menu.png
+file	assets/data/ModelsGLM/smallhouse2_s.glm	deflated	same	0	assets/data/ModelsGLM/smallhouse2_s.glm
+file	assets/data/ModelsGLM/damagea.jpg	stored	same	0	assets/data/ModelsGLM/damagea.jpg
+file	assets/data/ModelsGLM/smallhouse_s.glm	deflated	same	0	assets/data/ModelsGLM/smallhouse_s.glm
+file	assets/data/ModelsGLM/menuscene.glm	deflated	delta	0	assets/data/ModelsGLM/menuscene.glm	31.delta	8752ca7f11ccf5175192e87badc3e8c8813c13c4d89dce06c85d1b90c0ac3fd4
+file	assets/data/ModelsGLM/sphere_wn.glm	deflated	same	0	assets/data/ModelsGLM/sphere_wn.glm
+file	assets/data/ModelsGLM/props3.glm	deflated	same	0	assets/data/ModelsGLM/props3.glm
+file	assets/data/ModelsGLM/rails.jpg	stored	same	0	assets/data/ModelsGLM/rails.jpg
+file	assets/data/ModelsGLM/grass.png	stored	same	0	assets/data/ModelsGLM/grass.png
+file	assets/data/ModelsGLM/redflag.png	stored	same	0	assets/data/ModelsGLM/redflag.png
+file	assets/data/ModelsGLM/props2.glm	deflated	same	0	assets/data/ModelsGLM/props2.glm
+file	assets/data/ModelsGLM/propeller.png	stored	same	0	assets/data/ModelsGLM/propeller.png
+file	assets/data/ModelsGLM/parachut.jpg	stored	same	0	assets/data/ModelsGLM/parachut.jpg
+file	assets/data/fonts/messageFont.png	stored	same	0	assets/data/fonts/hudMsgFont.png
+file	assets/data/fonts/buttonFont.bspr	deflated	same	0	assets/data/fonts/buttonFont.bspr
+file	assets/data/fonts/buttonFontSmall_4x.bspr	deflated	same	0	assets/data/fonts/buttonFontSmall_4x.bspr
+file	assets/data/fonts/campaignTitles_2x.png	stored	same	0	assets/data/fonts/campaignTitles_2x.png
+file	assets/data/fonts/buttonFontSmall_2x.png	stored	same	0	assets/data/fonts/buttonFontSmall_2x.png
+file	assets/data/fonts/font_normal_15x.png	stored	same	0	assets/data/fonts/font_normal_15x.png
+file	assets/data/fonts/hudMsgFont_2x.bspr	deflated	same	0	assets/data/fonts/hudMsgFont_2x.bspr
+file	assets/data/fonts/font_normal_4x.png	stored	same	0	assets/data/fonts/font_normal_4x.png
+file	assets/data/fonts/messageFont_15x.png	stored	same	0	assets/data/fonts/messageFont_15x.png
+file	assets/data/fonts/font_normal_2x.bspr	deflated	same	0	assets/data/fonts/font_normal_2x.bspr
+file	assets/data/fonts/buttonFontSmall_15x.png	stored	same	0	assets/data/fonts/buttonFontSmall_15x.png
+file	assets/data/fonts/messageFont_2x.bspr	deflated	same	0	assets/data/fonts/messageFont_2x.bspr
+file	assets/data/fonts/criticalMessageFont_15x.png	stored	same	0	assets/data/fonts/criticalMessageFont_15x.png
+file	assets/data/fonts/campaignTitles_15x.bspr	deflated	same	0	assets/data/fonts/campaignTitles_15x.bspr
+file	assets/data/fonts/marketItemDescription_15x.png	stored	same	0	assets/data/fonts/marketItemDescription_15x.png
+file	assets/data/fonts/buttonFontSmall_15x.bspr	deflated	same	0	assets/data/fonts/buttonFontSmall_15x.bspr
+file	assets/data/fonts/marketItemDescription_2x.bspr	deflated	same	0	assets/data/fonts/marketItemDescription_2x.bspr
+file	assets/data/fonts/font_normal_2x.png	stored	same	0	assets/data/fonts/font_normal_2x.png
+file	assets/data/fonts/font_normal_4x.bspr	deflated	same	0	assets/data/fonts/font_normal_4x.bspr
+file	assets/data/fonts/titlesFont_4x.bspr	deflated	same	0	assets/data/fonts/titlesFont_4x.bspr
+file	assets/data/fonts/buttonFontSmall.png	stored	same	0	assets/data/fonts/buttonFontSmall.png
+file	assets/data/fonts/hudMsgFont.bspr	deflated	same	0	assets/data/fonts/hudMsgFont.bspr
+file	assets/data/fonts/campaignTitles_2x.bspr	deflated	same	0	assets/data/fonts/campaignTitles_2x.bspr
+file	assets/data/fonts/font_normal.bspr	deflated	same	0	assets/data/fonts/font_normal.bspr
+file	assets/data/fonts/messageFont_2x.png	stored	same	0	assets/data/fonts/hudMsgFont_15x.png
+file	assets/data/fonts/marketItemDescription.png	stored	same	0	assets/data/fonts/marketItemDescription.png
+file	assets/data/fonts/criticalMessageFont.png	stored	same	0	assets/data/fonts/criticalMessageFont.png
+file	assets/data/fonts/campaignTitles.bspr	deflated	same	0	assets/data/fonts/campaignTitles.bspr
+file	assets/data/fonts/titlesFont.png	stored	same	0	assets/data/fonts/titlesFont.png
+file	assets/data/fonts/titlesFont_2x.bspr	deflated	same	0	assets/data/fonts/titlesFont_2x.bspr
+file	assets/data/fonts/messageFont_4x.bspr	deflated	same	0	assets/data/fonts/messageFont_4x.bspr
+file	assets/data/fonts/hudMsgFont_15x.bspr	deflated	same	0	assets/data/fonts/hudMsgFont_15x.bspr
+file	assets/data/fonts/messageFont_15x.bspr	deflated	same	0	assets/data/fonts/messageFont_15x.bspr
+file	assets/data/fonts/hudMsgFont.png	stored	same	0	assets/data/fonts/hudMsgFont.png
+file	assets/data/fonts/campaignTitles.png	stored	same	0	assets/data/fonts/campaignTitles.png
+file	assets/data/fonts/criticalMessageFont.bspr	deflated	same	0	assets/data/fonts/criticalMessageFont.bspr
+file	assets/data/fonts/campaignTitles_15x.png	stored	same	0	assets/data/fonts/campaignTitles_15x.png
+file	assets/data/fonts/hudMsgFont_2x.png	stored	same	0	assets/data/fonts/hudMsgFont_15x.png
+file	assets/data/fonts/hudMsgFont_4x.png	stored	picture	0	assets/data/fonts/hudMsgFont_4x.png	1024	1024	picture-0.txt
+file	assets/data/fonts/messageFont.bspr	deflated	same	0	assets/data/fonts/messageFont.bspr
+file	assets/data/fonts/titlesFont_15x.bspr	deflated	same	0	assets/data/fonts/titlesFont_15x.bspr
+file	assets/data/fonts/titlesFont_15x.png	stored	same	0	assets/data/fonts/titlesFont_15x.png
+file	assets/data/fonts/buttonFont_15x.png	stored	same	0	assets/data/fonts/buttonFont_15x.png
+file	assets/data/fonts/buttonFont_15x.bspr	deflated	same	0	assets/data/fonts/buttonFont_15x.bspr
+file	assets/data/fonts/titlesFont.bspr	deflated	same	0	assets/data/fonts/titlesFont.bspr
+file	assets/data/fonts/buttonFontSmall.bspr	deflated	same	0	assets/data/fonts/buttonFontSmall.bspr
+file	assets/data/fonts/buttonFontSmall_4x.png	stored	same	0	assets/data/fonts/buttonFontSmall_4x.png
+file	assets/data/fonts/criticalMessageFont_15x.bspr	deflated	same	0	assets/data/fonts/criticalMessageFont_15x.bspr
+file	assets/data/fonts/criticalMessageFont_2x.png	stored	same	0	assets/data/fonts/criticalMessageFont_2x.png
+file	assets/data/fonts/hudMsgFont_15x.png	stored	same	0	assets/data/fonts/hudMsgFont_15x.png
+file	assets/data/fonts/messageFont_4x.png	stored	same	0	assets/data/fonts/hudMsgFont_4x.png
+file	assets/data/fonts/hudMsgFont_4x.bspr	deflated	delta	0	assets/data/fonts/hudMsgFont_4x.bspr	32.delta	40d779ac7f5c65185a8f325f7c6cff22a4bbae61dab1a6e1c38ebdbb57a30596
+file	assets/data/fonts/buttonFont_2x.bspr	deflated	same	0	assets/data/fonts/buttonFont_2x.bspr
+file	assets/data/fonts/criticalMessageFont_2x.bspr	deflated	same	0	assets/data/fonts/criticalMessageFont_2x.bspr
+file	assets/data/fonts/buttonFont_4x.png	stored	same	0	assets/data/fonts/buttonFont_4x.png
+file	assets/data/fonts/marketItemDescription_2x.png	stored	same	0	assets/data/fonts/marketItemDescription_2x.png
+file	assets/data/fonts/buttonFont_4x.bspr	deflated	same	0	assets/data/fonts/buttonFont_4x.bspr
+file	assets/data/fonts/titlesFont_4x.png	stored	same	0	assets/data/fonts/titlesFont_4x.png
+file	assets/data/fonts/marketItemDescription.bspr	deflated	same	0	assets/data/fonts/marketItemDescription.bspr
+file	assets/data/fonts/font_normal_15x.bspr	deflated	same	0	assets/data/fonts/font_normal_15x.bspr
+file	assets/data/fonts/marketItemDescription_15x.bspr	deflated	same	0	assets/data/fonts/marketItemDescription_15x.bspr
+file	assets/data/fonts/font_normal.png	stored	same	0	assets/data/fonts/font_normal.png
+file	assets/data/fonts/buttonFont_2x.png	stored	same	0	assets/data/fonts/buttonFont_2x.png
+file	assets/data/fonts/titlesFont_2x.png	stored	same	0	assets/data/fonts/titlesFont_2x.png
+file	assets/data/fonts/buttonFontSmall_2x.bspr	deflated	same	0	assets/data/fonts/buttonFontSmall_2x.bspr
+file	assets/data/fonts/buttonFont.png	stored	same	0	assets/data/fonts/buttonFont.png
+file	assets/data/Terrain_new/m8_color.jpg	stored	same	0	assets/data/Terrain_new/m8_color.jpg
+file	assets/data/Terrain_new/m6_color1.jpg	stored	same	0	assets/data/Terrain_new/m6_color1.jpg
+file	assets/data/Terrain_new/m7_h.raw	stored	same	0	assets/data/Terrain_new/m7_h.raw
+file	assets/data/Terrain_new/m5_h.raw	deflated	same	0	assets/data/Terrain_new/m5_h.raw
+file	assets/data/Terrain_new/m1_h2.raw	deflated	same	0	assets/data/Terrain_new/m1_h2.raw
+file	assets/data/Terrain_new/m6_h3.raw	deflated	same	0	assets/data/Terrain_new/m6_h3.raw
+file	assets/data/Terrain_new/m3_h.raw	deflated	same	0	assets/data/Terrain_new/m3_h.raw
+file	assets/data/Terrain_new/m1_color_0_rail.jpg	stored	same	0	assets/data/Terrain_new/m1_color_0_rail.jpg
+file	assets/data/Terrain_new/detail.png	stored	same	0	assets/data/Terrain_new/detail.png
+file	assets/data/Terrain_new/m6_h1.raw	deflated	same	0	assets/data/Terrain_new/m6_h1.raw
+file	assets/data/Terrain_new/m3_color.jpg	stored	same	0	assets/data/Terrain_new/m3_color.jpg
+file	assets/data/Terrain_new/m8_h.raw	deflated	same	0	assets/data/Terrain_new/m8_h.raw
+file	assets/data/Terrain_new/m6_color3.jpg	stored	same	0	assets/data/Terrain_new/m6_color3.jpg
+file	assets/data/Terrain_new/m1_color.jpg	stored	same	0	assets/data/Terrain_new/m1_color.jpg
+file	assets/data/Terrain_new/m9_color.jpg	stored	same	0	assets/data/Terrain_new/m9_color.jpg
+file	assets/data/Terrain_new/m5_color.jpg	stored	same	0	assets/data/Terrain_new/m5_color.jpg
+file	assets/data/Terrain_new/m2_color.jpg	stored	same	0	assets/data/Terrain_new/m2_color.jpg
+file	assets/data/Terrain_new/m1_color_0_rail.png	stored	same	0	assets/data/Terrain_new/m1_color_0_rail.png
+file	assets/data/Terrain_new/m2_h.raw	deflated	same	0	assets/data/Terrain_new/m2_h.raw
+file	assets/data/Terrain_new/m9_h.raw	deflated	same	0	assets/data/Terrain_new/m9_h.raw
+file	assets/data/Terrain_new/m7_color.jpg	stored	same	0	assets/data/Terrain_new/m7_color.jpg
+file	assets/data/Terrain_new/m6_color2.jpg	stored	same	0	assets/data/Terrain_new/m6_color2.jpg
+file	assets/data/Terrain_new/m4_h.raw	deflated	same	0	assets/data/Terrain_new/m4_h.raw
+file	assets/data/Terrain_new/m6_color4.jpg	stored	same	0	assets/data/Terrain_new/m6_color4.jpg
+file	assets/data/Terrain_new/m10_h.raw	stored	same	0	assets/data/Terrain_new/m10_h.raw
+file	assets/data/Terrain_new/detail3.png	stored	same	0	assets/data/Terrain_new/detail3.png
+file	assets/data/Terrain_new/m1_h.raw	stored	same	0	assets/data/Terrain_new/m1_h.raw
+file	assets/data/Terrain_new/m4_color.jpg	stored	same	0	assets/data/Terrain_new/m4_color.jpg
+file	assets/data/Terrain_new/m6_h4.raw	deflated	same	0	assets/data/Terrain_new/m6_h4.raw
+file	assets/data/Terrain_new/m10_color.jpg	stored	same	0	assets/data/Terrain_new/m10_color.jpg
+file	assets/data/Terrain_new/detail2.png	stored	same	0	assets/data/Terrain_new/detail2.png
+file	assets/data/Terrain_new/m6_h2.raw	deflated	same	0	assets/data/Terrain_new/m6_h2.raw
+file	assets/data/Terrain_new/m11_color.jpg	stored	same	0	assets/data/Terrain_new/m11_color.jpg
+file	assets/data/sprites/achievements_15x.bspr	deflated	same	0	assets/data/sprites/achievements_15x.bspr
+file	assets/data/sprites/missionsStamp_15x.bspr	deflated	same	0	assets/data/sprites/missionsStamp_15x.bspr
+file	assets/data/sprites/menuAssets_2x.png	stored	same	0	assets/data/sprites/menuAssets_2x.png
+file	assets/data/sprites/missionsStamp.bspr	deflated	same	0	assets/data/sprites/missionsStamp.bspr
+file	assets/data/sprites/menuAssets_4x.bspr	deflated	same	0	assets/data/sprites/menuAssets_4x.bspr
+file	assets/data/sprites/achievements.png	stored	same	0	assets/data/sprites/achievements.png
+file	assets/data/sprites/helpme_15x.bspr	deflated	same	0	assets/data/sprites/helpme_15x.bspr
+file	assets/data/sprites/missionsStampLogos.png	stored	same	0	assets/data/sprites/missionsStampLogos.png
+file	assets/data/sprites/chat_wheel_2x.bspr	deflated	same	0	assets/data/sprites/chat_wheel_2x.bspr
+file	assets/data/sprites/newMarket_2x.png	stored	same	0	assets/data/sprites/newMarket_2x.png
+file	assets/data/sprites/missionsStamp_2x.png	stored	same	0	assets/data/sprites/missionsStamp_2x.png
+file	assets/data/sprites/hudcontrols_15x.png	stored	same	0	assets/data/sprites/hudcontrols_15x.png
+file	assets/data/sprites/tutorial.bspr	deflated	same	0	assets/data/sprites/tutorial.bspr
+file	assets/data/sprites/splashes.bspr	deflated	same	0	assets/data/sprites/splashes.bspr
+file	assets/data/sprites/chat_wheel.bspr	deflated	same	0	assets/data/sprites/chat_wheel.bspr
+file	assets/data/sprites/newMarket.bspr	deflated	delta	0	assets/data/sprites/newMarket.bspr	33.delta	945d92dbf6ef0dbd348e40c582a2bffb7ff3fe075b8a2ce6da6ac89e08bc2273
+file	assets/data/sprites/missionsStampLogos_15x.bspr	deflated	same	0	assets/data/sprites/missionsStampLogos_15x.bspr
+file	assets/data/sprites/screens_15x.png	stored	same	0	assets/data/sprites/screens_15x.png
+file	assets/data/sprites/keyboard_4x.bspr	deflated	same	0	assets/data/sprites/keyboard_4x.bspr
+file	assets/data/sprites/ranks_4x.bspr	deflated	same	0	assets/data/sprites/ranks_4x.bspr
+file	assets/data/sprites/splashes_2x.bspr	deflated	same	0	assets/data/sprites/splashes_2x.bspr
+file	assets/data/sprites/newMarket_15x.bspr	deflated	delta	0	assets/data/sprites/newMarket_15x.bspr	34.delta	0dcd07cc9b564bf7080d772f2cb7dcbfcaebce6ef37411ef55a8777193d384e1
+file	assets/data/sprites/newMarket_4x.bspr	deflated	delta	0	assets/data/sprites/newMarket_4x.bspr	35.delta	19d75254dcbf474e3b9da2cffe3a2fcb0957a96e464d355467c59ceaad7f94f3
+file	assets/data/sprites/missionsStamp_4x.bspr	deflated	same	0	assets/data/sprites/missionsStamp_4x.bspr
+file	assets/data/sprites/screens.bspr	deflated	delta	0	assets/data/sprites/screens.bspr	36.delta	12610f20f596584a8370f0e35202a098e59868c679860decf23206e99c765aae
+file	assets/data/sprites/keyboard.bspr	deflated	same	0	assets/data/sprites/keyboard.bspr
+file	assets/data/sprites/hud.bspr	deflated	delta	0	assets/data/sprites/hud.bspr	37.delta	c5e80ff63742a73475a25881cca813284789e0b42eae28c33d0ae460dc7ad4ce
+file	assets/data/sprites/upsell.png	stored	same	0	assets/data/sprites/upsell.png
+file	assets/data/sprites/keyboard_15x.bspr	deflated	same	0	assets/data/sprites/keyboard_15x.bspr
+file	assets/data/sprites/screens_4x.bspr	deflated	delta	0	assets/data/sprites/screens_4x.bspr	38.delta	71b632480c8da3c3b75bae1d932ca7208ffdbf030aa29a3214b5bc56b2b56c00
+file	assets/data/sprites/tutorial_2x.bspr	deflated	same	0	assets/data/sprites/tutorial_2x.bspr
+file	assets/data/sprites/ranks_2x.png	stored	same	0	assets/data/sprites/ranks_2x.png
+file	assets/data/sprites/hudcontrols_4x.png	stored	same	0	assets/data/sprites/hudcontrols_4x.png
+file	assets/data/sprites/missionsStamp_15x.png	stored	same	0	assets/data/sprites/missionsStamp_15x.png
+file	assets/data/sprites/splashes_4x.bspr	deflated	same	0	assets/data/sprites/splashes_4x.bspr
+file	assets/data/sprites/newMarket_2x.bspr	deflated	delta	0	assets/data/sprites/newMarket_2x.bspr	39.delta	59547e41dcc993b00cd6ba809c20ef513e37c9acf1be5bc395208bafd535e285
+file	assets/data/sprites/tutorial.png	stored	same	0	assets/data/sprites/tutorial.png
+file	assets/data/sprites/plane_packs1_2x.png	stored	same	0	assets/data/sprites/plane_packs1_2x.png
+file	assets/data/sprites/achievements.bspr	deflated	same	0	assets/data/sprites/achievements.bspr
+file	assets/data/sprites/ranks_2x.bspr	deflated	same	0	assets/data/sprites/ranks_2x.bspr
+file	assets/data/sprites/achievements_2x.png	stored	same	0	assets/data/sprites/achievements_2x.png
+file	assets/data/sprites/menuAssets_15x.bspr	deflated	same	0	assets/data/sprites/menuAssets_15x.bspr
+file	assets/data/sprites/splashes.png	stored	same	0	assets/data/sprites/splashes.png
+file	assets/data/sprites/newMarket_15x.png	stored	same	0	assets/data/sprites/newMarket_15x.png
+file	assets/data/sprites/helpme_4x.bspr	deflated	same	0	assets/data/sprites/helpme_4x.bspr
+file	assets/data/sprites/splashes_15x.png	stored	same	0	assets/data/sprites/splashes_15x.png
+file	assets/data/sprites/upsell_15x.bspr	deflated	same	0	assets/data/sprites/upsell_15x.bspr
+file	assets/data/sprites/tutorial_4x.bspr	deflated	same	0	assets/data/sprites/tutorial_4x.bspr
+file	assets/data/sprites/missionsStampLogos_4x.bspr	deflated	same	0	assets/data/sprites/missionsStampLogos_4x.bspr
+file	assets/data/sprites/menuAssets_2x.bspr	deflated	same	0	assets/data/sprites/menuAssets_2x.bspr
+file	assets/data/sprites/chat_wheel_15x.bspr	deflated	same	0	assets/data/sprites/chat_wheel_15x.bspr
+file	assets/data/sprites/ranks.bspr	deflated	same	0	assets/data/sprites/ranks.bspr
+file	assets/data/sprites/splashes_15x.bspr	deflated	same	0	assets/data/sprites/splashes_15x.bspr
+file	assets/data/sprites/plane_packs1_2x.bspr	deflated	same	0	assets/data/sprites/plane_packs1_2x.bspr
+file	assets/data/sprites/upsell_2x.bspr	deflated	same	0	assets/data/sprites/upsell_2x.bspr
+file	assets/data/sprites/helpme.bspr	deflated	same	0	assets/data/sprites/helpme.bspr
+file	assets/data/sprites/menuAssets_15x.png	stored	same	0	assets/data/sprites/menuAssets_15x.png
+file	assets/data/sprites/hud_15x.bspr	deflated	delta	0	assets/data/sprites/hud_15x.bspr	40.delta	bbcf7dc631dd8426f0f5c5b1ae8051cd02ef3c09e0e841a9ab68246f54577157
+file	assets/data/sprites/achievements_15x.png	stored	same	0	assets/data/sprites/achievements_15x.png
+file	assets/data/sprites/plane_packs1.bspr	deflated	same	0	assets/data/sprites/plane_packs1.bspr
+file	assets/data/sprites/hudcontrols.png	stored	same	0	assets/data/sprites/hudcontrols.png
+file	assets/data/sprites/screens_2x.png	stored	same	0	assets/data/sprites/screens_2x.png
+file	assets/data/sprites/screens_4x.png	stored	same	0	assets/data/sprites/screens_4x.png
+file	assets/data/sprites/screens_2x.bspr	deflated	delta	0	assets/data/sprites/screens_2x.bspr	41.delta	90ea11bdedff3f03e0e97596a659b836c37b1018e030486f314c9e78bda6bab5
+file	assets/data/sprites/achievements_2x.bspr	deflated	same	0	assets/data/sprites/achievements_2x.bspr
+file	assets/data/sprites/missionsStampLogos.bspr	deflated	same	0	assets/data/sprites/missionsStampLogos.bspr
+file	assets/data/sprites/screens_15x.bspr	deflated	delta	0	assets/data/sprites/screens_15x.bspr	42.delta	6c5d2df3835ba02ebdb2c050cafccd0f19871d324fc5c0e7037df3c7f33e1e85
+file	assets/data/sprites/chat_wheel_4x.bspr	deflated	same	0	assets/data/sprites/chat_wheel_4x.bspr
+file	assets/data/sprites/missionsStamp_2x.bspr	deflated	same	0	assets/data/sprites/missionsStamp_2x.bspr
+file	assets/data/sprites/hud_2x.bspr	deflated	delta	0	assets/data/sprites/hud_2x.bspr	43.delta	d95171be3296c809aea5484d7af02ce87cf5bd617c77d237a68855ba20150659
+file	assets/data/sprites/plane_packs1_4x.bspr	deflated	same	0	assets/data/sprites/plane_packs1_4x.bspr
+file	assets/data/sprites/upsell.bspr	deflated	same	0	assets/data/sprites/upsell.bspr
+file	assets/data/sprites/missionsStampLogos_2x.png	stored	same	0	assets/data/sprites/missionsStampLogos_2x.png
+file	assets/data/sprites/hudcontrols_2x.png	stored	same	0	assets/data/sprites/hudcontrols_2x.png
+file	assets/data/sprites/menuAssets.png	stored	same	0	assets/data/sprites/menuAssets.png
+file	assets/data/sprites/upsell_2x.png	stored	same	0	assets/data/sprites/upsell_2x.png
+file	assets/data/sprites/plane_packs1.png	stored	same	0	assets/data/sprites/plane_packs1.png
+file	assets/data/sprites/missionsStampLogos_15x.png	stored	same	0	assets/data/sprites/missionsStampLogos_15x.png
+file	assets/data/sprites/screens.png	stored	same	0	assets/data/sprites/screens.png
+file	assets/data/sprites/missionsStampLogos_2x.bspr	deflated	same	0	assets/data/sprites/missionsStampLogos_2x.bspr
+file	assets/data/sprites/splashes_2x.png	stored	same	0	assets/data/sprites/splashes_2x.png
+file	assets/data/sprites/missionsStamp.png	stored	same	0	assets/data/sprites/missionsStamp.png
+file	assets/data/sprites/menuAssets.bspr	deflated	same	0	assets/data/sprites/menuAssets.bspr
+file	assets/data/sprites/achievements_4x.bspr	deflated	same	0	assets/data/sprites/achievements_4x.bspr
+file	assets/data/sprites/ranks.png	stored	same	0	assets/data/sprites/ranks.png
+file	assets/data/sprites/upsell_15x.png	stored	same	0	assets/data/sprites/upsell_15x.png
+file	assets/data/sprites/ranks_15x.png	stored	same	0	assets/data/sprites/ranks_15x.png
+file	assets/data/sprites/helpme_2x.bspr	deflated	same	0	assets/data/sprites/helpme_2x.bspr
+file	assets/data/sprites/keyboard_2x.bspr	deflated	same	0	assets/data/sprites/keyboard_2x.bspr
+file	assets/data/sprites/newMarket.png	stored	same	0	assets/data/sprites/newMarket.png
+file	assets/data/sprites/ranks_15x.bspr	deflated	same	0	assets/data/sprites/ranks_15x.bspr
+file	assets/data/sprites/hud_4x.bspr	deflated	delta	0	assets/data/sprites/hud_4x.bspr	44.delta	29826ed41143c059fa298cc3413a3857d7072a474060778c1f42b207189efa19
+file	assets/data/sprites/ranks_4x.png	stored	same	0	assets/data/sprites/ranks_4x.png
+file	assets/data/sprites/tutorial_2x.png	stored	same	0	assets/data/sprites/tutorial_2x.png
+file	assets/data/sprites/tutorial_4x.png	stored	same	0	assets/data/sprites/tutorial_4x.png
+file	assets/data/HUD/target_2x.png	stored	same	0	assets/data/HUD/target_2x.png
+file	assets/data/HUD/pictureFrame.png	stored	same	0	assets/data/HUD/pictureFrame.png
+file	assets/data/HUD/targetBombing_2x.png	stored	same	0	assets/data/HUD/targetBombing_2x.png
+file	assets/data/HUD/flagArrow_2x.png	stored	same	0	assets/data/HUD/flagArrow_2x.png
+file	assets/data/HUD/hudEffects.png	stored	same	0	assets/data/HUD/hudEffects.png
+file	assets/data/HUD/target.png	stored	same	0	assets/data/HUD/target.png
+file	assets/data/HUD/snapshot_2x.png	stored	same	0	assets/data/HUD/snapshot_2x.png
+file	assets/data/HUD/objectiveArrow.png	stored	same	0	assets/data/HUD/objectiveArrow.png
+file	assets/data/HUD/oilsplatter.png	stored	same	0	assets/data/HUD/oilsplatter.png
+file	assets/data/HUD/flag_blue.png	stored	same	0	assets/data/HUD/flag_blue.png
+file	assets/data/HUD/flagArrow.png	stored	same	0	assets/data/HUD/flagArrow.png
+file	assets/data/HUD/targetObjective.png	stored	same	0	assets/data/HUD/targetObjective.png
+file	assets/data/HUD/cross_2x.png	stored	same	0	assets/data/HUD/cross_2x.png
+file	assets/data/HUD/objective_2x.png	stored	same	0	assets/data/HUD/objective_2x.png
+file	assets/data/HUD/flag_red.png	stored	same	0	assets/data/HUD/flag_red.png
+file	assets/data/HUD/flag_blue_2x.png	stored	same	0	assets/data/HUD/flag_blue_2x.png
+file	assets/data/HUD/targetObjective_2x.png	stored	same	0	assets/data/HUD/targetObjective_2x.png
+file	assets/data/HUD/crossShootHere_2x.png	stored	same	0	assets/data/HUD/crossShootHere_2x.png
+file	assets/data/HUD/targetCam.png	stored	same	0	assets/data/HUD/targetCam.png
+file	assets/data/HUD/crossShootHere.png	stored	same	0	assets/data/HUD/crossShootHere.png
+file	assets/data/HUD/damage_2x.png	stored	same	0	assets/data/HUD/damage_2x.png
+file	assets/data/HUD/objectiveArrow_2x.png	stored	same	0	assets/data/HUD/objectiveArrow_2x.png
+file	assets/data/HUD/hudEffects_2x.png	stored	same	0	assets/data/HUD/hudEffects_2x.png
+file	assets/data/HUD/targetBombing.png	stored	same	0	assets/data/HUD/targetBombing.png
+file	assets/data/HUD/targetArrow_2x.png	stored	same	0	assets/data/HUD/targetArrow_2x.png
+file	assets/data/HUD/targetArrow.png	stored	same	0	assets/data/HUD/targetArrow.png
+file	assets/data/HUD/targetCam_2x.png	stored	same	0	assets/data/HUD/targetCam_2x.png
+file	assets/data/HUD/snapshot.png	stored	same	0	assets/data/HUD/snapshot.png
+file	assets/data/HUD/pictureFrame_2x.png	stored	same	0	assets/data/HUD/pictureFrame_2x.png
+file	assets/data/HUD/objective.png	stored	same	0	assets/data/HUD/objective.png
+file	assets/data/HUD/flag_red_2x.png	stored	same	0	assets/data/HUD/flag_red_2x.png
+file	assets/data/HUD/damage.png	stored	same	0	assets/data/HUD/damage.png
+file	assets/data/HUD/cross.png	stored	same	0	assets/data/HUD/cross.png
+file	assets/data/Sky/highmountains.jpg	stored	same	0	assets/data/Sky/highmountains.jpg
+file	assets/data/Sky/hills.jpg	stored	same	0	assets/data/Sky/hills.jpg
+file	assets/data/Sky/montana.jpg	stored	same	0	assets/data/Sky/montana.jpg
+file	assets/data/Sky/overcast2.jpg	stored	same	0	assets/data/Sky/overcast2.jpg
+file	assets/data/Sky/skydome2.jpg	stored	same	0	assets/data/Sky/skydome2.jpg
+file	assets/data/Sky/blueclouds.jpg	stored	same	0	assets/data/Sky/blueclouds.jpg
+file	assets/data/Sky/sphere.glm	deflated	same	0	assets/data/Sky/sphere.glm
+file	assets/data/Sky/redridges.jpg	stored	same	0	assets/data/Sky/redridges.jpg
+file	assets/data/Sky/clouds.raw	deflated	same	0	assets/data/Sky/clouds.raw
+file	assets/data/Sky/haze.jpg	stored	same	0	assets/data/Sky/haze.jpg
+file	assets/data/Sky/skydome3.jpg	stored	same	0	assets/data/Sky/skydome3.jpg
+file	assets/data/Sky/skydome.jpg	stored	same	0	assets/data/Sky/skydome.jpg
+file	assets/data/Sky/sphere1000.glm	deflated	same	0	assets/data/Sky/sphere.glm
+file	assets/data/Sky/night.jpg	stored	same	0	assets/data/Sky/night.jpg
+file	assets/data/Sky/dirt.jpg	stored	same	0	assets/data/Sky/dirt.jpg
+file	assets/data/Sky/winter.jpg	stored	same	0	assets/data/Sky/winter.jpg
+file	assets/data/Sky/redsunset.jpg	stored	same	0	assets/data/Sky/redsunset.jpg
+file	assets/data/market/list.cfg	deflated	same	0	assets/data/market/list.cfg
+file	assets/data/market/planebundle5.cfg	stored	same	0	assets/data/market/planebundle5.cfg
+file	assets/data/market/campaign2.cfg	stored	same	0	assets/data/market/campaign2.cfg
+file	assets/data/market/planebundle3.cfg	stored	same	0	assets/data/market/planebundle3.cfg
+file	assets/data/market/planebundle1.cfg	stored	same	0	assets/data/market/planebundle1.cfg
+file	assets/data/market/planebundle2.cfg	stored	same	0	assets/data/market/planebundle2.cfg
+file	assets/data/market/planebundle6.cfg	stored	same	0	assets/data/market/planebundle6.cfg
+file	assets/data/market/planebundle4.cfg	stored	same	0	assets/data/market/planebundle4.cfg
+file	assets/data/skirmish/skirmish06.cfg	deflated	same	0	assets/data/skirmish/skirmish06.cfg
+file	assets/data/skirmish/skirmish16.cfg	deflated	same	0	assets/data/skirmish/skirmish16.cfg
+file	assets/data/skirmish/skirmish09.cfg	deflated	same	0	assets/data/skirmish/skirmish09.cfg
+file	assets/data/skirmish/skirmish04.cfg	deflated	same	0	assets/data/skirmish/skirmish04.cfg
+file	assets/data/skirmish/skirmish14.cfg	deflated	same	0	assets/data/skirmish/skirmish14.cfg
+file	assets/data/skirmish/skirmish01.cfg	deflated	same	0	assets/data/skirmish/skirmish01.cfg
+file	assets/data/skirmish/skirmish03.cfg	deflated	same	0	assets/data/skirmish/skirmish03.cfg
+file	assets/data/skirmish/skirmish07.cfg	deflated	same	0	assets/data/skirmish/skirmish07.cfg
+file	assets/data/skirmish/skirmish10.cfg	deflated	same	0	assets/data/skirmish/skirmish10.cfg
+file	assets/data/skirmish/skirmish18.cfg	deflated	same	0	assets/data/skirmish/skirmish18.cfg
+file	assets/data/skirmish/skirmish13.cfg	deflated	same	0	assets/data/skirmish/skirmish13.cfg
+file	assets/data/skirmish/skirmish15.cfg	deflated	same	0	assets/data/skirmish/skirmish15.cfg
+file	assets/data/skirmish/skirmish08.cfg	deflated	same	0	assets/data/skirmish/skirmish08.cfg
+file	assets/data/skirmish/skirmish17.cfg	deflated	same	0	assets/data/skirmish/skirmish17.cfg
+file	assets/data/skirmish/skirmish12.cfg	deflated	same	0	assets/data/skirmish/skirmish12.cfg
+file	assets/data/skirmish/skirmish05.cfg	deflated	same	0	assets/data/skirmish/skirmish05.cfg
+file	assets/data/skirmish/skirmish02.cfg	deflated	same	0	assets/data/skirmish/skirmish02.cfg
+file	assets/data/skirmish/skirmish11.cfg	deflated	same	0	assets/data/skirmish/skirmish11.cfg
+file	assets/data/gu/gameupdate.cfg	deflated	same	0	assets/data/gu/gameupdate.cfg
+file	assets/data/particles/glow1.raw	deflated	same	0	assets/data/particles/glow1.raw
+file	assets/data/particles/rainDropNM.png	stored	same	0	assets/data/particles/rainDropNM.png
+file	assets/data/particles/waterparticle.png	stored	same	0	assets/data/particles/waterparticle.png
+file	assets/data/particles/stretcherbase_smoke.png	stored	same	0	assets/data/particles/stretcherbase_smoke.png
+file	assets/data/particles/splashWater.png	stored	same	0	assets/data/particles/splashWater.png
+file	assets/data/particles/vintageBlur.raw	deflated	same	0	assets/data/particles/vintageBlur.raw
+file	assets/data/particles/explosionDirt.png	stored	same	0	assets/data/particles/explosionDirt.png
+file	assets/data/particles/glow2.raw	deflated	same	0	assets/data/particles/glow2.raw
+file	assets/data/particles/dusting.png	stored	same	0	assets/data/particles/dusting.png
+file	assets/data/particles/particlefx_inverted.png	stored	same	0	assets/data/particles/particlefx_inverted.png
+file	assets/data/particles/contrail.raw	deflated	same	0	assets/data/particles/contrail.raw
+file	assets/data/particles/bullet.raw	deflated	same	0	assets/data/particles/bullet.raw
+file	assets/data/particles/rocketsmoke.raw	deflated	same	0	assets/data/particles/rocketsmoke.raw
+file	assets/data/particles/sun.raw	deflated	same	0	assets/data/particles/sun.raw
+file	assets/data/particles/small_debris.png	stored	same	0	assets/data/particles/small_debris.png
+file	assets/data/particles/smoke1.png	stored	same	0	assets/data/particles/smoke1.png
+file	assets/data/particles/shells.png	stored	same	0	assets/data/particles/shells.png
+file	assets/data/particles/watertrail.png	stored	same	0	assets/data/particles/watertrail.png
+file	assets/data/particles/snowFlake.png	stored	same	0	assets/data/particles/snowFlake.png
+file	assets/data/particles/particlefx.png	stored	same	0	assets/data/particles/particlefx.png
+file	assets/data/particles/muzzle.png	stored	same	0	assets/data/particles/muzzle.png
+file	assets/data/particles/grid.png	stored	same	0	assets/data/particles/grid.png
+file	assets/data/particles/smoke2.png	stored	same	0	assets/data/particles/smoke2.png
+file	assets/data/particles/speedeffect.png	stored	same	0	assets/data/particles/speedeffect.png
+file	assets/data/particles/rainDrop.png	stored	same	0	assets/data/particles/rainDrop.png
+file	assets/data/particles/explosionWater.png	stored	same	0	assets/data/particles/explosionWater.png
+file	assets/data/particles/snow.png	stored	same	0	assets/data/particles/snow.png
+file	assets/data/missionsEdt/sneakpeek.edt	deflated	same	0	assets/data/missionsEdt/sneakpeek.edt
+file	assets/data/missionsEdt/3_the_bloody_west.edt	deflated	same	0	assets/data/missionsEdt/3_the_bloody_west.edt
+file	assets/data/missionsEdt/1_on_the_front.edt	deflated	same	0	assets/data/missionsEdt/1_on_the_front.edt
+file	assets/data/missionsEdt/burningskies.edt	deflated	same	0	assets/data/missionsEdt/burningskies.edt
+file	assets/data/missionsEdt/blacksquadron.edt	deflated	same	0	assets/data/missionsEdt/blacksquadron.edt
+file	assets/data/missionsEdt/acearena.edt	deflated	same	0	assets/data/missionsEdt/acearena.edt
+file	assets/data/missionsEdt/morningglory.edt	deflated	same	0	assets/data/missionsEdt/morningglory.edt
+file	assets/data/missionsEdt/blizzard.edt	deflated	same	0	assets/data/missionsEdt/blizzard.edt
+file	assets/data/missionsEdt/fallen.edt	deflated	same	0	assets/data/missionsEdt/fallen.edt
+file	assets/data/missionsEdt/redfury.edt	deflated	same	0	assets/data/missionsEdt/redfury.edt
+file	assets/data/missionsEdt/2_new_horizon.edt	deflated	same	0	assets/data/missionsEdt/2_new_horizon.edt
+file	assets/data/missionsEdt/airbornnemesis.edt	deflated	same	0	assets/data/missionsEdt/airbornnemesis.edt
+file	assets/data/missionsEdt/menofhonor.edt	deflated	same	0	assets/data/missionsEdt/menofhonor.edt
+file	assets/data/missionsEdt/10_knights_of_the_sky.edt	deflated	same	0	assets/data/missionsEdt/10_knights_of_the_sky.edt
+file	assets/data/missionsEdt/deathpeaks.edt	deflated	same	0	assets/data/missionsEdt/deathpeaks.edt
+file	assets/data/missionsEdt/secretdelivery.edt	deflated	same	0	assets/data/missionsEdt/secretdelivery.edt
+file	assets/data/missionsEdt/skiepatrol.edt	deflated	same	0	assets/data/missionsEdt/skiepatrol.edt
+file	assets/data/missionsEdt/birdsofpray.edt	deflated	same	0	assets/data/missionsEdt/birdsofpray.edt
+file	assets/data/missionsEdt/stormrider.edt	deflated	same	0	assets/data/missionsEdt/stormrider.edt
+file	assets/data/missionsEdt/wingmen.edt	deflated	same	0	assets/data/missionsEdt/wingmen.edt
+file	assets/data/missionsEdt/burningrudder.edt	deflated	same	0	assets/data/missionsEdt/burningrudder.edt
+file	assets/data/missionsEdt/frozenwings.edt	deflated	same	0	assets/data/missionsEdt/frozenwings.edt
+file	assets/data/missionsEdt/killcount.edt	deflated	same	0	assets/data/missionsEdt/killcount.edt
+file	assets/data/missionsEdt/escape.edt	deflated	same	0	assets/data/missionsEdt/escape.edt
+file	assets/data/missionsEdt/topkill.edt	deflated	same	0	assets/data/missionsEdt/topkill.edt
+file	assets/data/missionsEdt/7_heroic_stand.edt	deflated	same	0	assets/data/missionsEdt/7_heroic_stand.edt
+file	assets/data/missionsEdt/endgame.edt	deflated	same	0	assets/data/missionsEdt/endgame.edt
+file	assets/data/missionsEdt/wingsofwar.edt	deflated	same	0	assets/data/missionsEdt/wingsofwar.edt
+file	assets/data/missionsEdt/sttpa.edt	deflated	same	0	assets/data/missionsEdt/sttpa.edt
+file	assets/data/missionsEdt/redmesa.edt	deflated	same	0	assets/data/missionsEdt/redmesa.edt
+file	assets/data/missionsEdt/11_frozen_birds.edt	deflated	same	0	assets/data/missionsEdt/11_frozen_birds.edt
+file	assets/data/missionsEdt/9_operation_havoc.edt	deflated	same	0	assets/data/missionsEdt/9_operation_havoc.edt
+file	assets/data/missionsEdt/8_infiltration.edt	deflated	same	0	assets/data/missionsEdt/8_infiltration.edt
+file	assets/data/missionsEdt/4_code_name_night_owl.edt	deflated	same	0	assets/data/missionsEdt/4_code_name_night_owl.edt
+file	assets/data/missionsEdt/12_into_the_sun.edt	deflated	same	0	assets/data/missionsEdt/12_into_the_sun.edt
+file	assets/data/missionsEdt/5_hide_and_seek.edt	deflated	same	0	assets/data/missionsEdt/5_hide_and_seek.edt
+file	assets/data/missionsEdt/rideronthestorm.edt	deflated	same	0	assets/data/missionsEdt/rideronthestorm.edt
+file	assets/data/missionsEdt/squadron.edt	deflated	same	0	assets/data/missionsEdt/squadron.edt
+file	assets/data/missionsEdt/farm_andrei.edt	deflated	same	0	assets/data/missionsEdt/farm_andrei.edt
+file	assets/data/missionsEdt/thefallenones.edt	deflated	same	0	assets/data/missionsEdt/thefallenones.edt
+file	assets/data/missionsEdt/6_the_train.edt	deflated	same	0	assets/data/missionsEdt/6_the_train.edt
+file	assets/data/missionsEdt/moonlightfrag.edt	deflated	same	0	assets/data/missionsEdt/moonlightfrag.edt
+file	assets/data/sounds/amb_a_0.mp3	stored	same	0	assets/data/sounds/amb_a_0.mp3
+file	assets/data/sounds/double_kill.ogg	stored	same	0	assets/data/sounds/double_kill.ogg
+file	assets/data/sounds/3frags.ogg	stored	same	0	assets/data/sounds/3frags.ogg
+file	assets/data/sounds/camera_shutter_1.ogg	stored	same	0	assets/data/sounds/camera_shutter_1.ogg
+file	assets/data/sounds/2frags.ogg	stored	same	0	assets/data/sounds/2frags.ogg
+file	assets/data/sounds/wind_1.ogg	stored	same	0	assets/data/sounds/wind_1.ogg
+file	assets/data/sounds/beep.ogg	stored	same	0	assets/data/sounds/beep.ogg
+file	assets/data/sounds/flak_explosion_1.ogg	stored	same	0	assets/data/sounds/flak_explosion_1.ogg
+file	assets/data/sounds/bullet_hit_2.ogg	stored	same	0	assets/data/sounds/bullet_hit_2.ogg
+file	assets/data/sounds/mgun_jam_1.ogg	stored	same	0	assets/data/sounds/mgun_jam_1.ogg
+file	assets/data/sounds/dive_explosion_1.ogg	stored	same	0	assets/data/sounds/dive_explosion_1.ogg
+file	assets/data/sounds/maneuver_1.ogg	stored	same	0	assets/data/sounds/maneuver_1.ogg
+file	assets/data/sounds/engine_stall.ogg	stored	same	0	assets/data/sounds/engine_stall.ogg
+file	assets/data/sounds/rampage.ogg	stored	same	0	assets/data/sounds/rampage.ogg
+file	assets/data/sounds/bullet_pass_by1.ogg	stored	same	0	assets/data/sounds/bullet_pass_by1.ogg
+file	assets/data/sounds/tiedlead.ogg	stored	same	0	assets/data/sounds/tiedlead.ogg
+file	assets/data/sounds/wood_hit_3.ogg	stored	same	0	assets/data/sounds/wood_hit_3.ogg
+file	assets/data/sounds/wood_hit_2.ogg	stored	same	0	assets/data/sounds/wood_hit_2.ogg
+file	assets/data/sounds/ultrakill.ogg	stored	same	0	assets/data/sounds/ultrakill.ogg
+file	assets/data/sounds/bullet_pass_by2.ogg	stored	same	0	assets/data/sounds/bullet_pass_by2.ogg
+file	assets/data/sounds/crop_spray_1.ogg	stored	same	0	assets/data/sounds/crop_spray_1.ogg
+file	assets/data/sounds/engine_stop.ogg	stored	same	0	assets/data/sounds/engine_stop.ogg
+file	assets/data/sounds/airplane_explosion_1.ogg	stored	same	0	assets/data/sounds/airplane_explosion_1.ogg
+file	assets/data/sounds/takenlead.ogg	stored	same	0	assets/data/sounds/takenlead.ogg
+file	assets/data/sounds/bomb_release_1.ogg	stored	same	0	assets/data/sounds/bomb_release_1.ogg
+file	assets/data/sounds/mgun_1.ogg	stored	same	0	assets/data/sounds/mgun_1.ogg
+file	assets/data/sounds/wood_hit_5.ogg	stored	same	0	assets/data/sounds/wood_hit_5.ogg
+file	assets/data/sounds/healthpickup.ogg	stored	same	0	assets/data/sounds/healthpickup.ogg
+file	assets/data/sounds/explosion_2.ogg	stored	same	0	assets/data/sounds/explosion_2.ogg
+file	assets/data/sounds/quaddamage.ogg	stored	same	0	assets/data/sounds/quaddamage.ogg
+file	assets/data/sounds/button_click.ogg	stored	same	0	assets/data/sounds/button_click.ogg
+file	assets/data/sounds/bomb_explosion_1.ogg	stored	same	0	assets/data/sounds/bomb_explosion_1.ogg
+file	assets/data/sounds/engine_loop.ogg	stored	same	0	assets/data/sounds/engine_loop.ogg
+file	assets/data/sounds/1frag.ogg	stored	same	0	assets/data/sounds/1frag.ogg
+file	assets/data/sounds/bullet_hit_1.ogg	stored	same	0	assets/data/sounds/bullet_hit_1.ogg
+file	assets/data/sounds/explosion_1.ogg	stored	same	0	assets/data/sounds/explosion_1.ogg
+file	assets/data/sounds/air_raid_siren_1.ogg	stored	same	0	assets/data/sounds/air_raid_siren_1.ogg
+file	assets/data/sounds/thunder.ogg	stored	same	0	assets/data/sounds/thunder.ogg
+file	assets/data/sounds/amb_b_0.mp3	stored	same	0	assets/data/sounds/amb_b_0.mp3
+file	assets/data/sounds/engine_start.ogg	stored	same	0	assets/data/sounds/engine_start.ogg
+file	assets/data/sounds/firstblood.ogg	stored	same	0	assets/data/sounds/firstblood.ogg
+file	assets/data/sounds/alert.ogg	stored	same	0	assets/data/sounds/alert.ogg
+file	assets/data/sounds/mgun_2.ogg	stored	same	0	assets/data/sounds/mgun_2.ogg
+file	assets/data/sounds/water_splash_1.ogg	stored	same	0	assets/data/sounds/water_splash_1.ogg
+file	assets/data/sounds/monster_kill.ogg	stored	same	0	assets/data/sounds/monster_kill.ogg
+file	assets/data/sounds/godlike.ogg	stored	same	0	assets/data/sounds/godlike.ogg
+file	assets/data/sounds/engine_distant.ogg	stored	same	0	assets/data/sounds/engine_distant.ogg
+file	assets/data/sounds/dive_explosion_2.ogg	stored	same	0	assets/data/sounds/dive_explosion_2.ogg
+file	assets/data/sounds/redleads.ogg	stored	same	0	assets/data/sounds/redleads.ogg
+file	assets/data/sounds/unstoppable.ogg	stored	same	0	assets/data/sounds/unstoppable.ogg
+file	assets/data/sounds/triple_kill.ogg	stored	same	0	assets/data/sounds/triple_kill.ogg
+file	assets/data/sounds/lostlead.ogg	stored	same	0	assets/data/sounds/lostlead.ogg
+file	assets/data/sounds/wood_hit_1.ogg	stored	same	0	assets/data/sounds/wood_hit_1.ogg
+file	assets/data/sounds/blueleads.ogg	stored	same	0	assets/data/sounds/blueleads.ogg
+file	assets/data/sounds/wood_hit_4.ogg	stored	same	0	assets/data/sounds/wood_hit_4.ogg
+file	assets/mng_left_up_corner.png	stored	same	0	assets/mng_left_up_corner.png
+file	assets/mng_left_down_corner.png	stored	same	0	assets/mng_left_down_corner.png
+file	assets/NUSDK_close_down.png	stored	same	0	assets/NUSDK_close_down.png
+file	assets/NUSDK_close_normal.png	stored	same	0	assets/NUSDK_close_normal.png
+file	assets/NUSDK_Strings.xls	deflated	same	0	assets/NUSDK_Strings.xls
+file	assets/test_ad.png	stored	same	0	assets/test_ad.png
+file	assets/NUSDK_French.str	deflated	same	0	assets/NUSDK_French.str
+file	assets/mng_right.png	stored	same	0	assets/mng_right.png
+file	assets/mng_left.png	stored	same	0	assets/mng_left.png
+file	assets/mng_up.png	stored	same	0	assets/mng_up.png
+file	assets/image/vast/ms_big_play_01.png	stored	same	0	assets/image/vast/ms_big_play_01.png
+file	assets/image/vast/video_player_control_rew_p.png	stored	same	0	assets/image/vast/video_player_control_rew_p.png
+file	assets/image/vast/ms_banner_close_01.png	stored	same	0	assets/image/vast/ms_banner_close_01.png
+file	assets/image/vast/video_player_control_play_p.png	stored	same	0	assets/image/vast/video_player_control_play_p.png
+file	assets/image/vast/ms_close_01.png	stored	same	0	assets/image/vast/ms_close_01.png
+file	assets/image/vast/video_player_control_play_n.png	stored	same	0	assets/image/vast/video_player_control_play_n.png
+file	assets/image/vast/ms_close_02.png	stored	same	0	assets/image/vast/ms_close_02.png
+file	assets/image/vast/top_bg.png	stored	same	0	assets/image/vast/top_bg.png
+file	assets/image/vast/video_player_control_pause_p.png	stored	same	0	assets/image/vast/video_player_control_pause_p.png
+file	assets/image/vast/ms_sound_bar_blue_h.9.png	stored	same	0	assets/image/vast/ms_sound_bar_blue_h.9.png
+file	assets/image/vast/video_player_control_vol_icon.png	stored	same	0	assets/image/vast/video_player_control_vol_icon.png
+file	assets/image/vast/ms_v_bar_gray_full.9.png	stored	same	0	assets/image/vast/ms_v_bar_gray_full.9.png
+file	assets/image/vast/m_non_skip_ad.png	stored	same	0	assets/image/vast/m_non_skip_ad.png
+file	assets/image/vast/content_bottom_controller_bg.png	stored	same	0	assets/image/vast/content_bottom_controller_bg.png
+file	assets/image/vast/ms_sound_bar_h.9.png	stored	same	0	assets/image/vast/ms_sound_bar_h.9.png
+file	assets/image/vast/ms_open.png	stored	same	0	assets/image/vast/ms_open.png
+file	assets/image/vast/ms_sound_handle.png	stored	same	0	assets/image/vast/ms_sound_handle.png
+file	assets/image/vast/3.png	stored	same	0	assets/image/vast/3.png
+file	assets/image/vast/video_player_control_vol_icon_p.png	stored	same	0	assets/image/vast/video_player_control_vol_icon_p.png
+file	assets/image/vast/ms_v_bar_blue_full.9.png	stored	same	0	assets/image/vast/ms_v_bar_blue_full.9.png
+file	assets/image/vast/ms_big_play_02.png	stored	same	0	assets/image/vast/ms_big_play_02.png
+file	assets/image/vast/m_logo_01.png	stored	same	0	assets/image/vast/m_logo_01.png
+file	assets/image/vast/video_player_control_ff_p.png	stored	same	0	assets/image/vast/video_player_control_ff_p.png
+file	assets/image/vast/1.png	stored	same	0	assets/image/vast/1.png
+file	assets/image/vast/8.png	stored	same	0	assets/image/vast/8.png
+file	assets/image/vast/ms_sound_board.png	stored	same	0	assets/image/vast/ms_sound_board.png
+file	assets/image/vast/m_ad.png	stored	same	0	assets/image/vast/m_ad.png
+file	assets/image/vast/m_logo_02.png	stored	same	0	assets/image/vast/m_logo_02.png
+file	assets/image/vast/2.png	stored	same	0	assets/image/vast/2.png
+file	assets/image/vast/video_player_control_pause_n.png	stored	same	0	assets/image/vast/video_player_control_pause_n.png
+file	assets/image/vast/7.png	stored	same	0	assets/image/vast/7.png
+file	assets/image/vast/m_sound_02.png	stored	same	0	assets/image/vast/m_sound_02.png
+file	assets/image/vast/m_sound_01.png	stored	same	0	assets/image/vast/m_sound_01.png
+file	assets/image/vast/m_skip_ad.png	stored	same	0	assets/image/vast/m_skip_ad.png
+file	assets/image/vast/video_player_control_rew_n.png	stored	same	0	assets/image/vast/video_player_control_rew_n.png
+file	assets/image/vast/bottom_controller_bg.png	stored	same	0	assets/image/vast/bottom_controller_bg.png
+file	assets/image/vast/4.png	stored	same	0	assets/image/vast/4.png
+file	assets/image/vast/6.png	stored	same	0	assets/image/vast/6.png
+file	assets/image/vast/ms_banner_close_02.png	stored	same	0	assets/image/vast/ms_banner_close_02.png
+file	assets/image/vast/5.png	stored	same	0	assets/image/vast/5.png
+file	assets/image/vast/ms_bar_full.9.png	stored	same	0	assets/image/vast/ms_bar_full.9.png
+file	assets/image/vast/video_player_control_ff_n.png	stored	same	0	assets/image/vast/video_player_control_ff_n.png
+file	assets/image/vast/video_player_control_vol_mute_icon_d.png	stored	same	0	assets/image/vast/video_player_control_vol_mute_icon_d.png
+file	assets/image/vast/m_loading_text.png	stored	same	0	assets/image/vast/m_loading_text.png
+file	assets/image/closebtn.png	stored	same	0	assets/image/closebtn.png
+file	assets/NUSDK_Spanish.str	deflated	same	0	assets/NUSDK_French.str
+file	assets/NUSDK_German.str	deflated	same	0	assets/NUSDK_French.str
+file	org/apache/http/entity/mime/version.properties	deflated	same	0	org/apache/http/entity/mime/version.properties
+file	classes2.dex	deflated	part	classes.dex
+file	classes3.dex	deflated	part	translator/bootstrap.dex
+file	lib/arm64-v8a/libpmcetpd.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libpmcetpd.so
+file	lib/arm64-v8a/libarm32g-libpmcetpd.so	deflated	same	0	lib/armeabi/libpmcetpd.so
+file	lib/arm64-v8a/libgame.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libgame.so
+file	lib/arm64-v8a/libarm32g-libgame.so	deflated	delta	0	lib/armeabi-v7a/libgame.so	45.delta	931b05a938c7d2a9e557a198b5b8b7b31ec3b0f6390f9b4024bec16fbca1eba3
+file	lib/arm64-v8a/libfmodex.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libfmodex.so
+file	lib/arm64-v8a/libarm32g-libfmodex.so	deflated	same	0	lib/armeabi-v7a/libfmodex.so
+file	lib/arm64-v8a/libarm32.so	deflated	part	translator/arm64-v8a/libarm32.so
+file	lib/arm64-v8a/libarm32s-arm32-agent.so	deflated	part	translator/arm32-agent
+file	lib/arm64-v8a/libarm32s-linker.so	deflated	part	translator/sysroot/bin/linker
+file	lib/arm64-v8a/libarm32s-libEGL.so	deflated	part	translator/sysroot/lib/libEGL.so
+file	lib/arm64-v8a/libarm32s-libGLESv1_CM.so	deflated	part	translator/sysroot/lib/libGLESv1_CM.so
+file	lib/arm64-v8a/libarm32s-libGLESv2.so	deflated	part	translator/sysroot/lib/libGLESv2.so
+file	lib/arm64-v8a/libarm32s-libGLESv3.so	deflated	part	translator/sysroot/lib/libGLESv3.so
+file	lib/arm64-v8a/libarm32s-libOpenMAXAL.so	deflated	part	translator/sysroot/lib/libOpenMAXAL.so
+file	lib/arm64-v8a/libarm32s-libOpenSLES.so	deflated	part	translator/sysroot/lib/libOpenSLES.so
+file	lib/arm64-v8a/libarm32s-libaaudio.so	deflated	part	translator/sysroot/lib/libaaudio.so
+file	lib/arm64-v8a/libarm32s-libamidi.so	deflated	part	translator/sysroot/lib/libamidi.so
+file	lib/arm64-v8a/libarm32s-libandroid.so	deflated	part	translator/sysroot/lib/libandroid.so
+file	lib/arm64-v8a/libarm32s-libarm32absent.so	deflated	part	translator/sysroot/lib/libarm32absent.so
+file	lib/arm64-v8a/libarm32s-libarm32compat.so	deflated	part	translator/sysroot/lib/libarm32compat.so
+file	lib/arm64-v8a/libarm32s-libc++.so	deflated	part	translator/sysroot/lib/libc++.so
+file	lib/arm64-v8a/libarm32s-libc.so	deflated	part	translator/sysroot/lib/libc.so
+file	lib/arm64-v8a/libarm32s-libcamera2ndk.so	deflated	part	translator/sysroot/lib/libcamera2ndk.so
+file	lib/arm64-v8a/libarm32s-libdl.so	deflated	part	translator/sysroot/lib/libdl.so
+file	lib/arm64-v8a/libarm32s-libjnigraphics.so	deflated	part	translator/sysroot/lib/libjnigraphics.so
+file	lib/arm64-v8a/libarm32s-liblog.so	deflated	part	translator/sysroot/lib/liblog.so
+file	lib/arm64-v8a/libarm32s-libm.so	deflated	part	translator/sysroot/lib/libm.so
+file	lib/arm64-v8a/libarm32s-libmediandk.so	deflated	part	translator/sysroot/lib/libmediandk.so
+file	lib/arm64-v8a/libarm32s-libnativewindow.so	deflated	part	translator/sysroot/lib/libnativewindow.so
+file	lib/arm64-v8a/libarm32s-libstdc++.so	deflated	part	translator/sysroot/lib/libstdc++.so
+file	lib/arm64-v8a/libarm32s-libsync.so	deflated	part	translator/sysroot/lib/libsync.so
+file	lib/arm64-v8a/libarm32s-libz.so	deflated	part	translator/sysroot/lib/libz.so
+file	lib/arm64-v8a/libarm32on64-settings.so	deflated	own	0.own
+file	assets/arm32on64/NOTICES.txt	deflated	part	translator/notices/NOTICES.txt
+file	assets/arm32on64/android-NOTICE.html.gz	deflated	part	translator/notices/android-NOTICE.html.gz
+file	assets/arm32on64/ndk-NOTICE.gz	deflated	part	translator/notices/ndk-NOTICE.gz

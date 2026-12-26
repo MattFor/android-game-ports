@@ -1,0 +1,27 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  # A rehearsal: a manual run builds and signs the APKs and publishes nothing.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  patcher:
+    needs: ci
+    uses: ./.github/workflows/patcher.yml
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      games: games/pixel-mall
+    secrets:
+      ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+      ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}

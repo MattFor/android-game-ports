@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# build.sh WORK: build the translator from its pinned source: WORK/arm32on64-pack and WORK/bundle.
+# build.sh WORK: build the translator from its pinned source: WORK/arm32on64-pack, WORK/bundle and WORK/bootstrap.dex.
 # Needs git, Go, JDK 17, ANDROID_HOME (platform android-34, build-tools 36.0.0), and Docker for upstream's build steps.
 # Upstream fetches its own NDK (r25c), Dynarmic, and the 32-bit system libraries of Android 6.
 set -euo pipefail
@@ -46,3 +46,4 @@ export ANDROID_HOME=$sdk
 (cd "$src" && CGO_ENABLED=0 GOFLAGS=-mod=readonly go build -trimpath -o "$work/arm32on64-pack" ./cmd/arm32on64)
 rm -rf "$work/bundle"
 cp -R "$src/build/runtime/bundle" "$work/bundle"
+cp "$src/internal/bootstrap/bootstrap.dex" "$work/"

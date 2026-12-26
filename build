@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# build: rebuild an old Android game from your own copy, for phones that run only 64-bit apps.
+# build: rebuild an old Android game from the player's own copy, for phones that run only 64-bit apps.
 set -euo pipefail
 here=$(dirname "$(readlink -f "$0")")
 

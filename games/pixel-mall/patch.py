@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(sys.argv[1])
 VERSION, CODE, KIT = sys.argv[2:]
 assert re.fullmatch(r"\d+\.\d+\.\d+", VERSION) and int(CODE) > 11, "EDITION_VERSION is X.Y.Z, VERSION_CODE is above 11"
-EDITION, LINK = f"MattFor Edition v{VERSION}", "ko-fi.com/mattfor"
+EDITION, LINK = f"MattFor Edition v{VERSION}", "https://ko-fi.com/mattfor"
 HERE = Path(__file__).resolve().parent
 SM = ROOT / "smali"
 GAME = "com/animoca/pixelmall/"
@@ -604,7 +604,7 @@ def labels():
 			sig=sig,
 		)
 
-	view = f"L{GAME}FruitCCSettingView;"
+	view, sprite = f"L{GAME}FruitCCSettingView;", f"L{DC}dcgraphicengine/DCSprite;"
 	with Smali(GAME + "FruitCCSettingView") as s:
 		s.sub(
 			'    const-string v0, "Sound"\n',
@@ -612,35 +612,61 @@ def labels():
 
     const/16 v1, 0x10
 
-    const/high16 v2, 0x43d20000    # 420.0f
+    const/high16 v2, 0x43200000    # 160.0f
 
-    invoke-virtual {{p0, v0, v1, v2}}, {view}->addLine(Ljava/lang/String;IF){label}
+    const v3, 0x43ce8000    # 413.0f
 
-    const-string v0, "Support MattFor\\'s ports: {LINK}"
+    invoke-virtual {{p0, v0, v1, v2, v3}}, {view}->addLine(Ljava/lang/String;IFF){label}
 
-    const/16 v1, 0xd
+    new-instance v0, {sprite}
 
-    const/high16 v2, 0x43dd0000    # 442.0f
+    const-string v1, "port_support.png"
 
-    invoke-virtual {{p0, v0, v1, v2}}, {view}->addLine(Ljava/lang/String;IF){label}
+    invoke-direct {{v0, v1}}, {sprite}-><init>(Ljava/lang/String;)V
 
-    move-result-object v0
+    iput-object v0, p0, {view}->supportButton:{sprite}
 
-    iput-object v0, p0, {view}->linkLabel:{label}
+    const/high16 v1, 0x3f000000    # 0.5f
+
+    invoke-virtual {{v0, v1, v1}}, {sprite}->setAnchorPoint(FF)V
+
+    const/high16 v3, 0x43db0000    # 438.0f
+
+    invoke-virtual {{p0, v2, v3}}, {view}->posFromXIB(FF){ccp}
+
+    move-result-object v1
+
+    invoke-virtual {{v0, v1}}, {sprite}->setPosition({ccp})V
+
+    sget v1, {view}->PIXELSCALE:F
+
+    invoke-virtual {{v0, v1}}, {sprite}->setScale(F)V
+
+    const/4 v1, 0x5
+
+    invoke-virtual {{p0, v0, v1}}, {view}->addChild(Lorg/cocos2d/nodes/CCNode;I)Lorg/cocos2d/nodes/CCNode;
+
+    const-string v0, "Support MattFor\\'s ports on Ko-fi"
+
+    const/16 v1, 0xe
+
+    const/high16 v2, 0x43310000    # 177.0f
+
+    invoke-virtual {{p0, v0, v1, v2, v3}}, {view}->addLine(Ljava/lang/String;IFF){label}
 
     const-string v0, "Sound"
 """,
 			sig="setupInfoLabels()V",
 		)
-		s.sub("# instance fields\n", f"# instance fields\n.field private linkLabel:{label}\n\n")
+		s.sub("# instance fields\n", f"# instance fields\n.field private supportButton:{sprite}\n\n")
 		s.sub(
 			"    .prologue\n",
 			f"""    .prologue
-    iget-object v0, p0, {view}->linkLabel:{label}
+    iget-object v0, p0, {view}->supportButton:{sprite}
 
     if-eqz v0, :no_link
 
-    invoke-virtual {{v0, p1}}, {label}->convertTouchToNodeSpaceAR(Landroid/view/MotionEvent;){ccp}
+    invoke-virtual {{v0, p1}}, {sprite}->convertTouchToNodeSpaceAR(Landroid/view/MotionEvent;){ccp}
 
     move-result-object v1
 
@@ -654,7 +680,7 @@ def labels():
 
     if-eqz v0, :no_link
 
-    const-string v0, "https://{LINK}"
+    const-string v0, "{LINK}"
 
     sget-object v1, L{DC}iPhoneToAndroid/NSObject;->sharedActivity:Landroid/app/Activity;
 
@@ -669,7 +695,7 @@ def labels():
 			sig="ccTouchesBegan(Landroid/view/MotionEvent;)Z",
 		)
 		s.add(f"""
-.method protected addLine(Ljava/lang/String;IF){label}
+.method protected addLine(Ljava/lang/String;IFF){label}
     .locals 5
 
     move-object v0, p1
@@ -688,9 +714,7 @@ def labels():
 
     move-result-object v0
 
-    const/high16 v1, 0x43200000    # 160.0f
-
-    invoke-virtual {{p0, v1, p3}}, {view}->posFromXIB(FF){ccp}
+    invoke-virtual {{p0, p3, p4}}, {view}->posFromXIB(FF){ccp}
 
     move-result-object v1
 

@@ -3,7 +3,7 @@
 [![CI](https://github.com/MattFor/android-game-ports/actions/workflows/ci.yml/badge.svg)](https://github.com/MattFor/android-game-ports/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Rebuild old Android games from your own copy, so that they run on phones that take only 64-bit apps.
+Rebuild old Android games from the player's own copy, so that they run on phones that take only 64-bit apps.
 
 ![Four game views: a biplane in Sky Gamblers: Rise of Glory, a farm in Zombie Farm 2, and the title page and the shops of Pixel Mall](docs/images/showcase.png)
 
@@ -18,7 +18,8 @@ The translator is [arm32on64](https://github.com/kanggu12/arm32on64) by kanggu12
 
 ## Features
 
-- One command for every game. It checks your copy, patches it and signs the APK.
+- A patcher app makes Pixel Mall on the phone from the player's own copy. It needs no computer.
+- On a computer, one command for every game checks the copy, patches it and signs the APK.
 - The games fill the screen and work offline.
 - The stores of Pixel Mall and Sky Gamblers work offline and cost nothing, because the publishers closed them. Carmageddon has no store here.
 - Hold the icon of a game for **Back up save** and **Restore save**.
@@ -26,12 +27,20 @@ The translator is [arm32on64](https://github.com/kanggu12/arm32on64) by kanggu12
 
 ## Requirements
 
-- Your own copy of the game. `./build` lists the exact edition for each one.
-- Linux with `git`, `python3`, `zip`, ImageMagick and JDK 17
+- The player's own copy of the game. [docs/details.md](docs/details.md) names the exact edition for each one.
+- For the patcher app: a 64-bit phone with Android 13 or newer
+
+To build on a computer:
+
+- Linux with `git`, `python3`, `zip` and JDK 17
 - Android SDK: platforms 34 and 36, build-tools 36.0.0
-- [Apktool](https://apktool.org) 3, Pillow, Docker and Go, for the games that [docs/details.md](docs/details.md) names
+- [Apktool](https://apktool.org) 3, Pillow, ImageMagick, Docker and Go, for the games that [docs/details.md](docs/details.md) names
 
 ## Install
+
+For Pixel Mall, download [pixel-mall-patcher.apk](https://github.com/MattFor/android-game-ports/releases/latest/download/pixel-mall-patcher.apk) and open it on the phone. It holds no file of the game: it asks for the original APK, builds the game and hands it to Android's installer. Keep the app, because it has the signing key for updates. **Clear storage** also deletes the key.
+
+To build any of the games on a computer:
 
 ```sh
 git clone https://github.com/MattFor/android-game-ports
@@ -55,7 +64,7 @@ game-saves backup
 ```
 
 > [!IMPORTANT]
-> An APK that you build holds the game, so keep it for yourself. The art and sound of Zombie Farm 2 belong to The Playforge, and the licence of Reforged does not cover them. Its APK is for your own use only.
+> A built APK holds the game, so keep it private. The art and sound of Zombie Farm 2 belong to The Playforge, and the licence of Reforged does not cover them. Its APK is for private use only.
 
 [docs/details.md](docs/details.md) has the options, the changes to each game and the licences.
 

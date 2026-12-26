@@ -4,8 +4,6 @@ import struct
 import sys
 from pathlib import Path
 
-from PIL import Image
-
 DATA = Path(sys.argv[1]) / "assets/data"
 HEAD, VERTEX = 0x84, "<8f"  # place, normal, texture place
 
@@ -184,27 +182,27 @@ def lower_logo(path, wide):
 
 def larger_letters(path, by):
 	"""The white letters of the flight and of the loading page: larger, laid out again in a picture of the same size."""
-	data, picture = bytearray(path.read_bytes()), Image.open(path.with_suffix(".png")).convert("RGBA")
+	data, picture = bytearray(path.read_bytes()), path.with_suffix(".png")
 	modules, tiles = struct.unpack_from("<2H", data, 10)
 	at = 22 + 8 * modules
-	new, x, y, row = Image.new("RGBA", picture.size), 2, 2, 0
+	page = struct.unpack_from(">2I", picture.read_bytes(), 16)
+	parts, x, y, row = [], 2, 2, 0
 	for i in sorted(range(modules), key=lambda i: -struct.unpack_from("<4h", data, 22 + 8 * i)[3]):
 		left, top, width, height = struct.unpack_from("<4h", data, 22 + 8 * i)
 		if not width or not height:
 			continue
-		letter = picture.crop((left, top, left + width, top + height))
-		letter = letter.resize((round(width * by), round(height * by)), Image.LANCZOS)
-		if x + letter.width + 2 > new.width:
+		wide, high = round(width * by), round(height * by)
+		if x + wide + 2 > page[0]:
 			x, y, row = 2, y + row + 4, 0
-		assert y + letter.height + 2 <= new.height, "the letters do not fit"
-		new.paste(letter, (x, y))
-		struct.pack_into("<4h", data, 22 + 8 * i, x, y, *letter.size)
-		x, row = x + letter.width + 4, max(row, letter.height)
+		assert y + high + 2 <= page[1], "the letters do not fit"
+		parts.append(((left, top, width, height), (x, y, wide, high)))
+		struct.pack_into("<4h", data, 22 + 8 * i, x, y, wide, high)
+		x, row = x + wide + 4, max(row, high)
 	for i in range(tiles):
 		m, right, down, flags = struct.unpack_from("<4h", data, at + 8 * i)
 		struct.pack_into("<4h", data, at + 8 * i, m, round(right * by), round(down * by), flags)
 	path.write_bytes(data)
-	new.save(path.with_suffix(".png"))
+	draw(picture.relative_to(DATA.parents[1]).as_posix(), page, parts)
 
 
 def rename(path, number, text):

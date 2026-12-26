@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# recipe GAME INPUT: build a port from the player's own copy, and write down in games/GAME/recipe how a phone makes the same.
+# The recipe holds no file of the game: it says what to copy, and the differences. It takes the variables of ../build.
+# For a release, set EDITION_VERSION to the new version.
+# GAME can be a folder of another repo: game.sh, own.sh and build.sh INPUT OUT.apk, which leaves the APK unsigned.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+repo=$(dirname "$here")
+dir=${1:-}
+[[ $dir == */* ]] || dir=$repo/games/$dir
+if (($# != 2)) || [[ ! -f $dir/game.sh ]]; then
+    sed -n '2,5s/^# //p' "$0" >&2
+    exit 2
+fi
+dir=$(realpath "$dir") input=$(realpath "$2")
+game=$(basename "$dir")
+tools=${ANDROID_HOME:?set ANDROID_HOME to the Android SDK}/build-tools/36.0.0
+root=$(realpath -m "${WORK:-$repo/work}")
+work=$root/patcher/$game
+rm -rf "$work"
+mkdir -p "$work"/{tool,recipe}
+export WORK=$root
+
+if [[ -x $dir/build.sh ]]; then
+    KEYSTORE=none "$dir/build.sh" "$input" "$work/port.apk"
+else
+    KEYSTORE=none "$repo/build" "$game" "$input" "$work/port.apk"
+fi
+"$here/parts.sh" "$dir" "$work/parts"
+INPUT='' INPUT_SHA256='' DATA='' DATA_SHA256=''
+# shellcheck source=/dev/null
+. "$dir/game.sh"
+info=$("$tools/aapt2" dump badging "$work/port.apk")
+inputs=("$input")
+{
+    printf 'game\t%s\n' "$(sed -n "s/^application-label:'\(.*\)'$/\1/p" <<<"$info")"
+    sed -n "s/^package: name='\([^']*\)' versionCode='\([^']*\)' versionName='\([^']*\)'.*/package\t\1\nversion\t\2\t\3/p" <<<"$info"
+    printf 'sources\t%s\n' "$("$here/sources.sh" "$dir")"
+    printf 'input\t%s\t%s\t%s\n' "$INPUT_SHA256" "${INPUT%, with *}" "$(stat -c %s "$input")"
+    read -ra sums <<<"$DATA_SHA256"
+    for name in $DATA; do # one file, or some without a space in their names
+        file=$(dirname "$input")/$name
+        printf 'input\t%s\t%s\t%s\n' "${sums[${#inputs[@]} - 1]}" "$name" "$(stat -c %s "$file")"
+        inputs+=("$file")
+    done
+} >"$work/head.txt"
+cat "$root/$game/pictures.tsv" >"$work/pictures.tsv" 2>/dev/null || true
+
+javac -d "$work/tool" "$here"/java/port/patcher/{Delta,Picture,Recipe}.java "$here"/make/port/patcher/*.java
+java -Xmx1500m -cp "$work/tool" port.patcher.MakeRecipe "$work/recipe" "$work/head.txt" "$work/parts" "$work/pictures.tsv" "$work/port.apk" "${inputs[@]}"
+rm -rf "$dir/recipe"
+cp -R "$work/recipe" "$dir/"
+printf '%s\n' "$dir/recipe"

@@ -1,0 +1,394 @@
+game	Carmageddon Mobile
+package	port.carmageddon.mobile
+version	7	1.2.0
+sources	5fa62c6b92d0ff5c3905b8b4025760c29f7f824b2627da287540028ee91bcc7b
+input	71c449d4a77b2226577908f3864e9d3c0fb14f01b88d155d04269e429c13251b	APK of Carmageddon 1.8.507 (com.stainlessgames.carmageddon)	69443467
+input	f35bed98ef82c7c5b316437a3bb5cb89d2c0f917f06a9e07e4718024dc4a59e3	main.507.com.stainlessgames.carmageddon.obb	78692000
+file	resources.arsc	stored	delta	0	resources.arsc	0.delta	c3718299c41b831b1b3e97507bc50b0bcc2e065bda45e3bdba03b80dbe1a3a5d
+file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	c458826ff848b3e876bb5ea12b56c59c2d1c05699162bfd845a0681f0fc7ee52
+file	classes.dex	deflated	delta	0	classes.dex	2.delta	3cf5496f862eca5cf9503d5720224eb59725110e9d316fe4df81c4fc61c5a348
+file	res/color/common_plus_signin_btn_text_light.xml	deflated	delta	0	res/color/common_plus_signin_btn_text_light.xml	3.delta	6cc2fc6117dff7f95368f63871658e6c3ed80a3c0961c556712686b65f159026
+file	res/color/wallet_secondary_text_holo_dark.xml	deflated	delta	0	res/color/wallet_secondary_text_holo_dark.xml	4.delta	6acde5fd1c662cfd2f5f8ef2d88540823b0e5b44b5388eef1d8f055f904524c3
+file	res/color/wallet_primary_text_holo_light.xml	deflated	delta	0	res/color/wallet_primary_text_holo_light.xml	5.delta	80577734a85a6d68ffd6a519a534778d781670b44b9096e68fdc9a26cb96e520
+file	res/color/common_google_signin_btn_text_light.xml	deflated	delta	0	res/color/common_google_signin_btn_text_light.xml	6.delta	221ca18112cd30b9b0c54c900a1526d5b5c7db5a8b6f76e878599e4046cfe0cf
+file	res/color/common_plus_signin_btn_text_dark.xml	deflated	delta	0	res/color/common_plus_signin_btn_text_dark.xml	7.delta	1e03f0ee51c0726b2eba181fe6388d62524b94f6c0bd92ea10a7643c3a473c11
+file	res/color/common_google_signin_btn_text_dark.xml	deflated	delta	0	res/color/common_google_signin_btn_text_dark.xml	8.delta	7112a84161ecee33a3100e7fb162c2231296894e79f9cfbf1002cb9f6f31fa55
+file	res/layout/com_facebook_search_bar_layout.xml	deflated	delta	0	res/layout/com_facebook_search_bar_layout.xml	9.delta	2ee4a0c448c21aa82d3b0ec8be9047f99a1694489a67b7fbc5bbb70f9de6fe74
+file	res/layout/status_bar_ongoing_event_progress_bar.xml	deflated	delta	0	res/layout/status_bar_ongoing_event_progress_bar.xml	10.delta	5dc1d0a91d630f103cf3807b305dfd2b5de289b6331d25b949cdc3cbdc57d5b8
+file	res/layout/com_facebook_picker_title_bar_stub.xml	deflated	delta	0	res/layout/com_facebook_picker_title_bar_stub.xml	11.delta	3b2cfe42d30eeea08f357b81f4b7f965724407997133b46559dbad0b1e7bf1fc
+file	res/layout/com_facebook_picker_title_bar.xml	deflated	delta	0	res/layout/com_facebook_picker_title_bar.xml	12.delta	9c7fd291060539df046438142e71a7436e4543d175a48470552ad1ec50e8fb63
+file	res/layout/pick_friends_activity.xml	deflated	delta	0	res/layout/pick_friends_activity.xml	13.delta	907bd110d1fdad3cd09531b4457bf5f74def874b9bf990aa1fbd5ebc9e9929b9
+file	res/layout/timed_out_dialog.xml	deflated	delta	0	res/layout/timed_out_dialog.xml	14.delta	cc13b1787f5e9f5f1e0d13f33c3ca395328a0db499de80497ff696c5ecd50dbf
+file	res/layout/com_facebook_picker_list_section_header.xml	deflated	delta	0	res/layout/com_facebook_picker_list_section_header.xml	15.delta	6dc0035d0e9a3ee4d2c0bc622b3cf1f8dd95c46d4364ad861f1029ba627c66ed
+file	res/layout/movieplayer.xml	deflated	delta	0	res/layout/movieplayer.xml	16.delta	cb1239991d6cd5357ae43f8d155174587ca0495ca5068b503305abd0e33d1795
+file	res/layout/com_facebook_usersettingsfragment.xml	deflated	delta	0	res/layout/com_facebook_usersettingsfragment.xml	17.delta	779c41c1f32296b6609141f4add9e9a9a93ec016769d099133b0f0df348719d7
+file	res/layout/com_facebook_picker_image.xml	deflated	delta	0	res/layout/com_facebook_picker_image.xml	18.delta	21e4ac6c3406c59f1e0ea40c1040f9e5aa95044b64f39f530cff389665062190
+file	res/layout/com_facebook_picker_activity_circle_row.xml	deflated	delta	0	res/layout/com_facebook_picker_activity_circle_row.xml	19.delta	78e75fba2795ce38b4ef7b85d6686b6b073d8dc8afe6a79fa9de1c437b40cfaa
+file	res/layout/com_facebook_picker_search_box.xml	deflated	delta	0	res/layout/com_facebook_picker_search_box.xml	20.delta	191be7c621136c97d1a17bd1a78e0bcb3b9ff0a057ce4fc10be5d2e330351f92
+file	res/layout/com_facebook_placepickerfragment_list_row.xml	deflated	delta	0	res/layout/com_facebook_placepickerfragment_list_row.xml	21.delta	9298d0ea99ad28d05ec5f8679637e36cd1a7a9e27f7b0ad218ca71df14962d51
+file	res/layout/com_facebook_picker_list_row.xml	deflated	delta	0	res/layout/com_facebook_picker_list_row.xml	22.delta	24b61683c3e0184eaca8eb51e3f2d483263a941c98c4f5d46c71ddf847217dd4
+file	res/layout/com_facebook_friendpickerfragment.xml	deflated	delta	0	res/layout/com_facebook_friendpickerfragment.xml	23.delta	03c5e168607267df84b1f329352afaec7e2a9e19201e30e2ed03dcafbd5554fe
+file	res/layout/com_facebook_placepickerfragment.xml	deflated	delta	0	res/layout/com_facebook_placepickerfragment.xml	24.delta	d455d4229e9cbd6fc06bd57e152a91da859e6fabcc1c5db0100a2939a50bf4d8
+file	res/layout/com_facebook_login_activity_layout.xml	deflated	delta	0	res/layout/com_facebook_login_activity_layout.xml	25.delta	2081832470134e2f0ac7390f96b6a2c69f827ab342c3f3804d5e7934ba03c536
+file	res/layout/input_data.xml	deflated	delta	0	res/layout/input_data.xml	26.delta	bf36349c59ac89aac9ce9d381fde98308724075c0122abcb35044ca19ca4c180
+file	res/layout/main.xml	deflated	delta	0	res/layout/main.xml	27.delta	45066fe51e09fa6d65ec41c472f6615512f68ade846be4857fc8e05504885088
+file	res/layout/com_facebook_picker_checkbox.xml	deflated	delta	0	res/layout/com_facebook_picker_checkbox.xml	28.delta	b6fe7d9f927c10167005fa9ed7d504ac8cd094b1abc8b70f3212612cab6dae1b
+file	res/drawable-hdpi-v4/cast_ic_notification_on.png	stored	same	0	res/drawable-hdpi-v4/cast_ic_notification_on.png
+file	res/drawable-hdpi-v4/powered_by_google_dark.png	stored	same	0	res/drawable-hdpi-v4/powered_by_google_dark.png
+file	res/drawable-hdpi-v4/com_facebook_picker_magnifier.png	stored	same	0	assets/facebook/bin/res/drawable-hdpi/com_facebook_picker_magnifier.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_text_dark_disabled.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_text_dark_disabled.9.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_icon_dark_pressed.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_icon_dark_pressed.9.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_icon_light_pressed.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_icon_light_pressed.9.png
+file	res/drawable-hdpi-v4/cast_ic_notification_0.png	stored	same	0	res/drawable-hdpi-v4/cast_ic_notification_0.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_icon_light_disabled.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_icon_light_disabled.9.png
+file	res/drawable-hdpi-v4/ic_plusone_tall_off_client.png	stored	same	0	res/drawable-hdpi-v4/ic_plusone_tall_off_client.png
+file	res/drawable-hdpi-v4/places_ic_search.png	stored	same	0	res/drawable-hdpi-v4/places_ic_search.png
+file	res/drawable-hdpi-v4/ic_plusone_medium_off_client.png	stored	same	0	res/drawable-hdpi-v4/ic_plusone_medium_off_client.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_icon_light_normal.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_icon_light_normal.9.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_icon_light_focused.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_icon_light_focused.9.png
+file	res/drawable-hdpi-v4/ic_plusone_small_off_client.png	stored	same	0	res/drawable-hdpi-v4/ic_plusone_small_off_client.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_icon_light_normal.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_icon_light_normal.9.png
+file	res/drawable-hdpi-v4/powered_by_google_light.png	stored	same	0	res/drawable-hdpi-v4/powered_by_google_light.png
+file	res/drawable-hdpi-v4/com_facebook_logo.png	stored	same	0	res/drawable-hdpi-v4/com_facebook_logo.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_icon_dark_pressed.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_icon_dark_pressed.9.png
+file	res/drawable-hdpi-v4/icon.png	stored	same	0	res/drawable-hdpi-v4/icon.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_icon_dark_normal.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_icon_dark_normal.9.png
+file	res/drawable-hdpi-v4/ic_plusone_standard_off_client.png	stored	same	0	res/drawable-hdpi-v4/ic_plusone_standard_off_client.png
+file	res/drawable-hdpi-v4/com_facebook_close.png	stored	same	0	assets/facebook/bin/res/drawable-hdpi/com_facebook_close.png
+file	res/drawable-hdpi-v4/common_ic_googleplayservices.png	stored	same	0	res/drawable-hdpi-v4/common_ic_googleplayservices.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_text_light_normal.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_text_light_normal.9.png
+file	res/drawable-hdpi-v4/com_facebook_button_blue_focused.9.png	stored	same	0	res/drawable-hdpi-v4/com_facebook_button_blue_focused.9.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_text_dark_pressed.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_text_dark_pressed.9.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_text_light_focused.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_text_light_focused.9.png
+file	res/drawable-hdpi-v4/com_facebook_button_grey_pressed.9.png	stored	same	0	res/drawable-hdpi-v4/com_facebook_button_grey_pressed.9.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_text_light_disabled.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_text_light_disabled.9.png
+file	res/drawable-hdpi-v4/com_facebook_button_blue_pressed.9.png	stored	same	0	res/drawable-hdpi-v4/com_facebook_button_blue_pressed.9.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_text_light_normal.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_text_light_normal.9.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_icon_dark_focused.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_icon_dark_focused.9.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_icon_dark_focused.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_icon_dark_focused.9.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_text_dark_normal.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_text_dark_normal.9.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_text_dark_focused.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_text_dark_focused.9.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_text_light_pressed.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_text_light_pressed.9.png
+file	res/drawable-hdpi-v4/com_facebook_button_grey_normal.9.png	stored	same	0	res/drawable-hdpi-v4/com_facebook_button_grey_normal.9.png
+file	res/drawable-hdpi-v4/common_full_open_on_phone.png	stored	same	0	res/drawable-hdpi-v4/common_full_open_on_phone.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_icon_light_focused.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_icon_light_focused.9.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_text_light_focused.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_text_light_focused.9.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_text_light_disabled.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_text_light_disabled.9.png
+file	res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png	stored	same	0	res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_icon_light_pressed.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_icon_light_pressed.9.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_icon_light_disabled.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_icon_light_disabled.9.png
+file	res/drawable-hdpi-v4/com_facebook_button_grey_focused.9.png	stored	same	0	res/drawable-hdpi-v4/com_facebook_button_grey_focused.9.png
+file	res/drawable-hdpi-v4/cast_ic_notification_2.png	stored	same	0	res/drawable-hdpi-v4/cast_ic_notification_2.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_icon_dark_disabled.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_icon_dark_disabled.9.png
+file	res/drawable-hdpi-v4/cast_ic_notification_1.png	stored	same	0	res/drawable-hdpi-v4/cast_ic_notification_1.png
+file	res/drawable-hdpi-v4/com_facebook_button_blue_normal.9.png	stored	same	0	res/drawable-hdpi-v4/com_facebook_button_blue_normal.9.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_text_dark_disabled.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_text_dark_disabled.9.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_text_dark_focused.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_text_dark_focused.9.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_icon_dark_normal.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_icon_dark_normal.9.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_text_dark_normal.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_text_dark_normal.9.png
+file	res/drawable-hdpi-v4/places_ic_clear.png	stored	same	0	res/drawable-hdpi-v4/places_ic_clear.png
+file	res/drawable-hdpi-v4/com_facebook_inverse_icon.png	stored	same	0	res/drawable-hdpi-v4/com_facebook_inverse_icon.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_icon_dark_disabled.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_icon_dark_disabled.9.png
+file	res/drawable-hdpi-v4/common_plus_signin_btn_text_light_pressed.9.png	stored	same	0	res/drawable-hdpi-v4/common_plus_signin_btn_text_light_pressed.9.png
+file	res/drawable-hdpi-v4/common_google_signin_btn_text_dark_pressed.9.png	stored	same	0	res/drawable-hdpi-v4/common_google_signin_btn_text_dark_pressed.9.png
+file	res/layout-v17/place_autocomplete_item_powered_by_google.xml	deflated	delta	0	res/layout-v17/place_autocomplete_item_powered_by_google.xml	29.delta	ef95b2d0e5e5c755a42f1a59399ddd2d87d8c0857c5e277d30418376fdbe948b
+file	res/layout-v17/place_autocomplete_item_prediction.xml	deflated	delta	0	res/layout-v17/place_autocomplete_item_prediction.xml	30.delta	ce8a3af5b81970db6da2f6704b7891991c2d59c8fe71d41576c39e54f95efe05
+file	res/layout-v21/place_autocomplete_progress.xml	deflated	delta	0	res/layout-v21/place_autocomplete_progress.xml	31.delta	5ab04500d7cafc1d7d54c996e5cf8f1c2af8e727cb95b9bc0937ad8b7856b4b9
+file	res/layout-v21/place_autocomplete_fragment.xml	deflated	delta	0	res/layout-v21/place_autocomplete_fragment.xml	32.delta	15b727aa64391cbda56ce3a9a78c8237b21193def9c34855420b5260ba8b496f
+file	res/drawable-xxxhdpi-v4/powered_by_google_dark.png	stored	same	0	res/drawable-xxxhdpi-v4/powered_by_google_dark.png
+file	res/drawable-xxxhdpi-v4/places_ic_search.png	stored	same	0	res/drawable-xxxhdpi-v4/places_ic_search.png
+file	res/drawable-xxxhdpi-v4/powered_by_google_light.png	stored	same	0	res/drawable-xxxhdpi-v4/powered_by_google_light.png
+file	res/drawable-xxxhdpi-v4/places_ic_clear.png	stored	same	0	res/drawable-xxxhdpi-v4/places_ic_clear.png
+file	res/drawable-mdpi-v4/cast_ic_notification_on.png	stored	same	0	res/drawable-mdpi-v4/cast_ic_notification_on.png
+file	res/drawable-mdpi-v4/powered_by_google_dark.png	stored	same	0	res/drawable-mdpi-v4/powered_by_google_dark.png
+file	res/drawable-mdpi-v4/com_facebook_picker_magnifier.png	stored	same	0	assets/facebook/bin/res/drawable-mdpi/com_facebook_picker_magnifier.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_text_dark_disabled.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_text_dark_disabled.9.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_icon_dark_pressed.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_icon_dark_pressed.9.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_icon_light_pressed.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_icon_light_pressed.9.png
+file	res/drawable-mdpi-v4/cast_ic_notification_0.png	stored	same	0	res/drawable-mdpi-v4/cast_ic_notification_0.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_icon_light_disabled.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_icon_light_disabled.9.png
+file	res/drawable-mdpi-v4/ic_plusone_tall_off_client.png	stored	same	0	res/drawable-mdpi-v4/ic_plusone_tall_off_client.png
+file	res/drawable-mdpi-v4/places_ic_search.png	stored	same	0	res/drawable-mdpi-v4/places_ic_search.png
+file	res/drawable-mdpi-v4/ic_plusone_medium_off_client.png	stored	same	0	res/drawable-mdpi-v4/ic_plusone_medium_off_client.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_icon_light_normal.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_icon_light_normal.9.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_icon_light_focused.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_icon_light_focused.9.png
+file	res/drawable-mdpi-v4/ic_plusone_small_off_client.png	stored	same	0	res/drawable-mdpi-v4/ic_plusone_small_off_client.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_icon_light_normal.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_icon_light_normal.9.png
+file	res/drawable-mdpi-v4/powered_by_google_light.png	stored	same	0	res/drawable-mdpi-v4/powered_by_google_light.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_icon_dark_pressed.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_icon_dark_pressed.9.png
+file	res/drawable-mdpi-v4/icon.png	stored	same	0	res/drawable-mdpi-v4/icon.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_icon_dark_normal.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_icon_dark_normal.9.png
+file	res/drawable-mdpi-v4/ic_plusone_standard_off_client.png	stored	same	0	res/drawable-mdpi-v4/ic_plusone_standard_off_client.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_text_light_normal.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_text_light_normal.9.png
+file	res/drawable-mdpi-v4/com_facebook_button_blue_focused.9.png	stored	same	0	res/drawable-mdpi-v4/com_facebook_button_blue_focused.9.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_text_dark_pressed.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_text_dark_pressed.9.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_text_light_focused.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_text_light_focused.9.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_text_light_disabled.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_text_light_disabled.9.png
+file	res/drawable-mdpi-v4/com_facebook_button_blue_pressed.9.png	stored	same	0	res/drawable-mdpi-v4/com_facebook_button_blue_pressed.9.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_text_light_normal.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_text_light_normal.9.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_icon_dark_focused.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_icon_dark_focused.9.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_icon_dark_focused.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_icon_dark_focused.9.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_text_dark_normal.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_text_dark_normal.9.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_text_dark_focused.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_text_dark_focused.9.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_text_light_pressed.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_text_light_pressed.9.png
+file	res/drawable-mdpi-v4/common_full_open_on_phone.png	stored	same	0	res/drawable-mdpi-v4/common_full_open_on_phone.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_icon_light_focused.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_icon_light_focused.9.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_text_light_focused.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_text_light_focused.9.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_text_light_disabled.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_text_light_disabled.9.png
+file	res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png	stored	same	0	res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_icon_light_pressed.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_icon_light_pressed.9.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_icon_light_disabled.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_icon_light_disabled.9.png
+file	res/drawable-mdpi-v4/cast_ic_notification_2.png	stored	same	0	res/drawable-mdpi-v4/cast_ic_notification_2.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_icon_dark_disabled.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_icon_dark_disabled.9.png
+file	res/drawable-mdpi-v4/cast_ic_notification_1.png	stored	same	0	res/drawable-mdpi-v4/cast_ic_notification_1.png
+file	res/drawable-mdpi-v4/com_facebook_button_blue_normal.9.png	stored	same	0	res/drawable-mdpi-v4/com_facebook_button_blue_normal.9.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_text_dark_disabled.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_text_dark_disabled.9.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_text_dark_focused.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_text_dark_focused.9.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_icon_dark_normal.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_icon_dark_normal.9.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_text_dark_normal.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_text_dark_normal.9.png
+file	res/drawable-mdpi-v4/places_ic_clear.png	stored	same	0	res/drawable-mdpi-v4/places_ic_clear.png
+file	res/drawable-mdpi-v4/com_facebook_inverse_icon.png	stored	same	0	res/drawable-mdpi-v4/com_facebook_inverse_icon.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_icon_dark_disabled.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_icon_dark_disabled.9.png
+file	res/drawable-mdpi-v4/common_plus_signin_btn_text_light_pressed.9.png	stored	same	0	res/drawable-mdpi-v4/common_plus_signin_btn_text_light_pressed.9.png
+file	res/drawable-mdpi-v4/common_google_signin_btn_text_dark_pressed.9.png	stored	same	0	res/drawable-mdpi-v4/common_google_signin_btn_text_dark_pressed.9.png
+file	res/drawable-xhdpi-v4/cast_ic_notification_on.png	stored	same	0	res/drawable-xhdpi-v4/cast_ic_notification_on.png
+file	res/drawable-xhdpi-v4/powered_by_google_dark.png	stored	same	0	res/drawable-xhdpi-v4/powered_by_google_dark.png
+file	res/drawable-xhdpi-v4/com_facebook_picker_magnifier.png	stored	same	0	assets/facebook/bin/res/drawable-xhdpi/com_facebook_picker_magnifier.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_text_dark_disabled.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_text_dark_disabled.9.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_icon_dark_pressed.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_icon_dark_pressed.9.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_icon_light_pressed.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_icon_light_pressed.9.png
+file	res/drawable-xhdpi-v4/cast_ic_notification_0.png	stored	same	0	res/drawable-xhdpi-v4/cast_ic_notification_0.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_light_disabled.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_light_disabled.9.png
+file	res/drawable-xhdpi-v4/ic_plusone_tall_off_client.png	stored	same	0	res/drawable-xhdpi-v4/ic_plusone_tall_off_client.png
+file	res/drawable-xhdpi-v4/places_ic_search.png	stored	same	0	res/drawable-xhdpi-v4/places_ic_search.png
+file	res/drawable-xhdpi-v4/ic_plusone_medium_off_client.png	stored	same	0	res/drawable-xhdpi-v4/ic_plusone_medium_off_client.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_icon_light_normal.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_icon_light_normal.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_light_focused.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_light_focused.9.png
+file	res/drawable-xhdpi-v4/ic_plusone_small_off_client.png	stored	same	0	res/drawable-xhdpi-v4/ic_plusone_small_off_client.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_light_normal.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_light_normal.9.png
+file	res/drawable-xhdpi-v4/powered_by_google_light.png	stored	same	0	res/drawable-xhdpi-v4/powered_by_google_light.png
+file	res/drawable-xhdpi-v4/com_facebook_logo.png	stored	same	0	res/drawable-xhdpi-v4/com_facebook_logo.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_dark_pressed.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_dark_pressed.9.png
+file	res/drawable-xhdpi-v4/icon.png	stored	same	0	res/drawable-xhdpi-v4/icon.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_icon_dark_normal.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_icon_dark_normal.9.png
+file	res/drawable-xhdpi-v4/ic_plusone_standard_off_client.png	stored	same	0	res/drawable-xhdpi-v4/ic_plusone_standard_off_client.png
+file	res/drawable-xhdpi-v4/com_facebook_close.png	stored	same	0	res/drawable-xhdpi-v4/com_facebook_close.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_text_light_normal.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_text_light_normal.9.png
+file	res/drawable-xhdpi-v4/com_facebook_button_blue_focused.9.png	stored	same	0	res/drawable-xhdpi-v4/com_facebook_button_blue_focused.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_text_dark_pressed.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_text_dark_pressed.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_text_light_focused.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_text_light_focused.9.png
+file	res/drawable-xhdpi-v4/com_facebook_button_grey_pressed.9.png	stored	same	0	res/drawable-xhdpi-v4/com_facebook_button_grey_pressed.9.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_text_light_disabled.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_text_light_disabled.9.png
+file	res/drawable-xhdpi-v4/com_facebook_button_blue_pressed.9.png	stored	same	0	res/drawable-xhdpi-v4/com_facebook_button_blue_pressed.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_text_light_normal.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_text_light_normal.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_dark_focused.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_dark_focused.9.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_icon_dark_focused.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_icon_dark_focused.9.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_text_dark_normal.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_text_dark_normal.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_text_dark_focused.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_text_dark_focused.9.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_text_light_pressed.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_text_light_pressed.9.png
+file	res/drawable-xhdpi-v4/com_facebook_button_grey_normal.9.png	stored	same	0	res/drawable-xhdpi-v4/com_facebook_button_grey_normal.9.png
+file	res/drawable-xhdpi-v4/common_full_open_on_phone.png	stored	same	0	res/drawable-hdpi-v4/common_full_open_on_phone.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_icon_light_focused.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_icon_light_focused.9.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_text_light_focused.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_text_light_focused.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_text_light_disabled.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_text_light_disabled.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_light_pressed.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_light_pressed.9.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_icon_light_disabled.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_icon_light_disabled.9.png
+file	res/drawable-xhdpi-v4/com_facebook_button_grey_focused.9.png	stored	same	0	res/drawable-xhdpi-v4/com_facebook_button_grey_focused.9.png
+file	res/drawable-xhdpi-v4/cast_ic_notification_2.png	stored	same	0	res/drawable-xhdpi-v4/cast_ic_notification_2.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_dark_disabled.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_dark_disabled.9.png
+file	res/drawable-xhdpi-v4/cast_ic_notification_1.png	stored	same	0	res/drawable-xhdpi-v4/cast_ic_notification_1.png
+file	res/drawable-xhdpi-v4/com_facebook_button_blue_normal.9.png	stored	same	0	res/drawable-xhdpi-v4/com_facebook_button_blue_normal.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_text_dark_disabled.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_text_dark_disabled.9.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_text_dark_focused.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_text_dark_focused.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_dark_normal.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_icon_dark_normal.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_text_dark_normal.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_text_dark_normal.9.png
+file	res/drawable-xhdpi-v4/places_ic_clear.png	stored	same	0	res/drawable-xhdpi-v4/places_ic_clear.png
+file	res/drawable-xhdpi-v4/com_facebook_inverse_icon.png	stored	same	0	res/drawable-xhdpi-v4/com_facebook_inverse_icon.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_icon_dark_disabled.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_icon_dark_disabled.9.png
+file	res/drawable-xhdpi-v4/common_plus_signin_btn_text_light_pressed.9.png	stored	same	0	res/drawable-xhdpi-v4/common_plus_signin_btn_text_light_pressed.9.png
+file	res/drawable-xhdpi-v4/common_google_signin_btn_text_dark_pressed.9.png	stored	same	0	res/drawable-xhdpi-v4/common_google_signin_btn_text_dark_pressed.9.png
+file	res/drawable/com_facebook_button_check_off.png	stored	same	0	res/drawable/com_facebook_button_check_off.png
+file	res/drawable/common_plus_signin_btn_text_light.xml	deflated	delta	0	res/drawable/common_plus_signin_btn_text_light.xml	33.delta	74d741e62162601072bce2c7405fff1a524d51a8f734b5ad2245e1784126673d
+file	res/drawable/com_facebook_picker_item_background.xml	deflated	delta	0	res/drawable/com_facebook_picker_item_background.xml	34.delta	a0cd53de9df12902eb4a0a569ed7e206842628340a796995e3478b0fd35155c0
+file	res/drawable/com_facebook_place_default_icon.png	stored	same	0	assets/facebook/bin/res/drawable/com_facebook_place_default_icon.png
+file	res/drawable/com_facebook_button_check_on.png	stored	same	0	res/drawable/com_facebook_button_check_on.png
+file	res/drawable/common_plus_signin_btn_icon_light.xml	deflated	delta	0	res/drawable/common_plus_signin_btn_icon_light.xml	35.delta	cb127d55d5309e4d67ee1f3ee9d2c000e028f45d57abe443da688bb3200efb6e
+file	res/drawable/com_facebook_picker_list_longpressed.9.png	stored	same	0	assets/facebook/bin/res/drawable/com_facebook_picker_list_longpressed.9.png
+file	res/drawable/com_facebook_button_check.xml	deflated	delta	0	res/drawable/com_facebook_button_check.xml	36.delta	f377a17f1f44ab3d64c0330e01c24321d96947f036fb2dacf39f8347a68ba566
+file	res/drawable/com_facebook_top_background.xml	deflated	delta	0	res/drawable/com_facebook_top_background.xml	37.delta	a094dcc29d1ee29d3bc9708adf22ae6ab9883c5a4c1048cbdc8482c7ffc6e6ee
+file	res/drawable/com_facebook_logo.png	stored	same	0	res/drawable/com_facebook_logo.png
+file	res/drawable/com_facebook_loginbutton_silver.xml	deflated	delta	0	res/drawable/com_facebook_loginbutton_silver.xml	38.delta	4d2d0da6d7d34434188fb095f91bcf2bb1b2abdaef6ff44081cca800d240d60e
+file	res/drawable/com_facebook_close.png	stored	same	0	assets/facebook/bin/res/drawable/com_facebook_close.png
+file	res/drawable/com_facebook_picker_list_selector_disabled.9.png	stored	same	0	assets/facebook/bin/res/drawable/com_facebook_picker_list_selector_disabled.9.png
+file	res/drawable/com_facebook_button_blue_focused.9.png	stored	same	0	res/drawable-mdpi-v4/com_facebook_button_blue_focused.9.png
+file	res/drawable/common_plus_signin_btn_icon_dark.xml	deflated	delta	0	res/drawable/common_plus_signin_btn_icon_dark.xml	39.delta	34ef0b357248593bf41855a79b3c9cfb5e4da70de69a7828f2ae55cce72ae00f
+file	res/drawable/com_facebook_button_grey_pressed.9.png	stored	same	0	res/drawable/com_facebook_button_grey_pressed.9.png
+file	res/drawable/com_facebook_picker_list_focused.9.png	stored	same	0	res/drawable/com_facebook_picker_list_focused.9.png
+file	res/drawable/com_facebook_button_blue_pressed.9.png	stored	same	0	res/drawable-mdpi-v4/com_facebook_button_blue_pressed.9.png
+file	res/drawable/com_facebook_list_divider.9.png	stored	same	0	assets/facebook/bin/res/drawable/com_facebook_list_divider.9.png
+file	res/drawable/common_google_signin_btn_text_light.xml	deflated	delta	0	res/drawable/common_google_signin_btn_text_light.xml	40.delta	8f5692699fb5c44cd8ea4547fecca75fbe50b02954948cded67974ea57fd2af7
+file	res/drawable/com_facebook_profile_picture_blank_portrait.png	stored	same	0	assets/facebook/bin/res/drawable/com_facebook_profile_picture_blank_portrait.png
+file	res/drawable/common_google_signin_btn_icon_light.xml	deflated	delta	0	res/drawable/common_google_signin_btn_icon_light.xml	41.delta	aca19594cdbe61bc18fee3259bf3be98a93ba4681d3de02982913c817962927a
+file	res/drawable/com_facebook_button_grey_normal.9.png	stored	same	0	res/drawable/com_facebook_button_grey_normal.9.png
+file	res/drawable/com_facebook_picker_top_button.xml	deflated	delta	0	res/drawable/com_facebook_picker_top_button.xml	42.delta	79044fc77ce079c8e4c70c64ac7b21fafa1a420865e0947ab4c76923fc5c764d
+file	res/drawable/com_facebook_picker_list_selector.xml	deflated	delta	0	res/drawable/com_facebook_picker_list_selector.xml	43.delta	607e5f766afbf016fa95d1e1a7505c58c8dd32068f547d2bec3520abd4a6571b
+file	res/drawable/com_facebook_button_grey_focused.9.png	stored	same	0	res/drawable/com_facebook_button_grey_focused.9.png
+file	res/drawable/common_plus_signin_btn_text_dark.xml	deflated	delta	0	res/drawable/common_plus_signin_btn_text_dark.xml	44.delta	59788a6b5ef651cabebddf0ed5ea521b1816ed3cf0defaf8051fe4a24e2a3fbb
+file	res/drawable/cast_ic_notification_connecting.xml	deflated	delta	0	res/drawable/cast_ic_notification_connecting.xml	45.delta	8a02872d95a68bfabf3b96e012c45e5b752944ae9274b1e1c9bef0b9b9b05de6
+file	res/drawable/com_facebook_button_blue.xml	deflated	delta	0	res/drawable/com_facebook_button_blue.xml	46.delta	9850fefa9ba7c6b0215ad2c02ecb1ff2c53f3224cc9e11e05f8df90ab15b0bc9
+file	res/drawable/com_facebook_profile_default_icon.png	stored	same	0	assets/facebook/bin/res/drawable/com_facebook_profile_default_icon.png
+file	res/drawable/com_facebook_button_blue_normal.9.png	stored	same	0	res/drawable-mdpi-v4/com_facebook_button_blue_normal.9.png
+file	res/drawable/com_facebook_picker_list_pressed.9.png	stored	same	0	res/drawable/com_facebook_picker_list_pressed.9.png
+file	res/drawable/common_google_signin_btn_text_dark.xml	deflated	delta	0	res/drawable/common_google_signin_btn_text_dark.xml	47.delta	f9fe143269f9e12fe07bde8998a3415f84b8372a0aa0ab765bd38ac929457e2e
+file	res/drawable/com_facebook_profile_picture_blank_square.png	stored	same	0	assets/facebook/bin/res/drawable/com_facebook_profile_picture_blank_square.png
+file	res/drawable/com_facebook_picker_list_selector_background_transition.xml	deflated	delta	0	res/drawable/com_facebook_picker_list_selector_background_transition.xml	48.delta	6c2ef3caa8259533141db923e4e7d8f87f972049714ccb3bf450032cb6660d6e
+file	res/drawable/com_facebook_top_button.xml	deflated	delta	0	res/drawable/com_facebook_top_button.xml	49.delta	d58a7737ff956c831642dbcd8a1f03fa1fceba62b70c59bf36857dffcf7e874c
+file	res/drawable/com_facebook_usersettingsfragment_background_gradient.xml	deflated	delta	0	res/drawable/com_facebook_usersettingsfragment_background_gradient.xml	50.delta	cb2f29b7715ad2f2f590fe62dc4d88898ae69b16a474ca5731477f30ad28f2b5
+file	res/drawable/com_facebook_inverse_icon.png	stored	same	0	res/drawable-mdpi-v4/com_facebook_inverse_icon.png
+file	res/drawable/common_google_signin_btn_icon_dark.xml	deflated	delta	0	res/drawable/common_google_signin_btn_icon_dark.xml	51.delta	a9df4df79d91fe73f23d6f1de54f5f06fd3c0f6e02a7a7015b0be1a0a239ee1e
+file	res/drawable/com_facebook_list_section_header_background.9.png	stored	same	0	assets/facebook/bin/res/drawable/com_facebook_list_section_header_background.9.png
+file	res/drawable-xxhdpi-v4/cast_ic_notification_on.png	stored	same	0	res/drawable-xxhdpi-v4/cast_ic_notification_on.png
+file	res/drawable-xxhdpi-v4/powered_by_google_dark.png	stored	same	0	res/drawable-xxhdpi-v4/powered_by_google_dark.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_text_dark_disabled.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_text_dark_disabled.9.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_dark_pressed.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_dark_pressed.9.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_light_pressed.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_light_pressed.9.png
+file	res/drawable-xxhdpi-v4/cast_ic_notification_0.png	stored	same	0	res/drawable-xxhdpi-v4/cast_ic_notification_0.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_light_disabled.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_light_disabled.9.png
+file	res/drawable-xxhdpi-v4/ic_plusone_tall_off_client.png	stored	same	0	res/drawable-xxhdpi-v4/ic_plusone_tall_off_client.png
+file	res/drawable-xxhdpi-v4/places_ic_search.png	stored	same	0	res/drawable-xxhdpi-v4/places_ic_search.png
+file	res/drawable-xxhdpi-v4/ic_plusone_medium_off_client.png	stored	same	0	res/drawable-xxhdpi-v4/ic_plusone_medium_off_client.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_light_normal.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_light_normal.9.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_light_focused.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_light_focused.9.png
+file	res/drawable-xxhdpi-v4/ic_plusone_small_off_client.png	stored	same	0	res/drawable-xxhdpi-v4/ic_plusone_small_off_client.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_light_normal.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_light_normal.9.png
+file	res/drawable-xxhdpi-v4/powered_by_google_light.png	stored	same	0	res/drawable-xxhdpi-v4/powered_by_google_light.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_dark_pressed.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_dark_pressed.9.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_dark_normal.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_dark_normal.9.png
+file	res/drawable-xxhdpi-v4/ic_plusone_standard_off_client.png	stored	same	0	res/drawable-xxhdpi-v4/ic_plusone_standard_off_client.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_text_light_normal.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_text_light_normal.9.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_dark_pressed.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_dark_pressed.9.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_light_focused.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_light_focused.9.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_text_light_disabled.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_text_light_disabled.9.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_light_normal.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_light_normal.9.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_dark_focused.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_dark_focused.9.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_dark_focused.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_dark_focused.9.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_text_dark_normal.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_text_dark_normal.9.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_dark_focused.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_dark_focused.9.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_text_light_pressed.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_text_light_pressed.9.png
+file	res/drawable-xxhdpi-v4/common_full_open_on_phone.png	stored	same	0	res/drawable-hdpi-v4/common_full_open_on_phone.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_light_focused.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_light_focused.9.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_text_light_focused.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_text_light_focused.9.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_light_disabled.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_light_disabled.9.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_light_pressed.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_light_pressed.9.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_light_disabled.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_light_disabled.9.png
+file	res/drawable-xxhdpi-v4/cast_ic_notification_2.png	stored	same	0	res/drawable-xxhdpi-v4/cast_ic_notification_2.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_dark_disabled.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_dark_disabled.9.png
+file	res/drawable-xxhdpi-v4/cast_ic_notification_1.png	stored	same	0	res/drawable-xxhdpi-v4/cast_ic_notification_1.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_dark_disabled.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_dark_disabled.9.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_text_dark_focused.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_text_dark_focused.9.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_dark_normal.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_icon_dark_normal.9.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_dark_normal.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_dark_normal.9.png
+file	res/drawable-xxhdpi-v4/places_ic_clear.png	stored	same	0	res/drawable-xxhdpi-v4/places_ic_clear.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_dark_disabled.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_icon_dark_disabled.9.png
+file	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_light_pressed.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_plus_signin_btn_text_light_pressed.9.png
+file	res/drawable-xxhdpi-v4/common_google_signin_btn_text_dark_pressed.9.png	stored	same	0	res/drawable-xxhdpi-v4/common_google_signin_btn_text_dark_pressed.9.png
+file	res/drawable-ldpi-v4/icon.png	stored	same	0	res/drawable-ldpi-v4/icon.png
+file	res/drawable-ldpi-v4/com_facebook_close.png	stored	same	0	res/drawable-ldpi-v4/com_facebook_close.png
+file	res/raw/garage1.m4v	stored	same	0	res/raw/garage1.m4v
+file	res/raw/mix_intr.m4v	stored	same	0	res/raw/mix_intr.m4v
+file	res/raw/gtm_analytics	deflated	same	0	res/raw/gtm_analytics
+file	res/raw/unsucses.m4v	stored	same	0	res/raw/unsucses.m4v
+file	res/raw/success.m4v	stored	same	0	res/raw/success.m4v
+file	res/raw/toprank.m4v	stored	same	0	res/raw/toprank.m4v
+file	res/raw/garage2.m4v	stored	same	0	res/raw/garage2.m4v
+file	res/raw/crash.m4v	stored	same	0	res/raw/crash.m4v
+file	res/raw/mundane.m4v	stored	same	0	res/raw/mundane.m4v
+file	res/drawable-tvdpi-v4/common_google_signin_btn_text_dark_disabled.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_text_dark_disabled.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_icon_dark_pressed.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_icon_dark_pressed.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_icon_light_pressed.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_icon_light_pressed.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_light_disabled.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_light_disabled.9.png
+file	res/drawable-tvdpi-v4/ic_plusone_tall_off_client.png	stored	same	0	res/drawable-tvdpi-v4/ic_plusone_tall_off_client.png
+file	res/drawable-tvdpi-v4/ic_plusone_medium_off_client.png	stored	same	0	res/drawable-tvdpi-v4/ic_plusone_medium_off_client.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_icon_light_normal.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_icon_light_normal.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_light_focused.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_light_focused.9.png
+file	res/drawable-tvdpi-v4/ic_plusone_small_off_client.png	stored	same	0	res/drawable-tvdpi-v4/ic_plusone_small_off_client.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_light_normal.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_light_normal.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_dark_pressed.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_dark_pressed.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_icon_dark_normal.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_icon_dark_normal.9.png
+file	res/drawable-tvdpi-v4/ic_plusone_standard_off_client.png	stored	same	0	res/drawable-tvdpi-v4/ic_plusone_standard_off_client.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_text_light_normal.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_text_light_normal.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_text_dark_pressed.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_text_dark_pressed.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_text_light_focused.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_text_light_focused.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_text_light_disabled.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_text_light_disabled.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_text_light_normal.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_text_light_normal.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_dark_focused.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_dark_focused.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_icon_dark_focused.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_icon_dark_focused.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_text_dark_normal.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_text_dark_normal.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_text_dark_focused.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_text_dark_focused.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_text_light_pressed.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_text_light_pressed.9.png
+file	res/drawable-tvdpi-v4/common_full_open_on_phone.png	stored	same	0	res/drawable-hdpi-v4/common_full_open_on_phone.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_icon_light_focused.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_icon_light_focused.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_text_light_focused.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_text_light_focused.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_text_light_disabled.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_text_light_disabled.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_light_pressed.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_light_pressed.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_icon_light_disabled.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_icon_light_disabled.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_dark_disabled.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_dark_disabled.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_text_dark_disabled.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_text_dark_disabled.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_text_dark_focused.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_text_dark_focused.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_dark_normal.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_icon_dark_normal.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_text_dark_normal.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_text_dark_normal.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_icon_dark_disabled.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_icon_dark_disabled.9.png
+file	res/drawable-tvdpi-v4/common_plus_signin_btn_text_light_pressed.9.png	stored	same	0	res/drawable-tvdpi-v4/common_plus_signin_btn_text_light_pressed.9.png
+file	res/drawable-tvdpi-v4/common_google_signin_btn_text_dark_pressed.9.png	stored	same	0	res/drawable-tvdpi-v4/common_google_signin_btn_text_dark_pressed.9.png
+file	assets/TRACK07.MP3ENC	stored	same	0	assets/TRACK07.MP3ENC
+file	assets/TRACK03.MP3ENC	stored	same	0	assets/TRACK03.MP3ENC
+file	assets/TRACK08.MP3ENC	stored	same	0	assets/TRACK08.MP3ENC
+file	assets/TRACK04.MP3ENC	stored	same	0	assets/TRACK04.MP3ENC
+file	assets/TRACK05.MP3ENC	stored	same	0	assets/TRACK05.MP3ENC
+file	assets/DATA_ANDROID.WAD	stored	delta	1	*	52.delta	6f9588647904476c8597d27058dd0e68c330023ad3bf3f7fd358c5d3cca53b0a
+file	assets/TRACK02.MP3ENC	stored	same	0	assets/TRACK02.MP3ENC
+file	assets/TRACK06.MP3ENC	stored	same	0	assets/TRACK06.MP3ENC
+file	classes2.dex	deflated	part	classes.dex
+file	classes3.dex	deflated	part	translator/bootstrap.dex
+file	lib/arm64-v8a/libport.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libport.so
+file	lib/arm64-v8a/libarm32g-libport.so	deflated	part	libport.so
+file	lib/arm64-v8a/libParsons.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libParsons.so
+file	lib/arm64-v8a/libarm32g-libParsons.so	deflated	same	0	lib/armeabi-v7a/libParsons.so
+file	lib/arm64-v8a/libfmodexL.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libfmodexL.so
+file	lib/arm64-v8a/libarm32g-libfmodexL.so	deflated	same	0	lib/armeabi-v7a/libfmodexL.so
+file	lib/arm64-v8a/libfmodeventL.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libfmodeventL.so
+file	lib/arm64-v8a/libarm32g-libfmodeventL.so	deflated	same	0	lib/armeabi-v7a/libfmodeventL.so
+file	lib/arm64-v8a/libfmodex.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libfmodex.so
+file	lib/arm64-v8a/libarm32g-libfmodex.so	deflated	same	0	lib/armeabi-v7a/libfmodex.so
+file	lib/arm64-v8a/libfmodevent.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libfmodevent.so
+file	lib/arm64-v8a/libarm32g-libfmodevent.so	deflated	same	0	lib/armeabi-v7a/libfmodevent.so
+file	lib/arm64-v8a/libarm32.so	deflated	part	translator/arm64-v8a/libarm32.so
+file	lib/arm64-v8a/libarm32s-arm32-agent.so	deflated	part	translator/arm32-agent
+file	lib/arm64-v8a/libarm32s-linker.so	deflated	part	translator/sysroot/bin/linker
+file	lib/arm64-v8a/libarm32s-libEGL.so	deflated	part	translator/sysroot/lib/libEGL.so
+file	lib/arm64-v8a/libarm32s-libGLESv1_CM.so	deflated	part	translator/sysroot/lib/libGLESv1_CM.so
+file	lib/arm64-v8a/libarm32s-libGLESv2.so	deflated	part	translator/sysroot/lib/libGLESv2.so
+file	lib/arm64-v8a/libarm32s-libGLESv3.so	deflated	part	translator/sysroot/lib/libGLESv3.so
+file	lib/arm64-v8a/libarm32s-libOpenMAXAL.so	deflated	part	translator/sysroot/lib/libOpenMAXAL.so
+file	lib/arm64-v8a/libarm32s-libOpenSLES.so	deflated	part	translator/sysroot/lib/libOpenSLES.so
+file	lib/arm64-v8a/libarm32s-libaaudio.so	deflated	part	translator/sysroot/lib/libaaudio.so
+file	lib/arm64-v8a/libarm32s-libamidi.so	deflated	part	translator/sysroot/lib/libamidi.so
+file	lib/arm64-v8a/libarm32s-libandroid.so	deflated	part	translator/sysroot/lib/libandroid.so
+file	lib/arm64-v8a/libarm32s-libarm32absent.so	deflated	part	translator/sysroot/lib/libarm32absent.so
+file	lib/arm64-v8a/libarm32s-libarm32compat.so	deflated	part	translator/sysroot/lib/libarm32compat.so
+file	lib/arm64-v8a/libarm32s-libc++.so	deflated	part	translator/sysroot/lib/libc++.so
+file	lib/arm64-v8a/libarm32s-libc.so	deflated	part	translator/sysroot/lib/libc.so
+file	lib/arm64-v8a/libarm32s-libcamera2ndk.so	deflated	part	translator/sysroot/lib/libcamera2ndk.so
+file	lib/arm64-v8a/libarm32s-libdl.so	deflated	part	translator/sysroot/lib/libdl.so
+file	lib/arm64-v8a/libarm32s-libjnigraphics.so	deflated	part	translator/sysroot/lib/libjnigraphics.so
+file	lib/arm64-v8a/libarm32s-liblog.so	deflated	part	translator/sysroot/lib/liblog.so
+file	lib/arm64-v8a/libarm32s-libm.so	deflated	part	translator/sysroot/lib/libm.so
+file	lib/arm64-v8a/libarm32s-libmediandk.so	deflated	part	translator/sysroot/lib/libmediandk.so
+file	lib/arm64-v8a/libarm32s-libnativewindow.so	deflated	part	translator/sysroot/lib/libnativewindow.so
+file	lib/arm64-v8a/libarm32s-libstdc++.so	deflated	part	translator/sysroot/lib/libstdc++.so
+file	lib/arm64-v8a/libarm32s-libsync.so	deflated	part	translator/sysroot/lib/libsync.so
+file	lib/arm64-v8a/libarm32s-libz.so	deflated	part	translator/sysroot/lib/libz.so
+file	lib/arm64-v8a/libarm32on64-settings.so	deflated	own	0.own
+file	assets/arm32on64/NOTICES.txt	deflated	part	translator/notices/NOTICES.txt
+file	assets/arm32on64/android-NOTICE.html.gz	deflated	part	translator/notices/android-NOTICE.html.gz
+file	assets/arm32on64/ndk-NOTICE.gz	deflated	part	translator/notices/ndk-NOTICE.gz

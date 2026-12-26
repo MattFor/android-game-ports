@@ -16,8 +16,8 @@ public class PortTest {
         eq(1035, Port.hudY(250, 3120, 4.5f, 140));
         eq(4.5f, Port.fit("12345", 4.5f));
         eq(3.9f, Port.fit("123456", 4.5f));
-        eq(1, Port.onLink(-140, 13) ? 1 : 0);
-        eq(0, Port.onLink(0, 14) ? 1 : 0);
+        eq(1, Port.onLink(-136, 18) ? 1 : 0);
+        eq(0, Port.onLink(0, 19) ? 1 : 0);
         System.out.println("PortTest ok");
     }
 }

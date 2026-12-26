@@ -61,6 +61,30 @@ def body(path, method, code):
 	file.write_text(pattern.sub(lambda m: m[1] + code.strip("\n") + "\n" + m[2], text), encoding="utf-8")
 
 
+def draw(path, size, parts, to=None):
+	"""Puts a picture together again from parts of itself, or a new picture "to" from parts of it. parts: (left, top, width,
+	height) and where and how large each one is in the new picture; a size below zero mirrors it. The result is a PNG file,
+	also under the name of a JPEG.
+	The parts are written down, so that the patcher app draws the same on the phone."""
+	from PIL import Image
+
+	to, log = to or path, ROOT.parent / "pictures.tsv"
+	drawn = log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
+	if {to, path} & {line.split("\t")[0] for line in drawn}:
+		sys.exit(f"{to}: drawn twice, or from a drawn picture")
+	old, new = Image.open(ROOT / path).convert("RGBA"), Image.new("RGBA", size)
+	for (left, top, width, height), (x, y, wide, high) in parts:
+		part = old.crop((left, top, left + width, top + height)).resize((abs(wide), abs(high)), Image.LANCZOS)
+		if wide < 0:
+			part = part.transpose(Image.FLIP_LEFT_RIGHT)
+		if high < 0:
+			part = part.transpose(Image.FLIP_TOP_BOTTOM)
+		new.paste(part, (x, y))
+	new.save(ROOT / to, "PNG")
+	with log.open("a", encoding="utf-8") as out:
+		out.write("\t".join((to, path, *map(str, size), *(" ".join(map(str, (*a, *b))) for a, b in parts))) + "\n")
+
+
 def drop_permissions(keep=()):
 	text = MANIFEST.read_text(encoding="utf-8")
 	text = re.sub(
@@ -149,7 +173,7 @@ def check_manifest():
 	for m in re.finditer(r"<(activity|activity-alias|service|receiver)\b([^>]*[^/])>(.*?)</\1>", text, re.DOTALL):
 		if "<intent-filter" in m[3] and "android:exported" not in m[2]:
 			sys.exit(f"manifest: no android:exported: {m[2].strip()[:120]}")
-	if text.count('"port.saves.') != 4:
+	if text.count('"port.saves.') not in (3, 4):  # three components, and the list of what to skip
 		sys.exit("manifest: the save kit is not there once")
 	if "android:name" in re.search(r"<application\b[^>]*>", text)[0]:
 		sys.exit("manifest: an Application class would run in the process :saves")
