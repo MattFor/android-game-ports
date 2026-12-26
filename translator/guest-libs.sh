@@ -71,13 +71,13 @@ chmod +x tools/find
 goals=(out/target/product/generic/system/bin/linker)
 for lib in c c++ dl log m stdc++; do goals+=("out/target/product/generic/system/lib/lib$lib.so"); done
 # PWD: a path that is the same everywhere for the debug data, whose hash is the build ID. A JDK of today has no tools.jar
-env -i PATH="$src/tools:$PATH" HOME="$src/tools" LC_ALL=C LD_LIBRARY_PATH="$src/tools" OUT_DIR=out \
+if ! env -i PATH="$src/tools:$PATH" HOME="$src/tools" LC_ALL=C LD_LIBRARY_PATH="$src/tools" OUT_DIR=out \
     TARGET_PRODUCT=guest TARGET_BUILD_VARIANT=userdebug TARGET_BUILD_TYPE=release \
     ONE_SHOT_MAKEFILE="bionic/Android.mk $(printf 'external/%s/Android.mk ' compiler-rt jemalloc libcxx libcxxabi zlib) $(printf 'system/core/%s/Android.mk ' base libbacktrace libcutils liblog libutils libziparchive)" \
-    make -j"${JOBS:-$(nproc)}" -f build/core/main.mk PWD=/proc/self/cwd HOST_JDK_TOOLS_JAR= "${goals[@]}" >build.log 2>&1 || {
-        tail -n 40 build.log >&2
-        exit 1
-    }
+    make -j"${JOBS:-$(nproc)}" -f build/core/main.mk PWD=/proc/self/cwd HOST_JDK_TOOLS_JAR= "${goals[@]}" >build.log 2>&1; then
+    tail -n 40 build.log >&2
+    exit 1
+fi
 
 rm -rf "$out"
 mkdir -p "$out"/{bin,lib}
