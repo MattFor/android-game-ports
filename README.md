@@ -18,7 +18,7 @@ The translator is [arm32on64](https://github.com/kanggu12/arm32on64) by kanggu12
 
 ## Features
 
-- A patcher app makes Pixel Mall on the phone from the player's own copy. It needs no computer.
+- A patcher app makes Pixel Mall or Sky Gamblers on the phone from the player's own copy. It needs no computer.
 - On a computer, one command for every game checks the copy, patches it and signs the APK.
 - The games fill the screen and work offline.
 - The stores of Pixel Mall and Sky Gamblers work offline and cost nothing, because the publishers closed them. Carmageddon has no store here.
@@ -28,17 +28,17 @@ The translator is [arm32on64](https://github.com/kanggu12/arm32on64) by kanggu12
 ## Requirements
 
 - The player's own copy of the game. [docs/details.md](docs/details.md) names the exact edition for each one.
-- For the patcher app: a 64-bit phone with Android 13 or newer
+- For a patcher app: a 64-bit phone with Android 13 or newer
 
 To build on a computer:
 
 - Linux with `git`, `python3`, `zip` and JDK 17
 - Android SDK: platforms 34 and 36, build-tools 36.0.0
-- [Apktool](https://apktool.org) 3, Pillow, ImageMagick, Docker and Go, for the games that [docs/details.md](docs/details.md) names
+- [Apktool](https://apktool.org) 3, Pillow, ImageMagick, Docker, Go, make and gcc, for the games that [docs/details.md](docs/details.md) names
 
 ## Install
 
-For Pixel Mall, download [pixel-mall-patcher.apk](https://github.com/MattFor/android-game-ports/releases/latest/download/pixel-mall-patcher.apk) and open it on the phone. It holds no file of the game: it asks for the original APK, builds the game and hands it to Android's installer. Keep the app, because it has the signing key for updates. **Clear storage** also deletes the key.
+For Pixel Mall and Sky Gamblers, download the patcher app from the [newest release](https://github.com/MattFor/android-game-ports/releases/latest) and open it on the phone. It holds no file of the game: it asks for the original APK, builds the game and hands it to Android's installer. Keep the app, because it has the signing key for updates. **Clear storage** also deletes the key.
 
 To build any of the games on a computer:
 

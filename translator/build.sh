@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # build.sh WORK: build the translator from its pinned source: WORK/arm32on64-pack, WORK/bundle and WORK/bootstrap.dex.
-# Needs git, Go, JDK 17, ANDROID_HOME (platform android-34, build-tools 36.0.0), and Docker for upstream's build steps.
-# Upstream fetches its own NDK (r25c), Dynarmic, and the 32-bit system libraries of Android 6.
+# Needs git, make, gcc, Go, JDK 17, ANDROID_HOME (platform android-34, build-tools 36.0.0), and Docker for upstream's build steps.
+# Upstream fetches its own NDK (r25c) and Dynarmic. guest-libs.sh builds the 32-bit system files of Android 6 from source.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$1"
@@ -42,6 +42,10 @@ export ANDROID_HOME=$sdk
 
 # the bootstrap.dex in upstream's repository is not used: this makes it from the Java source beside it
 "$src/bootstrap/build.sh"
+# upstream copies the 32-bit system files out of Google's emulator image: patches/no-system-image.patch removes that step
+"$here/guest-libs.sh" "$work"
+mkdir -p "$src/build/runtime/sysroot"
+cp -R "$work/guest-libs"/{bin,lib,NOTICE.html.gz} "$src/build/runtime/sysroot/"
 "$src/runtime/bundle.sh" arm64-v8a
 (cd "$src" && CGO_ENABLED=0 GOFLAGS=-mod=readonly go build -trimpath -o "$work/arm32on64-pack" ./cmd/arm32on64)
 rm -rf "$work/bundle"

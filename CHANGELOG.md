@@ -9,13 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- A patcher app for Pixel Mall, `pixel-mall-patcher.apk`. It makes the game on the phone from the player's own APK, signs it with a key that stays on the phone, and starts Android's installer. It holds no file of the game.
-- When a copy with a different signature is on the phone, the patcher app warns first and shows how to back up the save.
+- Patcher apps for Pixel Mall and Sky Gamblers: Rise of Glory. Each one makes the game on the phone from the player's own APK, signs it with a key that stays on the phone, and starts Android's installer. The apps hold no file of a game.
+- When a copy with a different signature is on the phone, a patcher app warns first and shows how to back up the save.
 
 ### Changed
 
 - The settings of Pixel Mall have a button for the Ko-fi page in place of a line of text.
 - The Pixel Mall build uses Pillow in place of ImageMagick.
+- `./build translator` builds the 32-bit system files of Android 6.0 from the source of the Android Open Source Project. It no longer copies them from Google's emulator image. It also needs make and gcc.
 
 ## [1.1.0] - 15:40 CET 22-12-2026
 

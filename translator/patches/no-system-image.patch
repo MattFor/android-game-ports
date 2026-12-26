@@ -1,0 +1,82 @@
+diff --git a/runtime/NOTICES.txt b/runtime/NOTICES.txt
+index a0e6e79..664ec96 100644
+--- a/runtime/NOTICES.txt
++++ b/runtime/NOTICES.txt
+@@ -5,17 +5,17 @@ library names, the guest agent and the guest stub libraries (libEGL, libGLESv1_C
+ libnativewindow, libjnigraphics, libOpenSLES, libaaudio, libcamera2ndk, libmediandk, libOpenMAXAL, libamidi, libsync and
+ libarm32absent) are under the MIT License, below.
+ 
+-Android's 32-bit linker and system libraries (libc, libm, libdl, libstdc++, libc++, liblog) come from the Android
+-Open Source Project by way of Google's Android 6.0 ARM system image. Two of them are changed, in their finished files, by
+-arm32on64; the others are as they were:
++Android's 32-bit linker and system libraries (libc, libm, libdl, libstdc++, libc++, liblog) are built from the source of
++the Android Open Source Project, tag android-6.0.0_r1. Two of them are changed, in their finished files, by arm32on64; the
++others are as they were:
+ - libc.so names libarm32compat.so, the library below, among those it needs (runtime/tools/add_needed.py).
+ - libc.so and the linker keep errno in the fifth word of a thread's storage and no longer in the third, which later
+   versions of Android leave to the app: one instruction of the function __errno in each (runtime/tools/move_errno.py).
+ - libc.so's symbols for memcpy, memmove, memset, memchr, memcmp, strlen, strcmp, strncmp, strcpy and strchr lead to a few
+   added instructions each, which have the runtime do the work; the functions themselves are as they were
+   (runtime/tools/host_strings.py).
+-They are under the Apache License 2.0 and BSD, MIT, ISC and NCSA licenses. Their notices are in
+-android-NOTICE.html.gz, next to this file, which names each of them but libc++: its license follows below.
++They are under the Apache License 2.0 and BSD, MIT, ISC and NCSA licenses, with small parts of libgcc under the GNU General
++Public License 3 with the GCC Runtime Library Exception. Their notices are in android-NOTICE.html.gz, next to this file.
+ 
+ libarm32compat, the C library functions of later Android versions, is under the MIT License, below, but for the parts that
+ come from the Android NDK's C library (glob, iconv, hsearch, getifaddrs, posix_spawn and a few more), under the Apache
+diff --git a/runtime/build.sh b/runtime/build.sh
+index 7e1ba6c..0ccd497 100755
+--- a/runtime/build.sh
++++ b/runtime/build.sh
+@@ -8,8 +8,7 @@
+ # device. linux-arm64 is the same for an arm64 Linux, in build/runtime/linux-arm64: it has the translator that phones have,
+ # which an x86-64 machine does not run. Needs Docker. The Android NDK is ANDROID_NDK, or r25c in the SDK
+ # or fetched once into build/cache/ndk. The JNI test also wants the SDK with build-tools and a platform (ANDROID_HOME, or
+-# where Android Studio puts it: scripts/android.sh). On first use it fetches Dynarmic and the 32-bit system libraries of
+-# the AOSP Android 6.0 image into build/cache.
++# where Android Studio puts it: scripts/android.sh). On first use it fetches Dynarmic into build/cache.
+ set -eu
+ abi=${1:-arm64-v8a}
+ case "$abi" in
+@@ -27,8 +26,6 @@ find_sdk
+ version=$(sed -n 's/^const Release = "\([^"]*\)".*/\1/p' "$repo/internal/version/version.go")
+ dynarmic_url=https://github.com/azahar-emu/dynarmic
+ dynarmic_commit=a46601580d5512d324104f985b5f0209dc980ddc
+-image_url=https://dl.google.com/android/repository/sys-img/android/armeabi-v7a-23_r06.zip
+-image_sha1=7cf2ad756e54a3acfd81064b63cb0cb9dff2798d
+ 
+ mkdir -p "$cache" "$out"
+ # The NDK's compilers are x86-64 programs: all of this runs as x86-64, emulated on an ARM machine.
+@@ -73,26 +70,11 @@ if [ "$(cat "$cache/dynarmic/.git/arm32on64-patched" 2>/dev/null)" != "$patched"
+     echo "$patched" > "$cache/dynarmic/.git/arm32on64-patched"
+ fi
+ 
+-# Guest system libraries: the 32-bit linker and libraries of the AOSP Android 6.0 image, with their licenses.
+-if [ ! -f "$out/sysroot/lib/libc.so" ] || [ ! -f "$out/sysroot/NOTICE.html.gz" ]; then
+-    run sysroot "
+-      cd build/cache
+-      # Under its name only when whole; a damaged one goes, or every later run would stop here.
+-      # A stalled download (under 100 KB/s for a minute) is cut and tried again.
+-      [ -f system-image.zip ] || { curl -fsSL --retry 3 --retry-delay 5 --connect-timeout 30 --speed-limit 100000 --speed-time 60 \
+-        -o system-image.zip.part $image_url && mv system-image.zip.part system-image.zip; }
+-      echo '$image_sha1  system-image.zip' | sha1sum -c --quiet - || { rm -f system-image.zip; exit 1; }
+-      unzip -o -q system-image.zip armeabi-v7a/system.img
+-      s=/r/build/runtime/sysroot
+-      mkdir -p \$s/lib \$s/bin
+-      for f in libc.so libm.so libdl.so libstdc++.so liblog.so libc++.so; do
+-        debugfs -R \"dump /lib/\$f \$s/lib/\$f\" armeabi-v7a/system.img 2>/dev/null
+-      done
+-      debugfs -R \"dump /bin/linker \$s/bin/linker\" armeabi-v7a/system.img 2>/dev/null
+-      # Their licenses, which go with the app (bundle.sh).
+-      debugfs -R \"dump /etc/NOTICE.html.gz \$s/NOTICE.html.gz\" armeabi-v7a/system.img 2>/dev/null
+-      rm -rf armeabi-v7a"
+-fi
++# Guest system libraries: the 32-bit linker and libraries of Android 6.0, with their licenses. guest-libs.sh of
++# android-game-ports builds them from source and puts them here.
++for file in bin/linker lib/libc.so lib/libm.so lib/libdl.so lib/libstdc++.so lib/liblog.so lib/libc++.so NOTICE.html.gz; do
++    [ -f "$out/sysroot/$file" ] || { echo "build.sh: build/runtime/sysroot has no $file" >&2; exit 1; }
++done
+ 
+ # Bridge sources generated from the NDK headers and the stub lists, and the guest's stub
+ # libraries built from them (they join the guest system libraries).

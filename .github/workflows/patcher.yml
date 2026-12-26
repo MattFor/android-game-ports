@@ -54,6 +54,14 @@ jobs:
             'build-tools;36.0.0' 'ndk;27.2.12479018' "${more[@]}" >/dev/null
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >>"$GITHUB_ENV"
 
+      # They come from android.googlesource.com, which limits downloads. guest-libs.sh checks what it finds
+      - name: Keep the system files of the translator
+        if: inputs.translator
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/work/translator/guest-libs
+          key: guest-libs-${{ hashFiles('.android-game-ports/translator/guest-libs.*') }}
+
       - name: Build the translator
         if: inputs.translator
         env:

@@ -1,7 +1,7 @@
 game	Carmageddon Mobile
 package	port.carmageddon.mobile
 version	7	1.2.0
-sources	5fa62c6b92d0ff5c3905b8b4025760c29f7f824b2627da287540028ee91bcc7b
+sources	a7bd63f52e745e25fe66c92b9cfd7346d717c3eab7e1e3a743298965e4a5f01a
 input	71c449d4a77b2226577908f3864e9d3c0fb14f01b88d155d04269e429c13251b	APK of Carmageddon 1.8.507 (com.stainlessgames.carmageddon)	69443467
 input	f35bed98ef82c7c5b316437a3bb5cb89d2c0f917f06a9e07e4718024dc4a59e3	main.507.com.stainlessgames.carmageddon.obb	78692000
 file	resources.arsc	stored	delta	0	resources.arsc	0.delta	c3718299c41b831b1b3e97507bc50b0bcc2e065bda45e3bdba03b80dbe1a3a5d

@@ -1,7 +1,7 @@
 game	Sky Gamblers: Rise of Glory
 package	com.namcobandaigames.gamestick.riseofglory
 version	4	1.2.0
-sources	1369d2f1f7a5b0a110c9e48c29ebd29b1434accaf10fef3dadcec297d27f080e
+sources	9826f3b2db4e1d931876b9da2947b09a775d5ac130fd136f86ad373ec0d04408
 input	028d6f985d09dbf24e1e34251fbc9aca9a762454764e1026c90edc1e85db09fb	APK of Sky Gamblers: Rise of Glory 1.0.0, GameStick edition (com.namcobandaigames.gamestick.riseofglory)	50461030
 file	resources.arsc	stored	delta	0	resources.arsc	0.delta	185d47293d7858c558fc357ef8f0197b128d1fbcf0994edfaf2fd60487c5c357
 file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	ec91da984ae60d749fce3dd077ec2a8dcffce09438525a15fcd7aecf80eeabdf

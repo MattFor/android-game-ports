@@ -13,11 +13,11 @@
 
 The SHA-256 of each file is in `games/GAME/game.sh`.
 
-`./build translator` makes the translator once, in `work/translator`. It needs Docker and Go. It downloads the Android NDK r25c, the system libraries of Android 6 and its own sources, some hundred megabytes in all.
+`./build translator` makes the translator once, in `work/translator`. It needs Docker, Go, make and gcc. It downloads the Android NDK r25c and its own sources, some hundred megabytes in all. `translator/guest-libs.sh` builds the seven 32-bit system files of Android 6.0 from the source of the Android Open Source Project, at pinned commits and with checksums.
 
-## Patcher app
+## Patcher apps
 
-A release has `pixel-mall-patcher.apk`. The app needs Android 13 and works without a network. The other games have no patcher app: build them on a computer.
+A release has `GAME-patcher.apk` for `pixel-mall` and `sky-gamblers-rise-of-glory`. The app needs Android 13 and works without a network. The other games have no patcher app: build them on a computer.
 
 1. Copy the original APK to the phone and choose it in the app. The app checks its SHA-256.
 2. Tap **Build and install**. The app needs free storage of about three times the size of the APK, and 100 MB more.
@@ -107,6 +107,12 @@ For a patcher app:
 | `translator/patches/`: lines of arm32on64              | MIT, [its notice](../translator/patches/LICENSE)          |
 | `games/zombie-farm-2/patches/`: lines of Reforged code | MIT, [its notice](../games/zombie-farm-2/patches/LICENSE) |
 
-The patcher app also has apksig by Google. Its notice is in `assets/licenses/` of the app.
+A patcher app also has apksig by Google, under the Apache License 2.0. Its notice is in `assets/licenses/` of the app.
+
+An APK with the translator also has seven system files of Android 6.0: `linker`, `libc.so`, `libm.so`, `libdl.so`, `libstdc++.so`, `liblog.so` and `libc++.so`.
+
+- Origin: the source of the [Android Open Source Project](https://android.googlesource.com), tag `android-6.0.0_r1`. `translator/guest-libs.sh` names the commits and builds the files. The translator then changes `linker` and `libc.so`.
+- Licences: Apache License 2.0, BSD, MIT, ISC and NCSA. Small parts of libgcc are under the GPL-3.0 with the GCC Runtime Library Exception.
+- Notices: in `assets/arm32on64/` of the game, and in `assets/parts/translator/notices/` of the patcher app.
 
 The repository holds no files of a game. Each game, its name, art and sound belong to its owners. The licence of Zombie Farm 2 Reforged covers its code and documents only, not the art and sound of The Playforge.
