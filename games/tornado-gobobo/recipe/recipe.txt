@@ -1,0 +1,231 @@
+game	Gobobo
+package	port.tornadogobobo
+version	16	1.3.0
+sources	260361c9057e44480c4736da6908479061f4da7410d868acfcd2875177280f87
+input	762c68fc46ec15b81812c2adc52da09dcd5bcd923ed52b402a76dfa291f45bb2	APK of Tornado Gobobo 1.1 (com.b3u.gobobonuki)	14427112
+file	resources.arsc	stored	delta	0	resources.arsc	0.delta	bb38bdb32ea91776f45316990008dbc1687132396543584e09f0ec5e9c9651bd
+file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	e1ffcb0f53e9636c2a96722dc2ac8f3b9007e5dc3ef3a2f4cefefbebb3dd146f
+file	classes.dex	deflated	delta	0	classes.dex	2.delta	7d1c3ba62f4f347ff83622908cbf83cf8f905a5b137a8875feb77260a3781e64
+file	res/drawable-anydpi-v26/icon.xml	deflated	own	0.own
+file	res/layout/title.xml	deflated	delta	0	res/layout/title.xml	3.delta	a8311f73885bc840284f5fa649a8f0c22a636e597218fe511070f2ba60163c1f
+file	res/layout/game.xml	deflated	delta	0	res/layout/game.xml	4.delta	a8311f73885bc840284f5fa649a8f0c22a636e597218fe511070f2ba60163c1f
+file	res/layout/getwallpaper.xml	deflated	delta	0	res/layout/getwallpaper.xml	5.delta	d5f75c3270589fe38fe43349ab84330496cdfa47592fa7ba25172077d954abe9
+file	res/drawable-hdpi-v4/icon.png	stored	same	0	res/drawable-hdpi/icon.png
+file	res/drawable-ja-nodpi-v4/ad_vegetable.png	stored	same	0	res/drawable-nodpi/ad_vegetable.png
+file	res/drawable-ja-nodpi-v4/moreapps_btn_off.png	stored	same	0	res/drawable-ja-nodpi/moreapps_btn_off.png
+file	res/drawable-ja-nodpi-v4/moreapps_btn_on.png	stored	same	0	res/drawable-ja-nodpi/moreapps_btn_on.png
+file	res/drawable-mdpi-v4/icon.png	stored	same	0	res/drawable-mdpi/icon.png
+file	res/drawable-xhdpi-v4/icon.png	stored	same	0	res/drawable-xhdpi/icon.png
+file	res/drawable/moreapps_btn.xml	deflated	delta	0	res/drawable/moreapps_btn.xml	6.delta	3cdf9592e5fba5ebae8c0cd97309af67ceb0fb7b22ee48970120c71053c9cf43
+file	res/drawable/dialog_btn2.xml	deflated	delta	0	res/drawable/dialog_btn2.xml	7.delta	e8cbc5e8e8c7d8a64dc16f85e9c20d3fe8cf58fc712a6966e2b141c2542ba2f0
+file	res/drawable/retry_btn2.xml	deflated	delta	0	res/drawable/retry_btn2.xml	8.delta	c9720f2b0fd61b3bcdc9b261126f7e7be458ef9ab7a22f5ea8f9d41acfc03a20
+file	res/drawable/dialog_btn1.xml	deflated	delta	0	res/drawable/dialog_btn1.xml	9.delta	1fcd23be66bae93dae8072f6b10ae1d868b49825883fbf2eabfc4d00b9381113
+file	res/drawable/dialog_btn3.xml	deflated	delta	0	res/drawable/dialog_btn3.xml	10.delta	abf94fc9dd3c770c3711b058bbe7f665ff5e83381f2e35f2cad131cdbf9a7988
+file	res/drawable/retry_btn4.xml	deflated	delta	0	res/drawable/retry_btn4.xml	11.delta	1b46f51e07afbd353e1e7181e351414e48bdf6a0b8ee0b723791d79a14ade8e2
+file	res/drawable/back_btn.xml	deflated	delta	0	res/drawable/back_btn.xml	12.delta	4869709e7725de6013b9e0f8b6f832fa9526ad42f526a294d20e62a140d510a0
+file	res/drawable/retry_btn9.xml	deflated	delta	0	res/drawable/retry_btn9.xml	13.delta	c6276281496fb377aaa614d3e83d5300ef8ad84f397e5217834021632a96692e
+file	res/drawable-xxhdpi-v4/icon_front.png	stored	same	0	res/drawable-xxhdpi/icon.png
+file	res/drawable-xxhdpi-v4/icon.png	stored	same	0	res/drawable-xxhdpi/icon.png
+file	res/drawable-ldpi-v4/icon.png	stored	same	0	res/drawable-ldpi/icon.png
+file	res/anim/activity_close_exit.xml	deflated	delta	0	res/anim/activity_close_exit.xml	14.delta	80e788bc4fcf4fa4811638cd9cb2ee67a7c5ba3763ad743bed6e06973466e87b
+file	res/anim/activity_open_exit.xml	deflated	delta	0	res/anim/activity_open_exit.xml	15.delta	80e788bc4fcf4fa4811638cd9cb2ee67a7c5ba3763ad743bed6e06973466e87b
+file	res/anim/scale_out_exit.xml	deflated	delta	0	res/anim/scale_out_exit.xml	16.delta	826832fcbb08fc2b1ff56d86ae88898f08ad208f1fe47a96645a09b5a6a684f3
+file	res/anim/scale_in_enter.xml	deflated	delta	0	res/anim/scale_in_enter.xml	17.delta	419b278d80e935cf30a7ae9a6baf3b796b53de299a7b4f2edab17b30b1e3d011
+file	res/anim/activity_animation_none.xml	deflated	delta	0	res/anim/activity_animation_none.xml	18.delta	8363e60fcfaba989065967dfe0cdb17ddd7270d326b9f11dc81038e2101ca5d3
+file	res/anim/activity_close_enter.xml	deflated	delta	0	res/anim/activity_close_enter.xml	19.delta	3650199de50387b937c95fccd0dc79165fb37dd673c614f901bc5e67fb32175b
+file	res/anim/slide_top_out.xml	deflated	delta	0	res/anim/slide_top_out.xml	20.delta	9d1333db0e4eae9ac865aca754b29cf6d3889436d7d4eed7ec57a488b9197c20
+file	res/anim/slide_top_in.xml	deflated	delta	0	res/anim/slide_top_in.xml	21.delta	61c3456257405f4c99c3cc93bd52a2e00ebcd3936eb5edbcd7f9c76e1492e4cf
+file	res/anim/slide_left_in.xml	deflated	delta	0	res/anim/slide_left_in.xml	22.delta	b4bec8bed1a379d5e034ee0357eefb6c267e370e0539d26933d94cbca1bb6979
+file	res/anim/slide_left_out.xml	deflated	delta	0	res/anim/slide_left_out.xml	23.delta	80b5ba35951e3ff70fac91608ee4f0fcbeb6ad2cb7b23436457bbdca6f0b7d49
+file	res/anim/slide_right_in.xml	deflated	delta	0	res/anim/slide_right_in.xml	24.delta	d1b62904977c4e443ec5e4e4f516d512261458826afac866efaa8ac5f17c3fcf
+file	res/anim/slide_bottom_in.xml	deflated	delta	0	res/anim/slide_bottom_in.xml	25.delta	1b238208222388e95cb1277d383778aceb5d670558a2f00d536dddbae0e3a1fe
+file	res/anim/slide_right_out.xml	deflated	delta	0	res/anim/slide_right_out.xml	26.delta	360f0a2232c977c7969fd800e3256f5627479b7113f62151d45d8abc293dde35
+file	res/anim/slide_bottom_out.xml	deflated	delta	0	res/anim/slide_bottom_out.xml	27.delta	b891d4fa9d9004500d2927091e4f112738cbe6f12e298117edbc9c6bfc5271c2
+file	res/anim/activity_open_enter.xml	deflated	delta	0	res/anim/activity_open_enter.xml	28.delta	3650199de50387b937c95fccd0dc79165fb37dd673c614f901bc5e67fb32175b
+file	res/raw/tex_collection_2.txt	deflated	same	0	res/raw/tex_collection_2.txt
+file	res/raw/game_thunder.ogg	stored	same	0	res/raw/game_thunder.ogg
+file	res/raw/key03.ogg	stored	same	0	res/raw/key03.ogg
+file	res/raw/chara.ogg	stored	same	0	res/raw/chara.ogg
+file	res/raw/game_tor_l.ogg	stored	same	0	res/raw/game_tor_l.ogg
+file	res/raw/tornade_max_02.ogg	stored	same	0	res/raw/tornade_max_02.ogg
+file	res/raw/game_tor_m.ogg	stored	same	0	res/raw/game_tor_m.ogg
+file	res/raw/chara_01.ogg	stored	same	0	res/raw/chara_01.ogg
+file	res/raw/tex_collection_0.txt	deflated	same	0	res/raw/tex_collection_0.txt
+file	res/raw/tex_game_2.txt	deflated	same	0	res/raw/tex_game_2.txt
+file	res/raw/game_gobou.ogg	stored	same	0	res/raw/game_gobou.ogg
+file	res/raw/tex_game_1.txt	deflated	same	0	res/raw/tex_game_1.txt
+file	res/raw/chara_03.ogg	stored	same	0	res/raw/chara_03.ogg
+file	res/raw/tex_game_3.txt	deflated	same	0	res/raw/tex_game_3.txt
+file	res/raw/key01.ogg	stored	same	0	res/raw/key01.ogg
+file	res/raw/chara_05.ogg	stored	same	0	res/raw/chara_05.ogg
+file	res/raw/key02.ogg	stored	same	0	res/raw/key02.ogg
+file	res/raw/rankup.ogg	stored	same	0	res/raw/rankup.ogg
+file	res/raw/tex_other_0.txt	deflated	same	0	res/raw/tex_other_0.txt
+file	res/raw/tex_other_1.txt	deflated	same	0	res/raw/tex_other_1.txt
+file	res/raw/chara_04.ogg	stored	same	0	res/raw/chara_04.ogg
+file	res/raw/game_amb.ogg	stored	same	0	res/raw/game_amb.ogg
+file	res/raw/tex_collection_1.txt	deflated	same	0	res/raw/tex_collection_1.txt
+file	res/raw/result.ogg	stored	same	0	res/raw/result.ogg
+file	res/raw/tex_game_0.txt	deflated	same	0	res/raw/tex_game_0.txt
+file	res/raw/tex_all_1.txt	deflated	same	0	res/raw/tex_all_1.txt
+file	res/raw/tex_all_2.txt	deflated	same	0	res/raw/tex_all_2.txt
+file	res/raw/tex_game_5.txt	deflated	same	0	res/raw/tex_game_5.txt
+file	res/raw/tex_all_0.txt	deflated	same	0	res/raw/tex_all_0.txt
+file	res/raw/chara_02.ogg	stored	same	0	res/raw/chara_02.ogg
+file	res/raw/chara_32.ogg	stored	same	0	res/raw/chara_32.ogg
+file	res/raw/tex_game_4.txt	deflated	same	0	res/raw/tex_game_4.txt
+file	res/raw/tex_tutorial_0.txt	deflated	same	0	res/raw/tex_tutorial_0.txt
+file	res/raw/game_tor_s.ogg	stored	same	0	res/raw/game_tor_s.ogg
+file	res/raw/tex_tutorial_1.txt	deflated	same	0	res/raw/tex_tutorial_1.txt
+file	res/raw/chara_33.ogg	stored	same	0	res/raw/chara_33.ogg
+file	res/raw/button.ogg	stored	same	0	res/raw/button.ogg
+file	res/drawable-nodpi-v4/collection_card_chara15.png	stored	same	0	res/drawable-nodpi/collection_card_chara15.png
+file	res/drawable-nodpi-v4/game_bg.png	stored	same	0	res/drawable-nodpi/game_bg.png
+file	res/drawable-nodpi-v4/collection_text_29.png	stored	same	0	res/drawable-nodpi/collection_text_29.png
+file	res/drawable-nodpi-v4/collection_card_chara35.png	stored	same	0	res/drawable-nodpi/collection_card_chara35.png
+file	res/drawable-nodpi-v4/collection_card_chara07.png	stored	same	0	res/drawable-nodpi/collection_card_chara07.png
+file	res/drawable-nodpi-v4/moreapps_text.png	stored	same	0	res/drawable-nodpi/moreapps_text.png
+file	res/drawable-nodpi-v4/collection_card_chara14.png	stored	same	0	res/drawable-nodpi/collection_card_chara14.png
+file	res/drawable-nodpi-v4/retry_btn2_on.png	stored	same	0	res/drawable-nodpi/retry_btn2_on.png
+file	res/drawable-nodpi-v4/collection_text_37.png	stored	same	0	res/drawable-nodpi/collection_text_37.png
+file	res/drawable-nodpi-v4/collection_text_25.png	stored	same	0	res/drawable-nodpi/collection_text_25.png
+file	res/drawable-nodpi-v4/collection_text_18.png	stored	same	0	res/drawable-nodpi/collection_text_18.png
+file	res/drawable-nodpi-v4/collection_card_chara05.png	stored	same	0	res/drawable-nodpi/collection_card_chara05.png
+file	res/drawable-nodpi-v4/dialog_bg.png	stored	same	0	res/drawable-nodpi/dialog_bg.png
+file	res/drawable-nodpi-v4/collection_text_41.png	stored	same	0	res/drawable-nodpi/collection_text_41.png
+file	res/drawable-nodpi-v4/wallpaper.png	stored	same	0	res/drawable-nodpi/wallpaper.png
+file	res/drawable-nodpi-v4/top_bg.png	stored	same	0	res/drawable-nodpi/top_bg.png
+file	res/drawable-nodpi-v4/collection_text_02.png	stored	same	0	res/drawable-nodpi/collection_text_02.png
+file	res/drawable-nodpi-v4/collection_text_06.png	stored	same	0	res/drawable-nodpi/collection_text_06.png
+file	res/drawable-nodpi-v4/dialog_btn4_on.png	stored	same	0	res/drawable-nodpi/dialog_btn4_on.png
+file	res/drawable-nodpi-v4/collection_card_chara22.png	stored	same	0	res/drawable-nodpi/collection_card_chara22.png
+file	res/drawable-nodpi-v4/back_btn_on.png	stored	same	0	res/drawable-nodpi/back_btn_on.png
+file	res/drawable-nodpi-v4/collection_text_32.png	stored	same	0	res/drawable-nodpi/collection_text_32.png
+file	res/drawable-nodpi-v4/collection_text_03.png	stored	same	0	res/drawable-nodpi/collection_text_03.png
+file	res/drawable-nodpi-v4/collection_card_chara18.png	stored	same	0	res/drawable-nodpi/collection_card_chara18.png
+file	res/drawable-nodpi-v4/collection_text_42.png	stored	same	0	res/drawable-nodpi/collection_text_42.png
+file	res/drawable-nodpi-v4/collection_card_chara34.png	stored	same	0	res/drawable-nodpi/collection_card_chara34.png
+file	res/drawable-nodpi-v4/dialog_btn5_off.png	stored	same	0	res/drawable-nodpi/dialog_btn5_off.png
+file	res/drawable-nodpi-v4/collection_card_chara23.png	stored	same	0	res/drawable-nodpi/collection_card_chara23.png
+file	res/drawable-nodpi-v4/collection_card_chara42.png	stored	same	0	res/drawable-nodpi/collection_card_chara42.png
+file	res/drawable-nodpi-v4/collection_card_chara09.png	stored	same	0	res/drawable-nodpi/collection_card_chara09.png
+file	res/drawable-nodpi-v4/collection_card_chara08.png	stored	same	0	res/drawable-nodpi/collection_card_chara08.png
+file	res/drawable-nodpi-v4/collection_card_chara12.png	stored	same	0	res/drawable-nodpi/collection_card_chara12.png
+file	res/drawable-nodpi-v4/collection_card_chara16.png	stored	same	0	res/drawable-nodpi/collection_card_chara16.png
+file	res/drawable-nodpi-v4/collection_card_chara27.png	stored	same	0	res/drawable-nodpi/collection_card_chara27.png
+file	res/drawable-nodpi-v4/collection_text_10.png	stored	same	0	res/drawable-nodpi/collection_text_10.png
+file	res/drawable-nodpi-v4/collection_text_33.png	stored	same	0	res/drawable-nodpi/collection_text_33.png
+file	res/drawable-nodpi-v4/collection_text_39.png	stored	same	0	res/drawable-nodpi/collection_text_39.png
+file	res/drawable-nodpi-v4/collection_text_26.png	stored	same	0	res/drawable-nodpi/collection_text_26.png
+file	res/drawable-nodpi-v4/collection_text_21.png	stored	same	0	res/drawable-nodpi/collection_text_21.png
+file	res/drawable-nodpi-v4/collection_text_30.png	stored	same	0	res/drawable-nodpi/collection_text_30.png
+file	res/drawable-nodpi-v4/collection_card_chara45.png	stored	same	0	res/drawable-nodpi/collection_card_chara45.png
+file	res/drawable-nodpi-v4/retry_btn9_off.png	stored	same	0	res/drawable-nodpi/retry_btn9_off.png
+file	res/drawable-nodpi-v4/collection_text_12.png	stored	same	0	res/drawable-nodpi/collection_text_12.png
+file	res/drawable-nodpi-v4/collection_card_chara33.png	stored	same	0	res/drawable-nodpi/collection_card_chara33.png
+file	res/drawable-nodpi-v4/collection_card_chara06.png	stored	same	0	res/drawable-nodpi/collection_card_chara06.png
+file	res/drawable-nodpi-v4/ad_vegetable.png	stored	same	0	res/drawable-nodpi/ad_vegetable.png
+file	res/drawable-nodpi-v4/collection_text_38.png	stored	same	0	res/drawable-nodpi/collection_text_38.png
+file	res/drawable-nodpi-v4/collection_card_chara21.png	stored	same	0	res/drawable-nodpi/collection_card_chara21.png
+file	res/drawable-nodpi-v4/collection_text_22.png	stored	same	0	res/drawable-nodpi/collection_text_22.png
+file	res/drawable-nodpi-v4/collection_text_45.png	stored	same	0	res/drawable-nodpi/collection_text_45.png
+file	res/drawable-nodpi-v4/moreapps_bg.png	stored	same	0	res/drawable-nodpi/moreapps_bg.png
+file	res/drawable-nodpi-v4/collection_card_chara41.png	stored	same	0	res/drawable-nodpi/collection_card_chara41.png
+file	res/drawable-nodpi-v4/retry_btn9_on.png	stored	same	0	res/drawable-nodpi/retry_btn9_on.png
+file	res/drawable-nodpi-v4/collection_card_chara20.png	stored	same	0	res/drawable-nodpi/collection_card_chara20.png
+file	res/drawable-nodpi-v4/back_btn_off.png	stored	same	0	res/drawable-nodpi/back_btn_off.png
+file	res/drawable-nodpi-v4/collection_card_chara17.png	stored	same	0	res/drawable-nodpi/collection_card_chara17.png
+file	res/drawable-nodpi-v4/retry_btn4_off.png	stored	same	0	res/drawable-nodpi/retry_btn4_off.png
+file	res/drawable-nodpi-v4/collection_text_19.png	stored	same	0	res/drawable-nodpi/collection_text_19.png
+file	res/drawable-nodpi-v4/collection_card_chara40.png	stored	same	0	res/drawable-nodpi/collection_card_chara40.png
+file	res/drawable-nodpi-v4/collection_text_35.png	stored	same	0	res/drawable-nodpi/collection_text_35.png
+file	res/drawable-nodpi-v4/retry_btn4_on.png	stored	same	0	res/drawable-nodpi/retry_btn4_on.png
+file	res/drawable-nodpi-v4/collection_card.png	stored	same	0	res/drawable-nodpi/collection_card.png
+file	res/drawable-nodpi-v4/moreapps_table.png	stored	same	0	res/drawable-nodpi/moreapps_table.png
+file	res/drawable-nodpi-v4/collection_text_09.png	stored	same	0	res/drawable-nodpi/collection_text_09.png
+file	res/drawable-nodpi-v4/collection_text_13.png	stored	same	0	res/drawable-nodpi/collection_text_13.png
+file	res/drawable-nodpi-v4/collection_card_chara28.png	stored	same	0	res/drawable-nodpi/collection_card_chara28.png
+file	res/drawable-nodpi-v4/collection_text_14.png	stored	same	0	res/drawable-nodpi/collection_text_14.png
+file	res/drawable-nodpi-v4/collection_card_chara13.png	stored	same	0	res/drawable-nodpi/collection_card_chara13.png
+file	res/drawable-nodpi-v4/collection_text_04.png	stored	same	0	res/drawable-nodpi/collection_text_04.png
+file	res/drawable-nodpi-v4/collection_text_28.png	stored	same	0	res/drawable-nodpi/collection_text_28.png
+file	res/drawable-nodpi-v4/collection_card_chara25.png	stored	same	0	res/drawable-nodpi/collection_card_chara25.png
+file	res/drawable-nodpi-v4/collection_card_chara37.png	stored	same	0	res/drawable-nodpi/collection_card_chara37.png
+file	res/drawable-nodpi-v4/collection_text_08.png	stored	same	0	res/drawable-nodpi/collection_text_08.png
+file	res/drawable-nodpi-v4/collection_card_chara39.png	stored	same	0	res/drawable-nodpi/collection_card_chara39.png
+file	res/drawable-nodpi-v4/collection_text_05.png	stored	same	0	res/drawable-nodpi/collection_text_05.png
+file	res/drawable-nodpi-v4/collection_card_chara02.png	stored	same	0	res/drawable-nodpi/collection_card_chara02.png
+file	res/drawable-nodpi-v4/dialog_btn2_off.png	stored	same	0	res/drawable-nodpi/dialog_btn2_off.png
+file	res/drawable-nodpi-v4/dialog_btn5_on.png	stored	same	0	res/drawable-nodpi/dialog_btn5_on.png
+file	res/drawable-nodpi-v4/collection_card_chara36.png	stored	same	0	res/drawable-nodpi/collection_card_chara36.png
+file	res/drawable-nodpi-v4/collection_text_24.png	stored	same	0	res/drawable-nodpi/collection_text_24.png
+file	res/drawable-nodpi-v4/dialog_btn1_off.png	stored	same	0	res/drawable-nodpi/dialog_btn1_off.png
+file	res/drawable-nodpi-v4/dialog_btn3_off.png	stored	same	0	res/drawable-nodpi/dialog_btn3_off.png
+file	res/drawable-nodpi-v4/dialog_btn1_on.png	stored	same	0	res/drawable-nodpi/dialog_btn1_on.png
+file	res/drawable-nodpi-v4/collection_card_chara24.png	stored	same	0	res/drawable-nodpi/collection_card_chara24.png
+file	res/drawable-nodpi-v4/collection_text_27.png	stored	same	0	res/drawable-nodpi/collection_text_27.png
+file	res/drawable-nodpi-v4/collection_card_chara04.png	stored	same	0	res/drawable-nodpi/collection_card_chara04.png
+file	res/drawable-nodpi-v4/dialog_btn2_on.png	stored	same	0	res/drawable-nodpi/dialog_btn2_on.png
+file	res/drawable-nodpi-v4/collection_card_chara19.png	stored	same	0	res/drawable-nodpi/collection_card_chara19.png
+file	res/drawable-nodpi-v4/collection_card_chara10.png	stored	same	0	res/drawable-nodpi/collection_card_chara10.png
+file	res/drawable-nodpi-v4/collection_card_chara11.png	stored	same	0	res/drawable-nodpi/collection_card_chara11.png
+file	res/drawable-nodpi-v4/collection_text_17.png	stored	same	0	res/drawable-nodpi/collection_text_17.png
+file	res/drawable-nodpi-v4/wallpaper_view.png	stored	same	0	res/drawable-nodpi/wallpaper_view.png
+file	res/drawable-nodpi-v4/collection_text_44.png	stored	same	0	res/drawable-nodpi/collection_text_44.png
+file	res/drawable-nodpi-v4/collection_card_chara31.png	stored	same	0	res/drawable-nodpi/collection_card_chara31.png
+file	res/drawable-nodpi-v4/collection_card_chara01.png	stored	same	0	res/drawable-nodpi/collection_card_chara01.png
+file	res/drawable-nodpi-v4/collection_text_11.png	stored	same	0	res/drawable-nodpi/collection_text_11.png
+file	res/drawable-nodpi-v4/collection_text_15.png	stored	same	0	res/drawable-nodpi/collection_text_15.png
+file	res/drawable-nodpi-v4/collection_card_chara32.png	stored	same	0	res/drawable-nodpi/collection_card_chara32.png
+file	res/drawable-nodpi-v4/collection_card_chara44.png	stored	same	0	res/drawable-nodpi/collection_card_chara44.png
+file	res/drawable-nodpi-v4/moreapps_btn_off.png	stored	same	0	res/drawable-nodpi/moreapps_btn_off.png
+file	res/drawable-nodpi-v4/collection_card_chara30.png	stored	same	0	res/drawable-nodpi/collection_card_chara30.png
+file	res/drawable-nodpi-v4/moreapps_btn_on.png	stored	same	0	res/drawable-nodpi/moreapps_btn_on.png
+file	res/drawable-nodpi-v4/collection_text_40.png	stored	same	0	res/drawable-nodpi/collection_text_40.png
+file	res/drawable-nodpi-v4/collection_text_20.png	stored	same	0	res/drawable-nodpi/collection_text_20.png
+file	res/drawable-nodpi-v4/dialog_btn3_on.png	stored	same	0	res/drawable-nodpi/dialog_btn3_on.png
+file	res/drawable-nodpi-v4/collection_text_34.png	stored	same	0	res/drawable-nodpi/collection_text_34.png
+file	res/drawable-nodpi-v4/collection_text_07.png	stored	same	0	res/drawable-nodpi/collection_text_07.png
+file	res/drawable-nodpi-v4/dialog_btn4_off.png	stored	same	0	res/drawable-nodpi/dialog_btn4_off.png
+file	res/drawable-nodpi-v4/collection_card_chara03.png	stored	same	0	res/drawable-nodpi/collection_card_chara03.png
+file	res/drawable-nodpi-v4/collection_text_31.png	stored	same	0	res/drawable-nodpi/collection_text_31.png
+file	res/drawable-nodpi-v4/collection_card_chara29.png	stored	same	0	res/drawable-nodpi/collection_card_chara29.png
+file	res/drawable-nodpi-v4/retry_btn2_off.png	stored	same	0	res/drawable-nodpi/retry_btn2_off.png
+file	res/drawable-nodpi-v4/collection_text_01.png	stored	same	0	res/drawable-nodpi/collection_text_01.png
+file	res/drawable-nodpi-v4/collection_card_chara38.png	stored	same	0	res/drawable-nodpi/collection_card_chara38.png
+file	res/drawable-nodpi-v4/collection_text_43.png	stored	same	0	res/drawable-nodpi/collection_text_43.png
+file	res/drawable-nodpi-v4/collection_card_chara43.png	stored	same	0	res/drawable-nodpi/collection_card_chara43.png
+file	res/drawable-nodpi-v4/collection_card_chara26.png	stored	same	0	res/drawable-nodpi/collection_card_chara26.png
+file	res/drawable-nodpi-v4/collection_text_23.png	stored	same	0	res/drawable-nodpi/collection_text_23.png
+file	res/drawable-nodpi-v4/collection_text_36.png	stored	same	0	res/drawable-nodpi/collection_text_36.png
+file	res/drawable-nodpi-v4/collection_text_16.png	stored	same	0	res/drawable-nodpi/collection_text_16.png
+file	assets/wide.txt	deflated	own	1.own
+file	assets/cup.png	stored	part	cup.png
+file	assets/support.txt	deflated	own	2.own
+file	assets/image/tex_all_1.png	stored	same	0	assets/image/tex_all_1.png
+file	assets/image/wide_game_bg.png	stored	picture	0	assets/image/tex_all_0.png	960	480	picture-0.txt
+file	assets/image/wide_howto_guide_area.png	stored	picture	0	assets/image/tex_tutorial_0.png	2048	512	picture-1.txt
+file	assets/image/tex_game_5.png	stored	same	0	assets/image/tex_game_5.png
+file	assets/image/tex_collection_2.png	stored	same	0	assets/image/tex_collection_2.png
+file	assets/image/tex_game_2.png	stored	same	0	assets/image/tex_game_2.png
+file	assets/image/wide_title.png	stored	picture	0	assets/image/tex_other_1.png	416	480	picture-2.txt
+file	assets/image/tex_collection_1.png	stored	same	0	assets/image/tex_collection_1.png
+file	assets/image/tex_game_3.png	stored	same	0	assets/image/tex_game_3.png
+file	assets/image/tex_all_0.png	stored	same	0	assets/image/tex_all_0.png
+file	assets/image/tex_game_4.png	stored	same	0	assets/image/tex_game_4.png
+file	assets/image/tex_game_0.png	stored	picture	0	assets/image/tex_game_0.png	719	192	picture-3.txt
+file	assets/image/tex_collection_0.png	stored	same	0	assets/image/tex_collection_0.png
+file	assets/image/wide_ranking_bg.png	stored	picture	0	assets/image/tex_all_0.png	719	192	picture-4.txt
+file	assets/image/tex_other_1.png	stored	same	0	assets/image/tex_other_1.png
+file	assets/image/tex_other_0.png	stored	same	0	assets/image/tex_other_0.png
+file	assets/image/tex_tutorial_1.png	stored	same	0	assets/image/tex_tutorial_1.png
+file	assets/image/tex_tutorial_0.png	stored	same	0	assets/image/tex_tutorial_0.png
+file	assets/image/wide_default.png	stored	picture	0	assets/image/tex_other_0.png	2048	512	picture-5.txt
+file	assets/image/wide_howto_frame.png	stored	picture	0	assets/image/tex_tutorial_0.png	2048	512	picture-6.txt
+file	assets/image/wide_game_para.png	stored	picture	0	assets/image/tex_game_0.png	960	480	picture-7.txt
+file	assets/image/wide_top_bg.png	stored	picture	0	assets/image/tex_other_1.png	719	192	picture-8.txt
+file	assets/image/tex_game_1.png	stored	same	0	assets/image/tex_game_1.png
+file	assets/image/wide_credits_table.png	stored	picture	0	assets/image/tex_other_0.png	72	70	picture-9.txt
+file	assets/image/wide_collection_bg.png	stored	picture	0	assets/image/tex_collection_0.png	1200	74	picture-10.txt
+file	assets/image/tex_all_2.png	stored	same	0	assets/image/tex_all_2.png
+file	classes2.dex	deflated	part	classes.dex

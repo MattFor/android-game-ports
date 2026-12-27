@@ -5,6 +5,8 @@ builtins = [
 	"BUTTON_TEXT", "CONFIG_CHANGES", "CUP", "EDITION", "MANIFEST", "ROOT", "SUPPORT", "SUPPORT_PAGE", "VERSION",
 	"add_to_application", "body", "cut", "draw", "drop_components", "drop_permissions", "edit", "fill_screen", "poke",
 	"save_kit", "support_link", "target", "version_code",
+	# and unity/run.py these
+	"engine_only", "one_activity", "package", "whole_engine",
 ]
 
 [format]

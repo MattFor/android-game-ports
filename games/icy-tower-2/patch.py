@@ -1,0 +1,12 @@
+whole_engine()
+engine_only()
+one_activity("com.unity3d.player.UnityPlayerActivity", "portrait")
+edit("AndroidManifest.xml", ' android:installLocation="preferExternal"', "")
+package("port.icytower2")
+# 16 bits of colour showed as stripes on the tower.
+edit("assets/bin/Data/settings.xml", '<bool name="32bit_display">False', '<bool name="32bit_display">True')
+version_code(7)
+fill_screen(refresh=120)
+target(35)
+save_kit()
+support_link()

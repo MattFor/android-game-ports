@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Icy Tower 2 and Icy Tower 1.3, each with a patcher app. They run in the translator, fill a tall screen and draw up to 120 frames per second.
+- Fragger, by Harold Brenes and Miniclip: `./build fragger` and a patcher app make it from the APK of version 1.1.3. It fills the screen, runs at up to 120 frames per second and asks for no permission. That package holds world 1 only.
+- Tornado Gobobo: `./build tornado-gobobo` and a patcher app make it from the APK of version 1.1. It fills a wide screen, keeps an even 60 frames per second, works offline and shows no advertising.
+
 ## [1.2.0] - 03:38 CET 27-12-2026
 
 ### Added

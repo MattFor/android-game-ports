@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks of build, game-saves, the save kit and the Java of the games. Needs a JDK, git, zip and unzip;
-# the Pixel Mall checks also need the Android SDK in ANDROID_HOME.
+# the Pixel Mall and Tornado Gobobo checks also need the Android SDK in ANDROID_HOME.
 set -euo pipefail
 
 src=$(cd "$(dirname "$0")/.." && pwd)
@@ -135,10 +135,12 @@ echo "game-saves ok"
 # --- Java that needs no Android
 javac -d "$tmp/kit" "$src/save-kit/java/port/saves/SaveArchive.java" "$src"/save-kit/test/*.java
 java -cp "$tmp/kit" port.saves.SaveArchiveTest
+"$src/games/fragger/test/run.sh"
 
 if [[ -f $ANDROID_HOME_REAL/platforms/android-36/android.jar ]]; then
     ANDROID_HOME=$ANDROID_HOME_REAL "$src/games/pixel-mall/test/run.sh"
+    ANDROID_HOME=$ANDROID_HOME_REAL "$src/games/tornado-gobobo/test/run.sh"
 else
-    echo "pixel-mall: not checked, ANDROID_HOME has no platform android-36"
+    echo "pixel-mall, tornado-gobobo: not checked, ANDROID_HOME has no platform android-36"
 fi
 echo ok

@@ -7,21 +7,24 @@ Rebuild old Android games from the player's own copy, so that they run on phones
 
 ![Four game views: a biplane in Sky Gamblers: Rise of Glory, a farm in Zombie Farm 2, and the title page and the shops of Pixel Mall](docs/images/showcase.png)
 
-| Game                        | Original by                     | How it runs now                        |
-|-----------------------------|---------------------------------|----------------------------------------|
-| Carmageddon (2013)          | Stainless Games                 | its own code, in the translator        |
-| Pixel Mall                  | Animoca and Dream Cortex        | its own Java code, patched             |
-| Sky Gamblers: Rise of Glory | Revo Solutions and Namco Bandai | its own code, in the translator        |
-| Zombie Farm 2               | The Playforge                   | the Reforged remake, in an Android app |
+| Game                          | Original by                     | How it runs now         |
+|-------------------------------|---------------------------------|-------------------------|
+| Carmageddon (2013)            | Stainless Games                 | 32-bit code, translated |
+| Fragger, world 1              | Harold Brenes and Miniclip      | 32-bit code, translated |
+| Icy Tower 1.3 and Icy Tower 2 | Free Lunch Design               | 32-bit code, translated |
+| Pixel Mall                    | Animoca and Dream Cortex        | Java code, patched      |
+| Sky Gamblers: Rise of Glory   | Revo Solutions and Namco Bandai | 32-bit code, translated |
+| Tornado Gobobo                | B3 United and 23neko            | Java code, patched      |
+| Zombie Farm 2                 | The Playforge                   | the Reforged remake     |
 
 The translator is [arm32on64](https://github.com/kanggu12/arm32on64) by kanggu12. The remake is [Zombie Farm 2 Reforged](https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged) by DoctorNerd and contributors.
 
 ## Features
 
-- A patcher app makes Carmageddon, Pixel Mall or Sky Gamblers on the phone from the player's own copy, without a computer.
+- A patcher app makes each game, except Zombie Farm 2, on the phone from the player's own copy.
 - On a computer, one command for every game checks the copy, patches it and signs the APK.
 - The games fill the screen and work offline.
-- The stores of Pixel Mall and Sky Gamblers work offline and cost nothing, because the publishers closed them. Carmageddon has no store here.
+- Advertising and statistics are gone.
 - Hold the icon of a game for **Back up save** and **Restore save**.
 - `game-saves` backs up, restores and resets the saves of all these games over `adb`.
 
@@ -34,13 +37,13 @@ To build on a computer:
 
 - Linux with `git`, `python3`, `zip` and JDK 17
 - Android SDK: platforms 34 and 36, build-tools 36.0.0
-- [Apktool](https://apktool.org) 3, Pillow, ImageMagick, Docker, Go, make and gcc, for the games that [docs/details.md](docs/details.md) names
+- [Apktool](https://apktool.org) 3, Pillow, ImageMagick, Docker, Go, make, gcc and the .NET SDK, for some of the games
 
 ## Install
 
-For Carmageddon, Pixel Mall and Sky Gamblers, download the patcher app from the [newest release](https://github.com/MattFor/android-game-ports/releases/latest) and open it on the phone. It holds no file of the game: it asks for the original files, builds the game and hands it to Android's installer. Keep the app, because it has the signing key for updates. **Clear storage** also deletes the key.
+For all games but Zombie Farm 2, download the patcher app from the [newest release](https://github.com/MattFor/android-game-ports/releases/latest) and open it on the phone. It holds no file of the game: it asks for the original files, builds the game and hands it to Android's installer. Keep the app, because it has the signing key for updates. **Clear storage** also deletes the key.
 
-To build any of the games on a computer:
+To build on a computer:
 
 ```sh
 git clone https://github.com/MattFor/android-game-ports
@@ -74,7 +77,7 @@ game-saves backup
 ./install --remove
 ```
 
-This removes the link. The signing key stays in `~/.local/share/android-game-ports`.
+The signing key stays in `~/.local/share/android-game-ports`.
 
 ## License
 

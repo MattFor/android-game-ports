@@ -1,10 +1,10 @@
 game	Sky Gamblers: Rise of Glory
 package	com.namcobandaigames.gamestick.riseofglory
-version	7	1.2.0
+version	7	1.3.0
 sources	59c2e8c94665a3377d74c8a32a6b51f02d8587fb9043e79ba756629cb4cf55dd
 input	028d6f985d09dbf24e1e34251fbc9aca9a762454764e1026c90edc1e85db09fb	APK of Sky Gamblers: Rise of Glory 1.0.0, GameStick edition (com.namcobandaigames.gamestick.riseofglory)	50461030
 file	resources.arsc	stored	delta	0	resources.arsc	0.delta	185d47293d7858c558fc357ef8f0197b128d1fbcf0994edfaf2fd60487c5c357
-file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	4caa5c05ff125f8fb100560a591dbf6221cf1d9b7419d5020d5dc0029e68f249
+file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	cc4e9b9d3062533c48dffee48da95cce83c1ef6adc7d8c085c6bd1fde608a194
 file	classes.dex	deflated	delta	0	classes.dex	2.delta	ac5bfe30c79dd1610a49efd72bc186ce805358beed6bf7a5d210bfb0d4ec5afd
 file	res/layout/of_two_line_notification.xml	deflated	delta	0	res/layout/of_two_line_notification.xml	3.delta	b3dccc129c65a425375cc61ffc5b5712242898e84439f6ccf11bec15a8254ab2
 file	res/layout/mrc_retry_screen.xml	deflated	delta	0	res/layout/mrc_retry_screen.xml	4.delta	30cf170a252c698c7c4135caf860f2d33c74c7f17463e9d5af11c795cf34d9e7
@@ -822,7 +822,7 @@ file	classes3.dex	deflated	part	translator/bootstrap.dex
 file	lib/arm64-v8a/libpmcetpd.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libpmcetpd.so
 file	lib/arm64-v8a/libarm32g-libpmcetpd.so	deflated	same	0	lib/armeabi/libpmcetpd.so
 file	lib/arm64-v8a/libgame.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libgame.so
-file	lib/arm64-v8a/libarm32g-libgame.so	deflated	delta	0	lib/armeabi-v7a/libgame.so	49.delta	d7fa0c910bb8d390d729f029adbddc12a4ffb4764c51b9f315f07f6271e65fd3
+file	lib/arm64-v8a/libarm32g-libgame.so	deflated	delta	0	lib/armeabi-v7a/libgame.so	49.delta	93c6453f098abae0023900a89f87dc14aa92b9b07f18d42c9e226d4be00fbcbf
 file	lib/arm64-v8a/libfmodex.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libfmodex.so
 file	lib/arm64-v8a/libarm32g-libfmodex.so	deflated	same	0	lib/armeabi-v7a/libfmodex.so
 file	lib/arm64-v8a/libarm32.so	deflated	part	translator/arm64-v8a/libarm32.so

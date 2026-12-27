@@ -1,0 +1,8 @@
+# Settings of the arm32on64 runtime for this app, read when it starts.
+# arm32on64 set changes them on a device without a new install.
+# app: Icy Tower 2
+# packer: 0.5.0+dirty
+# runtime: 0.5.0
+# engine: unity-mono
+# signer: none
+framerate=0

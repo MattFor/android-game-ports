@@ -21,7 +21,7 @@ jobs:
       id-token: write
       attestations: write
     with:
-      games: games/carmageddon-mobile games/pixel-mall games/sky-gamblers-rise-of-glory
+      games: games/carmageddon-mobile games/fragger games/icy-tower-2 games/icy-tower-retro games/pixel-mall games/sky-gamblers-rise-of-glory games/tornado-gobobo
       translator: true
     secrets:
       ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}

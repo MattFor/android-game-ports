@@ -1,0 +1,168 @@
+game	Icy Tower Retro
+package	port.icytowerretro
+version	1	1.3.0
+sources	4101e8c796bca4100a1129bba2cc86c42eda1c858d09fe2c18c1fcbeebb48ee0
+input	8579c2501603c935899e53b5e4cd11873ae56b19a4b6dea8d9aa9504c96dad54	APK of Icy Tower 1.3.65 (com.freelunchdesign.icytowerclassic)	26208395
+file	resources.arsc	stored	delta	0	resources.arsc	0.delta	36f930c2513b93a4487798ad7d252241de920364c23f66bc11c97c32b7d2ffce
+file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	f2be630e259117af926e804815eee7fb220dc20ce7687993eb2d18f73dc1c11e
+file	classes.dex	deflated	delta	0	classes.dex	2.delta	7e8cf1a4aafb693909164962950d0ce108b395616032d9078922337b1072699f
+file	res/drawable-hdpi-v4/app_icon.png	stored	same	0	res/drawable-hdpi-v4/app_icon.png
+file	res/drawable-xxxhdpi-v4/app_icon.png	stored	same	0	res/drawable-xxxhdpi-v4/app_icon.png
+file	res/drawable-xhdpi-v4/app_icon.png	stored	same	0	res/drawable-xhdpi-v4/app_icon.png
+file	res/drawable-xhdpi-v4/app_banner.png	stored	same	0	res/drawable-xhdpi-v4/app_banner.png
+file	res/drawable/app_icon.png	stored	same	0	res/drawable/app_icon.png
+file	res/drawable-xxhdpi-v4/app_icon.png	stored	same	0	res/drawable-xxhdpi-v4/app_icon.png
+file	res/drawable-ldpi-v4/app_icon.png	stored	same	0	res/drawable-ldpi-v4/app_icon.png
+file	assets/bin/Data/8545b3d59e3bd420f84b7e170de8928d	deflated	same	0	assets/bin/Data/8545b3d59e3bd420f84b7e170de8928d
+file	assets/bin/Data/04dada10ca472d045a82c2fb5f03c43b	stored	same	0	assets/bin/Data/04dada10ca472d045a82c2fb5f03c43b
+file	assets/bin/Data/73dc2ff2e1c864a3f8487dcec075a0d0	stored	same	0	assets/bin/Data/73dc2ff2e1c864a3f8487dcec075a0d0
+file	assets/bin/Data/30dfa4586a3942f4ab48043be8df2bff	deflated	same	0	assets/bin/Data/30dfa4586a3942f4ab48043be8df2bff
+file	assets/bin/Data/680955834e6bf4e4d82c09fd8a0e0eae	stored	same	0	assets/bin/Data/680955834e6bf4e4d82c09fd8a0e0eae
+file	assets/bin/Data/d7b91d76d4a0e4426aeacbc459333bc1	deflated	same	0	assets/bin/Data/d7b91d76d4a0e4426aeacbc459333bc1
+file	assets/bin/Data/5c7ad0972463f40aa90607b2bc39c8b8	deflated	same	0	assets/bin/Data/5c7ad0972463f40aa90607b2bc39c8b8
+file	assets/bin/Data/e58f751a427aa4c8b93db80b044afb6b	deflated	same	0	assets/bin/Data/e58f751a427aa4c8b93db80b044afb6b
+file	assets/bin/Data/76a43bebcf0b7724485552d8fc294e26	stored	same	0	assets/bin/Data/76a43bebcf0b7724485552d8fc294e26
+file	assets/bin/Data/sharedassets0.assets.split8	stored	same	0	assets/bin/Data/sharedassets0.assets.split8
+file	assets/bin/Data/52dd494640cdd415aab2c11e00b27480	deflated	same	0	assets/bin/Data/52dd494640cdd415aab2c11e00b27480
+file	assets/bin/Data/c6a9652bb55c54c80bb7309a50392f20	deflated	same	0	assets/bin/Data/c6a9652bb55c54c80bb7309a50392f20
+file	assets/bin/Data/de53f8ee858310149bb6439294caa709	stored	same	0	assets/bin/Data/de53f8ee858310149bb6439294caa709
+file	assets/bin/Data/sharedassets0.assets.split1	stored	same	0	assets/bin/Data/sharedassets0.assets.split1
+file	assets/bin/Data/153ba68a707edc9419d9919faf10c10e	stored	same	0	assets/bin/Data/153ba68a707edc9419d9919faf10c10e
+file	assets/bin/Data/bdaf951d35f7146eda15a6e9ad5a6ba3	stored	same	0	assets/bin/Data/bdaf951d35f7146eda15a6e9ad5a6ba3
+file	assets/bin/Data/66269e4b8815f4b93bea802dc1623f46	deflated	same	0	assets/bin/Data/66269e4b8815f4b93bea802dc1623f46
+file	assets/bin/Data/13e4f7edc61264f9b8a6208036809a75	stored	same	0	assets/bin/Data/13e4f7edc61264f9b8a6208036809a75
+file	assets/bin/Data/044ea94728c8a45329bd44819d56c62f	stored	same	0	assets/bin/Data/044ea94728c8a45329bd44819d56c62f
+file	assets/bin/Data/settings.xml	deflated	same	0	assets/bin/Data/settings.xml
+file	assets/bin/Data/ab30fb837a791954d806f3f14bc6cdd0	deflated	same	0	assets/bin/Data/ab30fb837a791954d806f3f14bc6cdd0
+file	assets/bin/Data/2992890d7507946f0a5c455fbb7abf6d	deflated	same	0	assets/bin/Data/2992890d7507946f0a5c455fbb7abf6d
+file	assets/bin/Data/f8fa205ee95dc5e48b666b640e0c905e	deflated	same	0	assets/bin/Data/f8fa205ee95dc5e48b666b640e0c905e
+file	assets/bin/Data/120fbb4a9f58f47b1a7d7e39776c770f	deflated	same	0	assets/bin/Data/120fbb4a9f58f47b1a7d7e39776c770f
+file	assets/bin/Data/8ee7ed8b4031b4d689c7bfaa02eb338f	deflated	same	0	assets/bin/Data/8ee7ed8b4031b4d689c7bfaa02eb338f
+file	assets/bin/Data/401d827f1189f4b64b494fd9ad43c101	stored	same	0	assets/bin/Data/401d827f1189f4b64b494fd9ad43c101
+file	assets/bin/Data/d8ff532a7f037bc4ca21e52c24a34c3b	deflated	same	0	assets/bin/Data/d8ff532a7f037bc4ca21e52c24a34c3b
+file	assets/bin/Data/3266c7c6e465d48d4a99074f094424ed	deflated	same	0	assets/bin/Data/3266c7c6e465d48d4a99074f094424ed
+file	assets/bin/Data/sharedassets0.assets.split3	stored	same	0	assets/bin/Data/sharedassets0.assets.split3
+file	assets/bin/Data/sharedassets1.assets.split1	stored	same	0	assets/bin/Data/sharedassets1.assets.split1
+file	assets/bin/Data/e4ce65db245034e0383ee4e6425a81b9	stored	same	0	assets/bin/Data/e4ce65db245034e0383ee4e6425a81b9
+file	assets/bin/Data/sharedassets0.assets.split7	stored	same	0	assets/bin/Data/sharedassets0.assets.split7
+file	assets/bin/Data/sharedassets1.resource	stored	same	0	assets/bin/Data/sharedassets1.resource
+file	assets/bin/Data/f223864cdcbf2bf4e9c936c5abf6b7e5	stored	same	0	assets/bin/Data/f223864cdcbf2bf4e9c936c5abf6b7e5
+file	assets/bin/Data/sharedassets1.assets.split0	stored	same	0	assets/bin/Data/sharedassets1.assets.split0
+file	assets/bin/Data/sharedassets1.assets.split3	stored	same	0	assets/bin/Data/sharedassets1.assets.split3
+file	assets/bin/Data/e9a9a91ab5675451c8e13197b00eee0c	deflated	same	0	assets/bin/Data/e9a9a91ab5675451c8e13197b00eee0c
+file	assets/bin/Data/512dcaafc172b4097a8ba7aae64d0f51	stored	same	0	assets/bin/Data/512dcaafc172b4097a8ba7aae64d0f51
+file	assets/bin/Data/40c083635c0e04be5b0b13f628dbbe45	deflated	same	0	assets/bin/Data/40c083635c0e04be5b0b13f628dbbe45
+file	assets/bin/Data/41bf6997ba50d4e8c807fb5327e37019	stored	same	0	assets/bin/Data/41bf6997ba50d4e8c807fb5327e37019
+file	assets/bin/Data/0e8c493a85bf34055bbf8d0bd38b13bc	deflated	same	0	assets/bin/Data/0e8c493a85bf34055bbf8d0bd38b13bc
+file	assets/bin/Data/db564ae91da484664a5e4acaaf0495af	deflated	same	0	assets/bin/Data/db564ae91da484664a5e4acaaf0495af
+file	assets/bin/Data/Resources/unity_builtin_extra	deflated	same	0	assets/bin/Data/Resources/unity_builtin_extra
+file	assets/bin/Data/7fe86e9cc83c34db58bbc0c25cd6fefc	deflated	same	0	assets/bin/Data/7fe86e9cc83c34db58bbc0c25cd6fefc
+file	assets/bin/Data/7a5377d28199e1c4a9d76a120f215d34	stored	same	0	assets/bin/Data/04dada10ca472d045a82c2fb5f03c43b
+file	assets/bin/Data/4022f2d78b1b94ce18c0903a4586e9c6	deflated	same	0	assets/bin/Data/4022f2d78b1b94ce18c0903a4586e9c6
+file	assets/bin/Data/1e6ec9d6b4ba6e741b25ac956d4f937d	deflated	same	0	assets/bin/Data/1e6ec9d6b4ba6e741b25ac956d4f937d
+file	assets/bin/Data/level0	stored	same	0	assets/bin/Data/level0
+file	assets/bin/Data/a7048376849674760aa10888ea0058ae	deflated	same	0	assets/bin/Data/a7048376849674760aa10888ea0058ae
+file	assets/bin/Data/mainData	stored	same	0	assets/bin/Data/mainData
+file	assets/bin/Data/sharedassets0.resource	stored	same	0	assets/bin/Data/sharedassets0.resource
+file	assets/bin/Data/5814086e20ebfad4b8c8795bd405bfc1	stored	same	0	assets/bin/Data/5814086e20ebfad4b8c8795bd405bfc1
+file	assets/bin/Data/sharedassets0.assets.split5	stored	same	0	assets/bin/Data/sharedassets0.assets.split5
+file	assets/bin/Data/e6642f83adc784274b48d4950c707bb1	stored	same	0	assets/bin/Data/e6642f83adc784274b48d4950c707bb1
+file	assets/bin/Data/a1614d2283dec43e3a01002f0c009d9f	deflated	same	0	assets/bin/Data/a1614d2283dec43e3a01002f0c009d9f
+file	assets/bin/Data/5b0edb285b507af429a8657e5fdcca54	deflated	same	0	assets/bin/Data/5b0edb285b507af429a8657e5fdcca54
+file	assets/bin/Data/04fe56943f84649b4a2783fbdbc04f52	deflated	same	0	assets/bin/Data/04fe56943f84649b4a2783fbdbc04f52
+file	assets/bin/Data/4bc7ac8c3839ec14cbdf36795741ee80	stored	same	0	assets/bin/Data/4bc7ac8c3839ec14cbdf36795741ee80
+file	assets/bin/Data/9355e34cde7ce421e937a080281f2e38	deflated	same	0	assets/bin/Data/9355e34cde7ce421e937a080281f2e38
+file	assets/bin/Data/ad9964e6f1dc048749b7a7cb9bcbe50c	deflated	same	0	assets/bin/Data/ad9964e6f1dc048749b7a7cb9bcbe50c
+file	assets/bin/Data/unity default resources	stored	same	0	assets/bin/Data/unity default resources
+file	assets/bin/Data/9cc2e63dd7d8fa9488a11b30b7355fc3	deflated	same	0	assets/bin/Data/9cc2e63dd7d8fa9488a11b30b7355fc3
+file	assets/bin/Data/f9be6956dd24d468394648e7a76828f3	deflated	same	0	assets/bin/Data/f9be6956dd24d468394648e7a76828f3
+file	assets/bin/Data/sharedassets1.assets.split4	stored	same	0	assets/bin/Data/sharedassets1.assets.split4
+file	assets/bin/Data/44486e2d6f75049cabd73a67a80793e9	deflated	same	0	assets/bin/Data/44486e2d6f75049cabd73a67a80793e9
+file	assets/bin/Data/c8a1bc96dec1a764c9fab38b3dfcee7f	stored	same	0	assets/bin/Data/153ba68a707edc9419d9919faf10c10e
+file	assets/bin/Data/cfdb58ade06e448338609b1d42f39c25	deflated	same	0	assets/bin/Data/cfdb58ade06e448338609b1d42f39c25
+file	assets/bin/Data/d4ae46f37b1ba45c895b4a26342fd361	deflated	same	0	assets/bin/Data/d4ae46f37b1ba45c895b4a26342fd361
+file	assets/bin/Data/d3d6c500e3652f047b5c764438f0d5c1	stored	same	0	assets/bin/Data/d3d6c500e3652f047b5c764438f0d5c1
+file	assets/bin/Data/17a9fed6838df4f14a283a01aba174df	deflated	same	0	assets/bin/Data/17a9fed6838df4f14a283a01aba174df
+file	assets/bin/Data/sharedassets1.assets.split2	stored	same	0	assets/bin/Data/sharedassets1.assets.split2
+file	assets/bin/Data/343ac0b53e0184e3c8794964e537ea69	deflated	same	0	assets/bin/Data/343ac0b53e0184e3c8794964e537ea69
+file	assets/bin/Data/ad756de869f2e4cc2818af9d84298af2	deflated	same	0	assets/bin/Data/ad756de869f2e4cc2818af9d84298af2
+file	assets/bin/Data/07e059b80b4c4479095338790048e317	deflated	same	0	assets/bin/Data/07e059b80b4c4479095338790048e317
+file	assets/bin/Data/sharedassets1.assets.split5	stored	same	0	assets/bin/Data/sharedassets1.assets.split5
+file	assets/bin/Data/c26f66d11b6f72d489d57235f5a63dff	stored	same	0	assets/bin/Data/c26f66d11b6f72d489d57235f5a63dff
+file	assets/bin/Data/a5e7253191b406d41957fdc7ac4998e6	deflated	same	0	assets/bin/Data/a5e7253191b406d41957fdc7ac4998e6
+file	assets/bin/Data/344febd03e937404a91ca329e813f8d7	stored	same	0	assets/bin/Data/344febd03e937404a91ca329e813f8d7
+file	assets/bin/Data/87b6f6ddd185849c6893a4b098994b5f	deflated	same	0	assets/bin/Data/87b6f6ddd185849c6893a4b098994b5f
+file	assets/bin/Data/Managed/Mono.Security.dll	deflated	same	0	assets/bin/Data/Managed/Mono.Security.dll
+file	assets/bin/Data/Managed/System.dll	deflated	same	0	assets/bin/Data/Managed/System.dll
+file	assets/bin/Data/Managed/UnityEngine.dll	deflated	same	0	assets/bin/Data/Managed/UnityEngine.dll
+file	assets/bin/Data/Managed/UnityEngine.dll.mdb	deflated	same	0	assets/bin/Data/Managed/UnityEngine.dll.mdb
+file	assets/bin/Data/Managed/NBidi.dll	deflated	same	0	assets/bin/Data/Managed/NBidi.dll
+file	assets/bin/Data/Managed/ArabicSupport.dll	deflated	same	0	assets/bin/Data/Managed/ArabicSupport.dll
+file	assets/bin/Data/Managed/Assembly-CSharp.dll	deflated	delta	0	assets/bin/Data/Managed/Assembly-CSharp.dll	3.delta	456c63b2fd6a2ce858ff4e60768e73335281b81d60934819e7d975f4875fddd4
+file	assets/bin/Data/Managed/mscorlib.dll	deflated	same	0	assets/bin/Data/Managed/mscorlib.dll
+file	assets/bin/Data/Managed/P31RestKit.dll	deflated	same	0	assets/bin/Data/Managed/P31RestKit.dll
+file	assets/bin/Data/Managed/UnityEngine.UI.dll	deflated	same	0	assets/bin/Data/Managed/UnityEngine.UI.dll
+file	assets/bin/Data/Managed/UnityEngine.Networking.dll	deflated	same	0	assets/bin/Data/Managed/UnityEngine.Networking.dll
+file	assets/bin/Data/Managed/System.Core.dll	deflated	same	0	assets/bin/Data/Managed/System.Core.dll
+file	assets/bin/Data/Managed/Assembly-CSharp-firstpass.dll	deflated	delta	0	assets/bin/Data/Managed/Assembly-CSharp-firstpass.dll	4.delta	89c51cc4082e4a3a6d0021211386d87ff2345bfe71d5b66024f72bd76d5bbe88
+file	assets/bin/Data/Managed/UnityEngine.xml	deflated	same	0	assets/bin/Data/Managed/UnityEngine.xml
+file	assets/bin/Data/Managed/Port.dll	deflated	part	Port.dll
+file	assets/bin/Data/Managed/PalringoConnect.dll	deflated	delta	0	assets/bin/Data/Managed/PalringoConnect.dll	5.delta	d5d54222e969987fb17d08f189a82666151234306ea067db87af46c10946fb68
+file	assets/bin/Data/4337005c33a0193448f3220b3003c251	stored	same	0	assets/bin/Data/4337005c33a0193448f3220b3003c251
+file	assets/bin/Data/sharedassets0.assets.split9	stored	same	0	assets/bin/Data/sharedassets0.assets.split9
+file	assets/bin/Data/e5a7a9f05d0124cd79d1bdd83f6bf247	deflated	same	0	assets/bin/Data/e5a7a9f05d0124cd79d1bdd83f6bf247
+file	assets/bin/Data/d0a834b995f5c324bba75d6674bfaa0f	deflated	same	0	assets/bin/Data/d0a834b995f5c324bba75d6674bfaa0f
+file	assets/bin/Data/sharedassets0.assets.split0	stored	same	0	assets/bin/Data/sharedassets0.assets.split0
+file	assets/bin/Data/81f1ec04e6ef249df8cbea01c0184def	deflated	same	0	assets/bin/Data/81f1ec04e6ef249df8cbea01c0184def
+file	assets/bin/Data/sharedassets0.assets.split4	stored	same	0	assets/bin/Data/sharedassets0.assets.split4
+file	assets/bin/Data/be6e8b7cc033a42afaa841cad3d1c053	stored	same	0	assets/bin/Data/be6e8b7cc033a42afaa841cad3d1c053
+file	assets/bin/Data/2623cf36c4a054301a247269ba9bfa4d	deflated	same	0	assets/bin/Data/2623cf36c4a054301a247269ba9bfa4d
+file	assets/bin/Data/sharedassets0.assets.split2	stored	same	0	assets/bin/Data/sharedassets0.assets.split2
+file	assets/bin/Data/sharedassets0.assets.split10	stored	same	0	assets/bin/Data/sharedassets0.assets.split10
+file	assets/bin/Data/sharedassets0.assets.split6	stored	same	0	assets/bin/Data/sharedassets0.assets.split6
+file	assets/bin/Data/00fbab19ac9c81d409b2c27c5d7b538d	deflated	same	0	assets/bin/Data/00fbab19ac9c81d409b2c27c5d7b538d
+file	assets/bin/Data/splash.png	stored	same	0	assets/bin/Data/splash.png
+file	assets/bin/Data/9f57e622f6e81f54d8bcb609b236a0bb	stored	same	0	assets/bin/Data/76a43bebcf0b7724485552d8fc294e26
+file	assets/bin/Data/0c33e5e1228dfa844a435d866faa261f	stored	same	0	assets/bin/Data/0c33e5e1228dfa844a435d866faa261f
+file	assets/bin/Data/1bd88f59e62de4164a85e25168daa378	deflated	same	0	assets/bin/Data/1bd88f59e62de4164a85e25168daa378
+file	assets/bin/Data/a3f83da6b3b944f76911599a8f019fd5	stored	same	0	assets/bin/Data/a3f83da6b3b944f76911599a8f019fd5
+file	assets/bin/Data/9ae5c05b6fa86f1489b2f0146ff48497	stored	same	0	assets/bin/Data/9ae5c05b6fa86f1489b2f0146ff48497
+file	assets/bin/Data/eabef8b5e05c34ecaa112dfe029dc945	deflated	same	0	assets/bin/Data/eabef8b5e05c34ecaa112dfe029dc945
+file	classes2.dex	deflated	part	classes.dex
+file	classes3.dex	deflated	part	translator/bootstrap.dex
+file	lib/arm64-v8a/libmono.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libmono.so
+file	lib/arm64-v8a/libarm32g-libmono.so	deflated	same	0	lib/armeabi-v7a/libmono.so
+file	lib/arm64-v8a/libmain.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libmain.so
+file	lib/arm64-v8a/libarm32g-libmain.so	deflated	same	0	lib/armeabi-v7a/libmain.so
+file	lib/arm64-v8a/libunity.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libunity.so
+file	lib/arm64-v8a/libarm32g-libunity.so	deflated	delta	0	lib/armeabi-v7a/libunity.so	6.delta	595ff65f65491590819fc7942bcb73487e2316ff1b16089a124f511220c7dcc0
+file	lib/arm64-v8a/libarm32.so	deflated	part	translator/arm64-v8a/libarm32.so
+file	lib/arm64-v8a/libarm32s-arm32-agent.so	deflated	part	translator/arm32-agent
+file	lib/arm64-v8a/libarm32s-linker.so	deflated	part	translator/sysroot/bin/linker
+file	lib/arm64-v8a/libarm32s-libEGL.so	deflated	part	translator/sysroot/lib/libEGL.so
+file	lib/arm64-v8a/libarm32s-libGLESv1_CM.so	deflated	part	translator/sysroot/lib/libGLESv1_CM.so
+file	lib/arm64-v8a/libarm32s-libGLESv2.so	deflated	part	translator/sysroot/lib/libGLESv2.so
+file	lib/arm64-v8a/libarm32s-libGLESv3.so	deflated	part	translator/sysroot/lib/libGLESv3.so
+file	lib/arm64-v8a/libarm32s-libOpenMAXAL.so	deflated	part	translator/sysroot/lib/libOpenMAXAL.so
+file	lib/arm64-v8a/libarm32s-libOpenSLES.so	deflated	part	translator/sysroot/lib/libOpenSLES.so
+file	lib/arm64-v8a/libarm32s-libaaudio.so	deflated	part	translator/sysroot/lib/libaaudio.so
+file	lib/arm64-v8a/libarm32s-libamidi.so	deflated	part	translator/sysroot/lib/libamidi.so
+file	lib/arm64-v8a/libarm32s-libandroid.so	deflated	part	translator/sysroot/lib/libandroid.so
+file	lib/arm64-v8a/libarm32s-libarm32absent.so	deflated	part	translator/sysroot/lib/libarm32absent.so
+file	lib/arm64-v8a/libarm32s-libarm32compat.so	deflated	part	translator/sysroot/lib/libarm32compat.so
+file	lib/arm64-v8a/libarm32s-libc++.so	deflated	part	translator/sysroot/lib/libc++.so
+file	lib/arm64-v8a/libarm32s-libc.so	deflated	part	translator/sysroot/lib/libc.so
+file	lib/arm64-v8a/libarm32s-libcamera2ndk.so	deflated	part	translator/sysroot/lib/libcamera2ndk.so
+file	lib/arm64-v8a/libarm32s-libdl.so	deflated	part	translator/sysroot/lib/libdl.so
+file	lib/arm64-v8a/libarm32s-libjnigraphics.so	deflated	part	translator/sysroot/lib/libjnigraphics.so
+file	lib/arm64-v8a/libarm32s-liblog.so	deflated	part	translator/sysroot/lib/liblog.so
+file	lib/arm64-v8a/libarm32s-libm.so	deflated	part	translator/sysroot/lib/libm.so
+file	lib/arm64-v8a/libarm32s-libmediandk.so	deflated	part	translator/sysroot/lib/libmediandk.so
+file	lib/arm64-v8a/libarm32s-libnativewindow.so	deflated	part	translator/sysroot/lib/libnativewindow.so
+file	lib/arm64-v8a/libarm32s-libstdc++.so	deflated	part	translator/sysroot/lib/libstdc++.so
+file	lib/arm64-v8a/libarm32s-libsync.so	deflated	part	translator/sysroot/lib/libsync.so
+file	lib/arm64-v8a/libarm32s-libz.so	deflated	part	translator/sysroot/lib/libz.so
+file	lib/arm64-v8a/libarm32on64-settings.so	deflated	own	0.own
+file	assets/arm32on64/NOTICES.txt	deflated	part	translator/notices/NOTICES.txt
+file	assets/arm32on64/android-NOTICE.html.gz	deflated	part	translator/notices/android-NOTICE.html.gz
+file	assets/arm32on64/ndk-NOTICE.gz	deflated	part	translator/notices/ndk-NOTICE.gz

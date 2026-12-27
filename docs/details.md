@@ -4,12 +4,16 @@
 
 `./build GAME INPUT` stops when `INPUT` is a different file or lacks the right commit.
 
-| Game                         | `INPUT`                                                                                                                                | Also needs                       | Android |
-|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|----------------------------------|---------|
-| `carmageddon-mobile`         | APK of version 1.8.507, `com.stainlessgames.carmageddon`, and its OBB `main.507.com.stainlessgames.carmageddon.obb` in the same folder | Apktool, NDK, Pillow, translator | 8       |
-| `pixel-mall`                 | APK of version 2.2, `com.animoca.pixelmall`                                                                                            | Apktool, Pillow                  | 8       |
-| `sky-gamblers-rise-of-glory` | APK of version 1.0.0, GameStick edition, `com.namcobandaigames.gamestick.riseofglory`                                                  | Apktool, Pillow, translator      | 8       |
-| `zombie-farm-2`              | a clone of [Zombie Farm 2 Reforged](https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged)                                     | Node.js 20, ImageMagick          | 13      |
+| Game                         | `INPUT`                                                                                                                                | Also needs                            | Android |
+|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|---------|
+| `carmageddon-mobile`         | APK of version 1.8.507, `com.stainlessgames.carmageddon`, and its OBB `main.507.com.stainlessgames.carmageddon.obb` in the same folder | Apktool, NDK, Pillow, translator      | 8       |
+| `fragger`                    | APK of version 1.1.3, `com.miniclip.fraggerfree`. It holds world 1 only                                                                | Apktool, NDK, translator              | 8       |
+| `icy-tower-2`                | APK of version 1.4.18, `com.freelunchdesign.android.icytower2`                                                                         | Apktool, .NET SDK, Pillow, translator | 8       |
+| `icy-tower-retro`            | APK of version 1.3.65, `com.freelunchdesign.icytowerclassic`                                                                           | Apktool, .NET SDK, Pillow, translator | 8       |
+| `pixel-mall`                 | APK of version 2.2, `com.animoca.pixelmall`                                                                                            | Apktool, Pillow                       | 8       |
+| `sky-gamblers-rise-of-glory` | APK of version 1.0.0, GameStick edition, `com.namcobandaigames.gamestick.riseofglory`                                                  | Apktool, Pillow, translator           | 8       |
+| `tornado-gobobo`             | APK of version 1.1, `com.b3u.gobobonuki`                                                                                               | Apktool, Pillow                       | 8       |
+| `zombie-farm-2`              | a clone of [Zombie Farm 2 Reforged](https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged)                                     | Node.js 20, ImageMagick               | 13      |
 
 The SHA-256 of each file is in `games/GAME/game.sh`.
 
@@ -17,7 +21,7 @@ The SHA-256 of each file is in `games/GAME/game.sh`.
 
 ## Patcher apps
 
-A release has `GAME-patcher.apk` for `carmageddon-mobile`, `pixel-mall` and `sky-gamblers-rise-of-glory`. The app needs Android 13 and works without a network. Zombie Farm 2 has no patcher app: build it on a computer.
+A release has `GAME-patcher.apk` for each game of the table but Zombie Farm 2, which needs a computer. The app needs Android 13 and works without a network.
 
 1. Copy the original APK to the phone and choose it in the app. For Carmageddon, choose its OBB file too. The app checks the SHA-256 of each file.
 2. Tap **Build and install**. The app needs free storage of about three times the size of the original files, and 100 MB more.
@@ -49,6 +53,8 @@ From 2027, Android plans to ask for more steps before it installs apps of develo
 | `ANDROID_HOME`     | none                   | the Android SDK                                   |
 | `ANDROID_NDK_HOME` | none                   | an Android NDK, for Carmageddon                   |
 | `APKTOOL`          | none                   | the Apktool jar                                   |
+| `DOTNET_ROOT`      | none                   | the .NET SDK 10, for the two Icy Tower games      |
+| `DNLIB`            | none                   | `dnlib.dll` 4.5.0 from NuGet, for the same games  |
 | `WORK`             | `work/` in this folder | the build folder; the translator takes about 3 GB |
 | `KEYSTORE`         | made on first use      | the signing key; `none` leaves the APK unsigned   |
 | `KEY_ALIAS`        | `port`                 | the name of the key in the keystore               |
@@ -70,9 +76,15 @@ All games:
 
 **Carmageddon (2013).** The app is `port.carmageddon.mobile`, beside an original copy. The data file is in the package, so there is no download at the first start. The game draws up to 120 frames per second; its physics keeps its own clock. The buttons and texts are larger, and nothing stands at the edge of the screen. After a race, no page asks for an invitation or a rating. The two paid packs, all cars and all races, are not in this build: Google Play still sells them, and only the original package can buy them. The player steals cars and opens races during play.
 
+**Fragger.** The package holds world 1 only; the other worlds came from a server that is gone. The game draws up to 120 frames per second, and its physics keeps its own clock. The title, the levels and the pages fill a wide screen, and the buttons stand away from the edges. **Scores** shows the sum of the best scores. The app has no permission.
+
+**Icy Tower 1.3 and Icy Tower 2.** The apps are `port.icytowerretro`, with the name Icy Tower Retro, and `port.icytower2`, beside original copies. The buttons for the closed servers, for friends and for other apps are gone. The pages fit a tall screen. Icy Tower 1.3 draws up to 120 frames per second while its rules keep their 50 steps per second, and the player can change the name in the profile. In Icy Tower 2, **Back** closes one page at a time.
+
 **Pixel Mall.** The game is pure Java, so it needs no translator. The store gives an item at once. When the player leaves the app, the game saves the running day. The sound effects also play the first time.
 
 **Sky Gamblers: Rise of Glory.** This edition is the full version. The store gives an item at once. The buttons for the closed server are gone, and play over Wi-Fi stays. The menu scene and the market fill a wide screen. The logo and the menu buttons stand away from the edges. The texts stand in the middle of their panels, and the media volume alone sets the sound.
+
+**Tornado Gobobo.** The app is `port.tornadogobobo`, beside an original copy. The game is pure Java, so it needs no translator. The scenery goes to both edges of a wide screen, and drawn earth is in the place of the advertising bar. The game runs at 60 frames per second on each display. The buttons for posts and reviews are gone. The wallpaper for a full collection goes to `Pictures/Gobobo` without a permission.
 
 **Zombie Farm 2.** The original is an iOS game. The app shows the Reforged remake with no network permission. It keeps a second copy of the farm outside the browser storage.
 
@@ -98,7 +110,8 @@ Make a folder `games/NAME` with a `game.sh`:
 - `INPUT` says in words what the user must have. `INPUT_SHA256` is the hash of that APK, or `INPUT_COMMIT` the commit of a source clone.
 - `DATA` is the name of a second file beside the APK, and `DATA_SHA256` its hash. The recipe reads it as `WORK/data.obb`.
 - With a script `steps.sh WORK`, the game has its own build. It reads `WORK/input.apk` or `WORK/input/` and writes `WORK/unsigned.apk`.
-- Without one, `translator/pack.sh` builds a 32-bit game. It runs `patch.py`, and `assets.py` when it is there, with the functions of `translator/port.py`. Then it adds the Java code in `java/` and the C code in `jni/`.
+- For a Unity game with C# libraries, `steps.sh` calls `unity/pack.sh` and `own.sh` calls `unity/own.sh`. `patch.py` can also use the functions of `unity/unity.py`. The C# code in `cs/` names the methods of the game that it replaces, and `unity/cs/Patch.cs` puts it into the libraries.
+- Without a `steps.sh`, `translator/pack.sh` builds a 32-bit game. It runs `patch.py`, and `assets.py` when it is there, with the functions of `translator/port.py`. Then it adds the Java code in `java/` and the C code in `jni/`.
 
 For a patcher app:
 
@@ -111,11 +124,12 @@ For a patcher app:
 
 ## Licences
 
-| Part                                                   | Licence                                                   |
-|--------------------------------------------------------|-----------------------------------------------------------|
-| everything not named below                             | MIT, [LICENSE](../LICENSE)                                |
-| `translator/patches/`: lines of arm32on64              | MIT, [its notice](../translator/patches/LICENSE)          |
-| `games/zombie-farm-2/patches/`: lines of Reforged code | MIT, [its notice](../games/zombie-farm-2/patches/LICENSE) |
+| Part                                                                                   | Licence                                                   |
+|----------------------------------------------------------------------------------------|-----------------------------------------------------------|
+| everything not named below                                                             | MIT, [LICENSE](../LICENSE)                                |
+| `games/*/Port.dll`: the C# code of `cs/` and `unity/cs/`, compiled by `patcher/recipe` | MIT, [LICENSE](../LICENSE)                                |
+| `translator/patches/`: lines of arm32on64                                              | MIT, [its notice](../translator/patches/LICENSE)          |
+| `games/zombie-farm-2/patches/`: lines of Reforged code                                 | MIT, [its notice](../games/zombie-farm-2/patches/LICENSE) |
 
 A patcher app also has apksig by Google, under the Apache License 2.0. Its notice is in `assets/licenses/` of the app.
 

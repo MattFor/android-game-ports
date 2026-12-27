@@ -1,11 +1,11 @@
 game	Pixel Mall
 package	com.animoca.pixelmall
-version	16	1.2.0
+version	16	1.3.0
 sources	c8ba9eb4d06ef5e695808f27b0e972c93e2936b4b95d5bcfec4cd09ff5b7f0d5
 input	a2829354336da48360c5e2ffff2eebb62142e595aa9223dcf88df9438b8a843d	APK of Pixel Mall 2.2 (com.animoca.pixelmall)	10833073
 file	resources.arsc	stored	delta	0	resources.arsc	0.delta	878976dfbe3f6b44ece5fd314ae08438d9da07f8576e0e9f997e81c9972adce7
-file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	558cee22908e1dd9a56e06dcd54c371a66f7d982ffb8bb4a6230a36a930f318b
-file	classes.dex	deflated	delta	0	classes.dex	2.delta	18665a2480ef440480fc3e93da403868f3f709564d65605fb2cb0cd1a474e3a2
+file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	d0ae43969c55b791b751faee612ff96d11d53509f5f48d5829afda16f1c77e05
+file	classes.dex	deflated	delta	0	classes.dex	2.delta	0f74544d80ad5c1c3d41f038079f39218d21d84aa6a57c095dbd3d7c173b8067
 file	res/color/common_signin_btn_text_dark.xml	deflated	delta	0	res/color/common_signin_btn_text_dark.xml	3.delta	8400c7af108c4feee7042e3a33f4659254506e75ba89f45390e23f6b092c03ba
 file	res/color/common_signin_btn_text_light.xml	deflated	delta	0	res/color/common_signin_btn_text_light.xml	4.delta	d8816b28a52f171c27651d72aa23fc460eeccd86362e99ce2a91f7462e9e932d
 file	res/layout/prepareview.xml	deflated	delta	0	res/layout/prepareview.xml	5.delta	678665708b91c65fd6d7725adcad003575efb3aad4370276ff8d9c438a0d40f1
