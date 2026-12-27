@@ -15,5 +15,6 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 "$here/translator/own.sh" "$game" "$tmp/own"
 find "$tmp/own" -maxdepth 1 \( -name classes.dex -o -name libport.so \) -exec cp -t "$out" {} +
+cp "$here/translator/cup.png" "$out/"
 mkdir "$out/translator"
 cp -R "$translator"/bundle/{arm64-v8a,arm32-agent,notices,sysroot} "$translator/bootstrap.dex" "$out/translator/"

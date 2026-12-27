@@ -1,11 +1,11 @@
 game	Sky Gamblers: Rise of Glory
 package	com.namcobandaigames.gamestick.riseofglory
-version	4	1.2.0
-sources	3b68fa23f49dc5100237966b704244c2ae2a5e5552f85b11d92623ade632b40b
+version	7	1.2.0
+sources	59c2e8c94665a3377d74c8a32a6b51f02d8587fb9043e79ba756629cb4cf55dd
 input	028d6f985d09dbf24e1e34251fbc9aca9a762454764e1026c90edc1e85db09fb	APK of Sky Gamblers: Rise of Glory 1.0.0, GameStick edition (com.namcobandaigames.gamestick.riseofglory)	50461030
 file	resources.arsc	stored	delta	0	resources.arsc	0.delta	185d47293d7858c558fc357ef8f0197b128d1fbcf0994edfaf2fd60487c5c357
-file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	ec91da984ae60d749fce3dd077ec2a8dcffce09438525a15fcd7aecf80eeabdf
-file	classes.dex	deflated	delta	0	classes.dex	2.delta	dcc6a7050421511952e6d912aa99c664a1b669608d8e54f575d2476d462edc0f
+file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	4caa5c05ff125f8fb100560a591dbf6221cf1d9b7419d5020d5dc0029e68f249
+file	classes.dex	deflated	delta	0	classes.dex	2.delta	ac5bfe30c79dd1610a49efd72bc186ce805358beed6bf7a5d210bfb0d4ec5afd
 file	res/layout/of_two_line_notification.xml	deflated	delta	0	res/layout/of_two_line_notification.xml	3.delta	b3dccc129c65a425375cc61ffc5b5712242898e84439f6ccf11bec15a8254ab2
 file	res/layout/mrc_retry_screen.xml	deflated	delta	0	res/layout/mrc_retry_screen.xml	4.delta	30cf170a252c698c7c4135caf860f2d33c74c7f17463e9d5af11c795cf34d9e7
 file	res/layout/mrc_connecting_screen.xml	deflated	delta	0	res/layout/mrc_connecting_screen.xml	5.delta	8b61027715c52c811a7a6f9a9ccf0d3b897813909d0bb4293c019744992a618c
@@ -155,15 +155,15 @@ file	assets/data/planecfgs/default/curtiss_jn42.cfg	stored	same	0	assets/data/pl
 file	assets/data/planecfgs/default/sopwith_triplane.cfg	stored	same	0	assets/data/planecfgs/default/sopwith_triplane.cfg
 file	assets/data/planecfgs/default/bristol_f21.cfg	stored	same	0	assets/data/planecfgs/default/bristol_f21.cfg
 file	assets/data/planecfgs/planeslist.cfg	deflated	same	0	assets/data/planecfgs/planeslist.cfg
-file	assets/data/menu_xml/menuFrames.xml	deflated	same	0	assets/data/menu_xml/menuFrames.xml
+file	assets/data/menu_xml/menuFrames.xml	deflated	delta	0	assets/data/menu_xml/menuFrames.xml	26.delta	4987c6df7fdc6f69080f1cd570374ea2187f82a07f58f9018bc5c32263b3d636
 file	assets/data/water/wave1.png	stored	same	0	assets/data/water/wave1.png
 file	assets/data/water/wavesbump.raw	stored	same	0	assets/data/water/wavesbump.raw
 file	assets/data/water/wave0.png	stored	same	0	assets/data/water/wave0.png
-file	assets/data/localization/strings_DE.str	deflated	delta	0	assets/data/localization/strings_DE.str	26.delta	a8a9c3b0203ded7583a27dd7e33b549ea95e3ed0c81f353d722886269794f1f3
-file	assets/data/localization/strings_EN.str	deflated	delta	0	assets/data/localization/strings_EN.str	27.delta	0f220ba46f4f2864b6fe778ede44f4540c29753711d0678eb933a70d57892778
-file	assets/data/localization/strings_FR.str	deflated	delta	0	assets/data/localization/strings_FR.str	28.delta	f33fbabfd3862f33eb0afa87391a30b29602d95d5cfb3db6c300336faae8cf95
-file	assets/data/localization/strings_SP.str	deflated	delta	0	assets/data/localization/strings_SP.str	29.delta	b2fb436711679c1fe9683cb53933ab848e62575e61d0cc3318c5dc1ef0655951
-file	assets/data/localization/strings_IT.str	deflated	delta	0	assets/data/localization/strings_IT.str	30.delta	1ce28d6f7ae931ce92cf526f87eb000ccc8b66147ff51fa64460db757c035336
+file	assets/data/localization/strings_DE.str	deflated	same	0	assets/data/localization/strings_DE.str
+file	assets/data/localization/strings_EN.str	deflated	same	0	assets/data/localization/strings_EN.str
+file	assets/data/localization/strings_FR.str	deflated	same	0	assets/data/localization/strings_FR.str
+file	assets/data/localization/strings_SP.str	deflated	same	0	assets/data/localization/strings_SP.str
+file	assets/data/localization/strings_IT.str	deflated	same	0	assets/data/localization/strings_IT.str
 file	assets/data/localization/strings_ID.str	deflated	same	0	assets/data/localization/strings_ID.str
 file	assets/data/ModelsGLM/rails.glm	deflated	same	0	assets/data/ModelsGLM/rails.glm
 file	assets/data/ModelsGLM/powerup.glm	deflated	same	0	assets/data/ModelsGLM/powerup.glm
@@ -354,7 +354,7 @@ file	assets/data/ModelsGLM/menu.png	stored	same	0	assets/data/ModelsGLM/menu.png
 file	assets/data/ModelsGLM/smallhouse2_s.glm	deflated	same	0	assets/data/ModelsGLM/smallhouse2_s.glm
 file	assets/data/ModelsGLM/damagea.jpg	stored	same	0	assets/data/ModelsGLM/damagea.jpg
 file	assets/data/ModelsGLM/smallhouse_s.glm	deflated	same	0	assets/data/ModelsGLM/smallhouse_s.glm
-file	assets/data/ModelsGLM/menuscene.glm	deflated	delta	0	assets/data/ModelsGLM/menuscene.glm	31.delta	8752ca7f11ccf5175192e87badc3e8c8813c13c4d89dce06c85d1b90c0ac3fd4
+file	assets/data/ModelsGLM/menuscene.glm	deflated	delta	0	assets/data/ModelsGLM/menuscene.glm	27.delta	8752ca7f11ccf5175192e87badc3e8c8813c13c4d89dce06c85d1b90c0ac3fd4
 file	assets/data/ModelsGLM/sphere_wn.glm	deflated	same	0	assets/data/ModelsGLM/sphere_wn.glm
 file	assets/data/ModelsGLM/props3.glm	deflated	same	0	assets/data/ModelsGLM/props3.glm
 file	assets/data/ModelsGLM/rails.jpg	stored	same	0	assets/data/ModelsGLM/rails.jpg
@@ -414,7 +414,7 @@ file	assets/data/fonts/criticalMessageFont_15x.bspr	deflated	same	0	assets/data/
 file	assets/data/fonts/criticalMessageFont_2x.png	stored	same	0	assets/data/fonts/criticalMessageFont_2x.png
 file	assets/data/fonts/hudMsgFont_15x.png	stored	same	0	assets/data/fonts/hudMsgFont_15x.png
 file	assets/data/fonts/messageFont_4x.png	stored	same	0	assets/data/fonts/hudMsgFont_4x.png
-file	assets/data/fonts/hudMsgFont_4x.bspr	deflated	delta	0	assets/data/fonts/hudMsgFont_4x.bspr	32.delta	40d779ac7f5c65185a8f325f7c6cff22a4bbae61dab1a6e1c38ebdbb57a30596
+file	assets/data/fonts/hudMsgFont_4x.bspr	deflated	delta	0	assets/data/fonts/hudMsgFont_4x.bspr	28.delta	40d779ac7f5c65185a8f325f7c6cff22a4bbae61dab1a6e1c38ebdbb57a30596
 file	assets/data/fonts/buttonFont_2x.bspr	deflated	same	0	assets/data/fonts/buttonFont_2x.bspr
 file	assets/data/fonts/criticalMessageFont_2x.bspr	deflated	same	0	assets/data/fonts/criticalMessageFont_2x.bspr
 file	assets/data/fonts/buttonFont_4x.png	stored	same	0	assets/data/fonts/buttonFont_4x.png
@@ -466,9 +466,9 @@ file	assets/data/sprites/achievements_15x.bspr	deflated	same	0	assets/data/sprit
 file	assets/data/sprites/missionsStamp_15x.bspr	deflated	same	0	assets/data/sprites/missionsStamp_15x.bspr
 file	assets/data/sprites/menuAssets_2x.png	stored	same	0	assets/data/sprites/menuAssets_2x.png
 file	assets/data/sprites/missionsStamp.bspr	deflated	same	0	assets/data/sprites/missionsStamp.bspr
-file	assets/data/sprites/menuAssets_4x.bspr	deflated	same	0	assets/data/sprites/menuAssets_4x.bspr
+file	assets/data/sprites/menuAssets_4x.bspr	deflated	delta	0	assets/data/sprites/menuAssets_4x.bspr	29.delta	cc63af6196c0f4e968e8d66c7ef368514b4f592bcdfb324c680301f91c7523cd
 file	assets/data/sprites/achievements.png	stored	same	0	assets/data/sprites/achievements.png
-file	assets/data/sprites/helpme_15x.bspr	deflated	same	0	assets/data/sprites/helpme_15x.bspr
+file	assets/data/sprites/helpme_15x.bspr	deflated	delta	0	assets/data/sprites/helpme_15x.bspr	30.delta	5f1747584b4eda691f2395926f10f17d4041c3233d819bfe4eac0353a6d1117f
 file	assets/data/sprites/missionsStampLogos.png	stored	same	0	assets/data/sprites/missionsStampLogos.png
 file	assets/data/sprites/chat_wheel_2x.bspr	deflated	same	0	assets/data/sprites/chat_wheel_2x.bspr
 file	assets/data/sprites/newMarket_2x.png	stored	same	0	assets/data/sprites/newMarket_2x.png
@@ -477,61 +477,62 @@ file	assets/data/sprites/hudcontrols_15x.png	stored	same	0	assets/data/sprites/h
 file	assets/data/sprites/tutorial.bspr	deflated	same	0	assets/data/sprites/tutorial.bspr
 file	assets/data/sprites/splashes.bspr	deflated	same	0	assets/data/sprites/splashes.bspr
 file	assets/data/sprites/chat_wheel.bspr	deflated	same	0	assets/data/sprites/chat_wheel.bspr
-file	assets/data/sprites/newMarket.bspr	deflated	delta	0	assets/data/sprites/newMarket.bspr	33.delta	945d92dbf6ef0dbd348e40c582a2bffb7ff3fe075b8a2ce6da6ac89e08bc2273
+file	assets/data/sprites/newMarket.bspr	deflated	delta	0	assets/data/sprites/newMarket.bspr	31.delta	945d92dbf6ef0dbd348e40c582a2bffb7ff3fe075b8a2ce6da6ac89e08bc2273
 file	assets/data/sprites/missionsStampLogos_15x.bspr	deflated	same	0	assets/data/sprites/missionsStampLogos_15x.bspr
 file	assets/data/sprites/screens_15x.png	stored	same	0	assets/data/sprites/screens_15x.png
 file	assets/data/sprites/keyboard_4x.bspr	deflated	same	0	assets/data/sprites/keyboard_4x.bspr
 file	assets/data/sprites/ranks_4x.bspr	deflated	same	0	assets/data/sprites/ranks_4x.bspr
 file	assets/data/sprites/splashes_2x.bspr	deflated	same	0	assets/data/sprites/splashes_2x.bspr
-file	assets/data/sprites/newMarket_15x.bspr	deflated	delta	0	assets/data/sprites/newMarket_15x.bspr	34.delta	0dcd07cc9b564bf7080d772f2cb7dcbfcaebce6ef37411ef55a8777193d384e1
-file	assets/data/sprites/newMarket_4x.bspr	deflated	delta	0	assets/data/sprites/newMarket_4x.bspr	35.delta	19d75254dcbf474e3b9da2cffe3a2fcb0957a96e464d355467c59ceaad7f94f3
+file	assets/data/sprites/newMarket_15x.bspr	deflated	delta	0	assets/data/sprites/newMarket_15x.bspr	32.delta	0dcd07cc9b564bf7080d772f2cb7dcbfcaebce6ef37411ef55a8777193d384e1
+file	assets/data/sprites/newMarket_4x.bspr	deflated	delta	0	assets/data/sprites/newMarket_4x.bspr	33.delta	ec471e9f1a9c3d7d0ddde1f659fa7130c80c94ca34b5d28293fe95908acda3c3
 file	assets/data/sprites/missionsStamp_4x.bspr	deflated	same	0	assets/data/sprites/missionsStamp_4x.bspr
-file	assets/data/sprites/screens.bspr	deflated	delta	0	assets/data/sprites/screens.bspr	36.delta	12610f20f596584a8370f0e35202a098e59868c679860decf23206e99c765aae
+file	assets/data/sprites/screens.bspr	deflated	delta	0	assets/data/sprites/screens.bspr	34.delta	12610f20f596584a8370f0e35202a098e59868c679860decf23206e99c765aae
 file	assets/data/sprites/keyboard.bspr	deflated	same	0	assets/data/sprites/keyboard.bspr
-file	assets/data/sprites/hud.bspr	deflated	delta	0	assets/data/sprites/hud.bspr	37.delta	c5e80ff63742a73475a25881cca813284789e0b42eae28c33d0ae460dc7ad4ce
+file	assets/data/sprites/hud.bspr	deflated	delta	0	assets/data/sprites/hud.bspr	35.delta	c5e80ff63742a73475a25881cca813284789e0b42eae28c33d0ae460dc7ad4ce
 file	assets/data/sprites/upsell.png	stored	same	0	assets/data/sprites/upsell.png
 file	assets/data/sprites/keyboard_15x.bspr	deflated	same	0	assets/data/sprites/keyboard_15x.bspr
-file	assets/data/sprites/screens_4x.bspr	deflated	delta	0	assets/data/sprites/screens_4x.bspr	38.delta	71b632480c8da3c3b75bae1d932ca7208ffdbf030aa29a3214b5bc56b2b56c00
+file	assets/data/sprites/screens_4x.bspr	deflated	delta	0	assets/data/sprites/screens_4x.bspr	36.delta	71b632480c8da3c3b75bae1d932ca7208ffdbf030aa29a3214b5bc56b2b56c00
 file	assets/data/sprites/tutorial_2x.bspr	deflated	same	0	assets/data/sprites/tutorial_2x.bspr
 file	assets/data/sprites/ranks_2x.png	stored	same	0	assets/data/sprites/ranks_2x.png
 file	assets/data/sprites/hudcontrols_4x.png	stored	same	0	assets/data/sprites/hudcontrols_4x.png
 file	assets/data/sprites/missionsStamp_15x.png	stored	same	0	assets/data/sprites/missionsStamp_15x.png
 file	assets/data/sprites/splashes_4x.bspr	deflated	same	0	assets/data/sprites/splashes_4x.bspr
-file	assets/data/sprites/newMarket_2x.bspr	deflated	delta	0	assets/data/sprites/newMarket_2x.bspr	39.delta	59547e41dcc993b00cd6ba809c20ef513e37c9acf1be5bc395208bafd535e285
+file	assets/data/sprites/newMarket_2x.bspr	deflated	delta	0	assets/data/sprites/newMarket_2x.bspr	37.delta	59547e41dcc993b00cd6ba809c20ef513e37c9acf1be5bc395208bafd535e285
 file	assets/data/sprites/tutorial.png	stored	same	0	assets/data/sprites/tutorial.png
 file	assets/data/sprites/plane_packs1_2x.png	stored	same	0	assets/data/sprites/plane_packs1_2x.png
 file	assets/data/sprites/achievements.bspr	deflated	same	0	assets/data/sprites/achievements.bspr
 file	assets/data/sprites/ranks_2x.bspr	deflated	same	0	assets/data/sprites/ranks_2x.bspr
 file	assets/data/sprites/achievements_2x.png	stored	same	0	assets/data/sprites/achievements_2x.png
-file	assets/data/sprites/menuAssets_15x.bspr	deflated	same	0	assets/data/sprites/menuAssets_15x.bspr
+file	assets/data/sprites/menuAssets_15x.bspr	deflated	delta	0	assets/data/sprites/menuAssets_15x.bspr	38.delta	dd2d13e1a191d779ffba34ca45ef54d5fd442fb2b333ee07d37a6fd1a716c7f5
+file	assets/data/sprites/support.png	stored	picture	0	assets/data/sprites/menuAssets_2x.png	310	68	picture-1.txt	0	assets/data/fonts/buttonFont_4x.png	0	assets/data/fonts/hudMsgFont_4x.png	part	cup.png
 file	assets/data/sprites/splashes.png	stored	same	0	assets/data/sprites/splashes.png
 file	assets/data/sprites/newMarket_15x.png	stored	same	0	assets/data/sprites/newMarket_15x.png
-file	assets/data/sprites/helpme_4x.bspr	deflated	same	0	assets/data/sprites/helpme_4x.bspr
+file	assets/data/sprites/helpme_4x.bspr	deflated	delta	0	assets/data/sprites/helpme_4x.bspr	39.delta	ca195cb9827c1193c33292307a0f86898af555edb86ba44aea6889d57a40c863
 file	assets/data/sprites/splashes_15x.png	stored	same	0	assets/data/sprites/splashes_15x.png
 file	assets/data/sprites/upsell_15x.bspr	deflated	same	0	assets/data/sprites/upsell_15x.bspr
 file	assets/data/sprites/tutorial_4x.bspr	deflated	same	0	assets/data/sprites/tutorial_4x.bspr
 file	assets/data/sprites/missionsStampLogos_4x.bspr	deflated	same	0	assets/data/sprites/missionsStampLogos_4x.bspr
-file	assets/data/sprites/menuAssets_2x.bspr	deflated	same	0	assets/data/sprites/menuAssets_2x.bspr
+file	assets/data/sprites/menuAssets_2x.bspr	deflated	delta	0	assets/data/sprites/menuAssets_2x.bspr	40.delta	7549fd5b00bf78fb45e8490922fb7761540b0db541992b51fb3c917eb4bd955f
 file	assets/data/sprites/chat_wheel_15x.bspr	deflated	same	0	assets/data/sprites/chat_wheel_15x.bspr
 file	assets/data/sprites/ranks.bspr	deflated	same	0	assets/data/sprites/ranks.bspr
 file	assets/data/sprites/splashes_15x.bspr	deflated	same	0	assets/data/sprites/splashes_15x.bspr
 file	assets/data/sprites/plane_packs1_2x.bspr	deflated	same	0	assets/data/sprites/plane_packs1_2x.bspr
 file	assets/data/sprites/upsell_2x.bspr	deflated	same	0	assets/data/sprites/upsell_2x.bspr
-file	assets/data/sprites/helpme.bspr	deflated	same	0	assets/data/sprites/helpme.bspr
+file	assets/data/sprites/helpme.bspr	deflated	delta	0	assets/data/sprites/helpme.bspr	41.delta	089ad2f1207576a79944ec462de57af7b0ecb101c55eb58a7232a27026419050
 file	assets/data/sprites/menuAssets_15x.png	stored	same	0	assets/data/sprites/menuAssets_15x.png
-file	assets/data/sprites/hud_15x.bspr	deflated	delta	0	assets/data/sprites/hud_15x.bspr	40.delta	bbcf7dc631dd8426f0f5c5b1ae8051cd02ef3c09e0e841a9ab68246f54577157
+file	assets/data/sprites/hud_15x.bspr	deflated	delta	0	assets/data/sprites/hud_15x.bspr	42.delta	bbcf7dc631dd8426f0f5c5b1ae8051cd02ef3c09e0e841a9ab68246f54577157
 file	assets/data/sprites/achievements_15x.png	stored	same	0	assets/data/sprites/achievements_15x.png
 file	assets/data/sprites/plane_packs1.bspr	deflated	same	0	assets/data/sprites/plane_packs1.bspr
 file	assets/data/sprites/hudcontrols.png	stored	same	0	assets/data/sprites/hudcontrols.png
 file	assets/data/sprites/screens_2x.png	stored	same	0	assets/data/sprites/screens_2x.png
 file	assets/data/sprites/screens_4x.png	stored	same	0	assets/data/sprites/screens_4x.png
-file	assets/data/sprites/screens_2x.bspr	deflated	delta	0	assets/data/sprites/screens_2x.bspr	41.delta	90ea11bdedff3f03e0e97596a659b836c37b1018e030486f314c9e78bda6bab5
+file	assets/data/sprites/screens_2x.bspr	deflated	delta	0	assets/data/sprites/screens_2x.bspr	43.delta	90ea11bdedff3f03e0e97596a659b836c37b1018e030486f314c9e78bda6bab5
 file	assets/data/sprites/achievements_2x.bspr	deflated	same	0	assets/data/sprites/achievements_2x.bspr
 file	assets/data/sprites/missionsStampLogos.bspr	deflated	same	0	assets/data/sprites/missionsStampLogos.bspr
-file	assets/data/sprites/screens_15x.bspr	deflated	delta	0	assets/data/sprites/screens_15x.bspr	42.delta	6c5d2df3835ba02ebdb2c050cafccd0f19871d324fc5c0e7037df3c7f33e1e85
+file	assets/data/sprites/screens_15x.bspr	deflated	delta	0	assets/data/sprites/screens_15x.bspr	44.delta	6c5d2df3835ba02ebdb2c050cafccd0f19871d324fc5c0e7037df3c7f33e1e85
 file	assets/data/sprites/chat_wheel_4x.bspr	deflated	same	0	assets/data/sprites/chat_wheel_4x.bspr
 file	assets/data/sprites/missionsStamp_2x.bspr	deflated	same	0	assets/data/sprites/missionsStamp_2x.bspr
-file	assets/data/sprites/hud_2x.bspr	deflated	delta	0	assets/data/sprites/hud_2x.bspr	43.delta	d95171be3296c809aea5484d7af02ce87cf5bd617c77d237a68855ba20150659
+file	assets/data/sprites/hud_2x.bspr	deflated	delta	0	assets/data/sprites/hud_2x.bspr	45.delta	d95171be3296c809aea5484d7af02ce87cf5bd617c77d237a68855ba20150659
 file	assets/data/sprites/plane_packs1_4x.bspr	deflated	same	0	assets/data/sprites/plane_packs1_4x.bspr
 file	assets/data/sprites/upsell.bspr	deflated	same	0	assets/data/sprites/upsell.bspr
 file	assets/data/sprites/missionsStampLogos_2x.png	stored	same	0	assets/data/sprites/missionsStampLogos_2x.png
@@ -544,16 +545,16 @@ file	assets/data/sprites/screens.png	stored	same	0	assets/data/sprites/screens.p
 file	assets/data/sprites/missionsStampLogos_2x.bspr	deflated	same	0	assets/data/sprites/missionsStampLogos_2x.bspr
 file	assets/data/sprites/splashes_2x.png	stored	same	0	assets/data/sprites/splashes_2x.png
 file	assets/data/sprites/missionsStamp.png	stored	same	0	assets/data/sprites/missionsStamp.png
-file	assets/data/sprites/menuAssets.bspr	deflated	same	0	assets/data/sprites/menuAssets.bspr
+file	assets/data/sprites/menuAssets.bspr	deflated	delta	0	assets/data/sprites/menuAssets.bspr	46.delta	3e495825f0ed42af543bc6a7a33215b76a1a182185b0c8c8d4d4a1eb2e57cffc
 file	assets/data/sprites/achievements_4x.bspr	deflated	same	0	assets/data/sprites/achievements_4x.bspr
 file	assets/data/sprites/ranks.png	stored	same	0	assets/data/sprites/ranks.png
 file	assets/data/sprites/upsell_15x.png	stored	same	0	assets/data/sprites/upsell_15x.png
 file	assets/data/sprites/ranks_15x.png	stored	same	0	assets/data/sprites/ranks_15x.png
-file	assets/data/sprites/helpme_2x.bspr	deflated	same	0	assets/data/sprites/helpme_2x.bspr
+file	assets/data/sprites/helpme_2x.bspr	deflated	delta	0	assets/data/sprites/helpme_2x.bspr	47.delta	dbd8c7eb2ef8b686b0d4a16f10a30ec7fa16b272cb5636a3fbb49af4a2087514
 file	assets/data/sprites/keyboard_2x.bspr	deflated	same	0	assets/data/sprites/keyboard_2x.bspr
 file	assets/data/sprites/newMarket.png	stored	same	0	assets/data/sprites/newMarket.png
 file	assets/data/sprites/ranks_15x.bspr	deflated	same	0	assets/data/sprites/ranks_15x.bspr
-file	assets/data/sprites/hud_4x.bspr	deflated	delta	0	assets/data/sprites/hud_4x.bspr	44.delta	29826ed41143c059fa298cc3413a3857d7072a474060778c1f42b207189efa19
+file	assets/data/sprites/hud_4x.bspr	deflated	delta	0	assets/data/sprites/hud_4x.bspr	48.delta	29826ed41143c059fa298cc3413a3857d7072a474060778c1f42b207189efa19
 file	assets/data/sprites/ranks_4x.png	stored	same	0	assets/data/sprites/ranks_4x.png
 file	assets/data/sprites/tutorial_2x.png	stored	same	0	assets/data/sprites/tutorial_2x.png
 file	assets/data/sprites/tutorial_4x.png	stored	same	0	assets/data/sprites/tutorial_4x.png
@@ -821,7 +822,7 @@ file	classes3.dex	deflated	part	translator/bootstrap.dex
 file	lib/arm64-v8a/libpmcetpd.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libpmcetpd.so
 file	lib/arm64-v8a/libarm32g-libpmcetpd.so	deflated	same	0	lib/armeabi/libpmcetpd.so
 file	lib/arm64-v8a/libgame.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libgame.so
-file	lib/arm64-v8a/libarm32g-libgame.so	deflated	delta	0	lib/armeabi-v7a/libgame.so	45.delta	931b05a938c7d2a9e557a198b5b8b7b31ec3b0f6390f9b4024bec16fbca1eba3
+file	lib/arm64-v8a/libarm32g-libgame.so	deflated	delta	0	lib/armeabi-v7a/libgame.so	49.delta	d7fa0c910bb8d390d729f029adbddc12a4ffb4764c51b9f315f07f6271e65fd3
 file	lib/arm64-v8a/libfmodex.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libfmodex.so
 file	lib/arm64-v8a/libarm32g-libfmodex.so	deflated	same	0	lib/armeabi-v7a/libfmodex.so
 file	lib/arm64-v8a/libarm32.so	deflated	part	translator/arm64-v8a/libarm32.so

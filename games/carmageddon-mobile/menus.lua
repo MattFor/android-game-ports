@@ -72,7 +72,8 @@ end
 local function own_page(name, items)
   if name:find("about_us", 1, true) then
     table.insert(items, 1, types.text({text = "MattFor Edition v@VERSION@", font = "hud_score", colour = colour.ps_text, w = 1200, x = 0, y = 215, alignment = text_alignment.centre}))
-    table.insert(items, 1, types.menu_button({id = id.port_kofi, text = "Support MattFor's ports: ko-fi.com/mattfor", w = 1150, x = 0, y = 90}))
+    -- the red plate with the cup takes the place of the picture for Facebook (assets.py)
+    table.insert(items, 1, types.menu_button({id = id.port_kofi, text = "     Support MattFor's ports on Ko-fi", image = image.button1_fb, no_frame = true, w = 1080, h = 150, x = 0, y = 70}))
   elseif name:find("frontend.start_", 1, true) then
     for _, item in ipairs(items) do
       if item.id == id.start or item.id == id.r_stripey then item.x = 0 end

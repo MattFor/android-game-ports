@@ -179,10 +179,13 @@ final class MakeRecipe {
     }
 
     private void picture(String name, String method, String[] how) throws IOException {
-        String[] old = nearest(how[1], 0).get(0);
+        List<String> words = new ArrayList<>();
+        for (String from : how[1].split("\\|"))
+            words.addAll(from.startsWith("parts/") ? List.of("part", from.substring(6)) : List.of(nearest(from, 0).get(0)));
         String file = "picture-" + count.getOrDefault("picture", 0) + ".txt";
         Files.writeString(out.resolve(file), String.join("\n", Arrays.copyOfRange(how, 4, how.length)) + "\n");
-        add(name, method, "picture", old[0], old[1], how[2], how[3], file);
+        words.addAll(2, List.of(how[2], how[3], file));
+        add(name, method, "picture", words.toArray(new String[0]));
     }
 
     private void delta(String name, String method, byte[] data) throws IOException {

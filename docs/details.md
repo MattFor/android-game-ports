@@ -4,12 +4,12 @@
 
 `./build GAME INPUT` stops when `INPUT` is a different file or lacks the right commit.
 
-| Game                         | `INPUT`                                                                                                                                | Also needs                  | Android |
-|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|---------|
-| `carmageddon-mobile`         | APK of version 1.8.507, `com.stainlessgames.carmageddon`, and its OBB `main.507.com.stainlessgames.carmageddon.obb` in the same folder | Apktool, NDK, translator    | 8       |
-| `pixel-mall`                 | APK of version 2.2, `com.animoca.pixelmall`                                                                                            | Apktool, Pillow             | 8       |
-| `sky-gamblers-rise-of-glory` | APK of version 1.0.0, GameStick edition, `com.namcobandaigames.gamestick.riseofglory`                                                  | Apktool, Pillow, translator | 8       |
-| `zombie-farm-2`              | a clone of [Zombie Farm 2 Reforged](https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged)                                     | Node.js 20, ImageMagick     | 13      |
+| Game                         | `INPUT`                                                                                                                                | Also needs                       | Android |
+|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|----------------------------------|---------|
+| `carmageddon-mobile`         | APK of version 1.8.507, `com.stainlessgames.carmageddon`, and its OBB `main.507.com.stainlessgames.carmageddon.obb` in the same folder | Apktool, NDK, Pillow, translator | 8       |
+| `pixel-mall`                 | APK of version 2.2, `com.animoca.pixelmall`                                                                                            | Apktool, Pillow                  | 8       |
+| `sky-gamblers-rise-of-glory` | APK of version 1.0.0, GameStick edition, `com.namcobandaigames.gamestick.riseofglory`                                                  | Apktool, Pillow, translator      | 8       |
+| `zombie-farm-2`              | a clone of [Zombie Farm 2 Reforged](https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged)                                     | Node.js 20, ImageMagick          | 13      |
 
 The SHA-256 of each file is in `games/GAME/game.sh`.
 
@@ -17,11 +17,21 @@ The SHA-256 of each file is in `games/GAME/game.sh`.
 
 ## Patcher apps
 
-A release has `GAME-patcher.apk` for `pixel-mall` and `sky-gamblers-rise-of-glory`. The app needs Android 13 and works without a network. The other games have no patcher app: build them on a computer.
+A release has `GAME-patcher.apk` for `carmageddon-mobile`, `pixel-mall` and `sky-gamblers-rise-of-glory`. The app needs Android 13 and works without a network. Zombie Farm 2 has no patcher app: build it on a computer.
 
-1. Copy the original APK to the phone and choose it in the app. The app checks its SHA-256.
-2. Tap **Build and install**. The app needs free storage of about three times the size of the APK, and 100 MB more.
-3. Android asks once for the permission to install apps from this source, and then for each installation.
+1. Copy the original APK to the phone and choose it in the app. For Carmageddon, choose its OBB file too. The app checks the SHA-256 of each file.
+2. Tap **Build and install**. The app needs free storage of about three times the size of the original files, and 100 MB more.
+3. Answer the questions of Android, see below.
+
+Android asks in this order:
+
+1. **Install unknown apps**: the permission for the patcher app to install other apps. Android asks for it once.
+2. **Install this app?**: the question for the finished game. It comes with each installation.
+3. **App scan recommended**: a page of Google Play Protect. At first it shows only **Scan app** and **Don't install app**. **More details** opens the choice to install without a scan.
+
+A scan sends the finished game to Google. Each phone signs with its own key, so each new build is unknown to Play Protect, and the page can come again with an update. To scan or to install without a scan is the player's choice.
+
+On Samsung phones, Auto Blocker (**Settings > Security and privacy**) prevents these installations while it is on.
 
 The app has a recipe in place of the game: a list of what to copy from the original, the differences of the changed files, and the parts that come from this repository. The result has the same files as `./build` makes. Only the packing of pictures can differ.
 
@@ -58,11 +68,11 @@ All games:
 - An info page or a menu of the game shows `MattFor Edition` and its version.
 - The save backup is on the icon. A backup is one ZIP file.
 
-**Carmageddon (2013).** The app is `port.carmageddon.mobile`, beside an original copy. The data file is in the package, so there is no download at the first start. The game draws up to 120 frames per second; its physics keeps its own clock. The buttons and texts are larger, and nothing stands at the edge of the screen. The two paid packs, all cars and all races, are not in this build: Google Play still sells them, and only the original package can buy them. The player steals cars and opens races during play.
+**Carmageddon (2013).** The app is `port.carmageddon.mobile`, beside an original copy. The data file is in the package, so there is no download at the first start. The game draws up to 120 frames per second; its physics keeps its own clock. The buttons and texts are larger, and nothing stands at the edge of the screen. After a race, no page asks for an invitation or a rating. The two paid packs, all cars and all races, are not in this build: Google Play still sells them, and only the original package can buy them. The player steals cars and opens races during play.
 
 **Pixel Mall.** The game is pure Java, so it needs no translator. The store gives an item at once. When the player leaves the app, the game saves the running day. The sound effects also play the first time.
 
-**Sky Gamblers: Rise of Glory.** This edition is the full version. The store gives an item at once. The buttons for the closed server are gone, and play over Wi-Fi stays. The menu scene and the market fill a wide screen. The logo and the menu buttons stand away from the edges.
+**Sky Gamblers: Rise of Glory.** This edition is the full version. The store gives an item at once. The buttons for the closed server are gone, and play over Wi-Fi stays. The menu scene and the market fill a wide screen. The logo and the menu buttons stand away from the edges. The texts stand in the middle of their panels, and the media volume alone sets the sound.
 
 **Zombie Farm 2.** The original is an iOS game. The app shows the Reforged remake with no network permission. It keeps a second copy of the farm outside the browser storage.
 
@@ -92,7 +102,7 @@ Make a folder `games/NAME` with a `game.sh`:
 
 For a patcher app:
 
-- Change pictures only with `draw()` of `translator/port.py`. The app repeats those steps on the phone.
+- Change pictures only with `draw()` of `translator/port.py`. The app repeats those steps on the phone. A new picture inside another file of the game must be our own work, because the app holds the new bytes of that file.
 - A game with its own `steps.sh` also needs `own.sh OUT`, which builds the files that come from source.
 - `EDITION_VERSION=X.Y.Z patcher/recipe NAME INPUT` builds the game and writes `games/NAME/recipe`. It then builds the game again from the recipe and compares every file. It stops at a file that is neither old, nor ours, nor close to an old one.
 - Make the recipe again after each change of the game, `translator/` or `save-kit/`, and for each release. `patcher/build.sh` refuses an old one.

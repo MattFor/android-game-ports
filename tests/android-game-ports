@@ -78,14 +78,16 @@ if KEYSTORE=$tmp/lost.jks "$build" hash "$tmp/game.apk" "$tmp/out/a.apk" 2>/dev/
 echo "build ok"
 
 # --- game-saves: a phone with one game, whose save is the file $PHONE
-export PHONE=$tmp/phone.zip LOG=$tmp/adb.log GAME_SAVES=$tmp/saves
+export PHONE=$tmp/phone.zip LOG=$tmp/adb.log GAME_SAVES=$tmp/saves APPS=a.game
 mkdir "$tmp/bin"
 cat >"$tmp/bin/adb" <<'END'
 #!/bin/sh
 echo "$*" >>"$LOG"
 case $* in
-    *'dumpsys package providers'*) echo '  [a.game.saves]:' ;;
-    *'method name'*) if [ -e "$PHONE.lost" ]; then rm "$PHONE.lost" 2>/dev/null && echo 'a.game '; else echo 'a.game Result: Bundle[{name=small-game}]'; fi ;;
+    *'dumpsys package providers'*) printf '  [%s.saves]:\n' $APPS ;;
+    *'method name'*) if [ -e "$PHONE.lost" ]; then rm "$PHONE.lost" 2>/dev/null && echo 'a.game '; else printf '%s Result: Bundle[{name=small-game}]\n' $APPS; fi ;;
+    *'content read'*a.game.test.saves*) cat "$PHONE.test" ;;
+    *'content write'*a.game.test.saves*) cat >"$PHONE.test" ;;
     *'content read'*) cat "$PHONE" ;;
     *'content write'*) cat >"$PHONE" ;;
     *'method restore'*) echo 'Result: Bundle[{restore=ok}]' ;;
@@ -93,7 +95,9 @@ case $* in
 esac
 END
 chmod +x "$tmp/bin/adb"
-(cd "$tmp" && echo old >save.txt && zip -q old.zip save.txt && echo new >save.txt && zip -q new.zip save.txt)
+a_save() { (cd "$tmp" && echo "app=$2" >save-backup.txt && echo "$1" >save.txt && zip -q "$1.zip" save-backup.txt save.txt); }
+a_save old a.game
+a_save new a.game
 saves() { PATH=$tmp/bin:$PATH "$src/bin/game-saves" "$@"; }
 cp "$tmp/new.zip" "$PHONE"
 saves restore small "$tmp/old.zip" >/dev/null
@@ -115,6 +119,17 @@ echo 'broken' >"$PHONE"
 if saves restore small "$tmp/old.zip" >/dev/null 2>&1; then fail 'restored without a backup of the present save'; fi
 if saves reset small >/dev/null 2>&1; then fail 'reset without a backup'; fi
 if grep -q 'content write\|pm clear' "$LOG"; then fail 'changed the phone without a backup'; fi
+# A test copy with the same name: it is listed under its package name, and its newer backup never goes into the game
+a_save copy a.game.test
+cp "$tmp/copy.zip" "$GAME_SAVES/small-game/small-game-save-9999-01-01-000000.zip"
+for APPS in 'a.game a.game.test' 'a.game.test a.game'; do
+    cp "$tmp/new.zip" "$PHONE"
+    cp "$tmp/copy.zip" "$PHONE.test"
+    [ "$(saves | cut -d ' ' -f 1 | sort | tr '\n' ' ')" = 'a.game.test small-game ' ] || fail "two apps with one name: $APPS"
+    saves restore small-game >/dev/null
+    cmp -s "$PHONE" "$tmp/old.zip" || fail "the game took the save of its test copy: $APPS"
+    cmp -s "$PHONE.test" "$tmp/copy.zip" || fail "the test copy took the save of the game: $APPS"
+done
 echo "game-saves ok"
 
 # --- Java that needs no Android

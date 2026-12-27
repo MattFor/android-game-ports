@@ -54,7 +54,9 @@ for name in ("ui_titlescreen_bg", "ui_loadingscreen_bg"):
 	draw(f"{IMAGES}{name}.png", (W, 800), parts)
 
 # mall sky: 320 rows above
-draw(IMAGES + "BG_Morning.jpg", (W, 800), [((0, 0, W, 1), (0, 0, W, 320)), whole(320)])
+# both old pictures have a faint line at the right edge
+line = (304, 336, 16, 8)
+draw(IMAGES + "BG_Morning.jpg", (W, 800), [((0, 0, W, 1), (0, 0, W, 320)), whole(320), ((0, 0, 1, 1), line)])
 
 # at night in one colour, with the stars of the old picture, without its crane
 night = Image.open(ROOT / IMAGES / "BG_Night.jpg").convert("RGB")
@@ -63,7 +65,7 @@ middle = [sum(channel) / W for channel in zip(*row, strict=True)]
 sky = min(range(W), key=lambda x: sum(abs(a - b) for a, b in zip(row[x], middle, strict=True)))
 stars = [(x, y) for y in range(320) for x in range(W) if min(night.getpixel((x, y))) > 140]
 parts = [((sky, 2, 1, 1), (0, 0, W, 320)), *(((x, y, 1, 1), (W - 1 - x, y, 1, 1)) for x, y in stars), whole(320)]
-draw(IMAGES + "BG_Night.jpg", (W, 800), parts)
+draw(IMAGES + "BG_Night.jpg", (W, 800), [*parts, ((sky, 2, 1, 1), line)])
 
 # hatched dim layer
 hatch = Image.open(ROOT / IMAGES / "pixel_graybg.png")

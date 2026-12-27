@@ -273,7 +273,8 @@ public final class Main extends Activity {
         int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             question = intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent.class);
-            note.setText("Android asks for a confirmation now.");
+            note.setText("Android asks for a confirmation now. If Play Protect recommends a scan, there are two ways: "
+                    + "the scan sends this game to Google, and \"More details\" opens the choice to install without a scan.");
             ask();
         } else if (status == PackageInstaller.STATUS_SUCCESS) {
             ready.delete();

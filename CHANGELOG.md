@@ -9,14 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Patcher apps for Pixel Mall and Sky Gamblers: Rise of Glory. Each one makes the game on the phone from the player's own APK, signs it with a key that stays on the phone, and starts Android's installer. The apps hold no file of a game.
+- Patcher apps for Carmageddon (2013), Pixel Mall and Sky Gamblers: Rise of Glory. Each one makes the game on the phone from the player's own files, signs it with a key that stays on the phone, and starts Android's installer. The apps hold no file of a game.
 - When a copy with a different signature is on the phone, a patcher app warns first and shows how to back up the save.
 
 ### Changed
 
-- The settings of Pixel Mall have a button for the Ko-fi page in place of a line of text.
-- The Pixel Mall build uses Pillow in place of ImageMagick.
+- Carmageddon, Pixel Mall and Sky Gamblers have a button with a cup for the Ko-fi page. In Sky Gamblers it is on the help page and on the options page.
+- Carmageddon no longer asks for an invitation or a rating after a race.
+- The Pixel Mall build uses Pillow in place of ImageMagick. The Carmageddon build needs Pillow too.
 - `./build translator` builds the 32-bit system files of Android 6.0 from the source of the Android Open Source Project. It no longer copies them from Google's emulator image. It also needs make and gcc.
+
+### Fixed
+
+- Sky Gamblers: the texts of the menus, the shop and the credits stand in their places on a large screen, and their lines do not touch.
+- Sky Gamblers: the score tables have straight columns, without an empty box for each plane in the air.
+- `game-saves restore` takes only a backup of the same app, also when a test copy has the same save name.
+- Sky Gamblers has sound when the phone is in silent, vibrate or do not disturb mode. The media volume sets how loud it is.
 
 ## [1.1.0] - 15:40 CET 22-12-2026
 

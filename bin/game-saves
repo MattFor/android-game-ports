@@ -48,9 +48,17 @@ for _ in 1 2 3; do
     for p in "${found[@]}"; do silent[$p]=1; done
     while read -r p n; do
         n=$(sed -n 's/^Result: Bundle\[{name=\([a-z0-9.-]*\)}\]$/\1/p' <<<"$n")
-        if [ -n "$n" ]; then
+        [ -n "$n" ] || continue
+        unset "silent[$p]"
+        q=${package[$n]:-$p}
+        # Two apps with one name, for example a test copy: the shorter package name keeps it, the other is its own name
+        if [ ${#q} -gt ${#p} ]; then
+            package[$q]=$q
             package[$n]=$p
-            unset "silent[$p]"
+        elif [ "$q" != "$p" ]; then
+            package[$p]=$p
+        else
+            package[$n]=$p
         fi
     done < <(phone "for p in ${found[*]}; do (r=\$(content call --user 0 --uri content://\$p.saves --method name 2>&1 | grep Result); echo \"\$p \$r\") & done; wait")
     found=("${!silent[@]}")
@@ -60,17 +68,31 @@ done
 mapfile -t all < <(printf '%s\n' "${!package[@]}" | sort)
 
 find_game() {
-    local hits
+    local hits g
     [ -n "${package[$1]:-}" ] && {
         echo "$1"
         return
     }
+    for g in "${all[@]}"; do
+        [ "${package[$g]}" = "$1" ] || continue
+        echo "$g"
+        return
+    done
     mapfile -t hits < <(printf '%s\n' "${all[@]}" | grep -F -- "$1" || true)
     [ ${#hits[@]} = 1 ] || die "\"$1\" fits ${#hits[@]} games${hits[*]:+: ${hits[*]}}"
     echo "${hits[0]}"
 }
 
-newest() { [ ! -d "$dir/$1" ] || find "$dir/$1" -maxdepth 1 -name '*.zip' -printf '%f\n' | sort | tail -1; }
+# The newest backup of this app: one of a test copy never counts for the game
+newest() {
+    local f
+    [ -d "$dir/$1" ] || return 0
+    while read -r f; do
+        unzip -p "$dir/$1/$f" save-backup.txt 2>/dev/null | tr -d '\r' | grep -xF "app=${package[$1]}" >/dev/null || continue
+        echo "$f"
+        return
+    done < <(find "$dir/$1" -maxdepth 1 -name '*.zip' -printf '%f\n' | sort -r)
+}
 
 # backup GAME [SUBFOLDER]: newest() does not look into a subfolder
 backup() {

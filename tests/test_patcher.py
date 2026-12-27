@@ -70,8 +70,12 @@ class PatcherTest(unittest.TestCase):
 		port = load(REPO / "translator/port.py")
 		port.draw("menu.png", (40, 90), [((0, 0, 20, 10), (0, 0, 40, 25)), ((5, 5, 10, 20), (20, 30, -10, -20))])
 		port.draw("sky.jpg", (256, 300), [((0, 0, 256, 1), (0, 0, 256, 44)), ((0, 0, 256, 256), (0, 44, 256, 256))])
-		port.draw("icon.png", (9, 9), [((1, 1, 1, 1), (0, 0, 9, 9))], "button.png")
+		plate = [((1, 1, 1, 1), (0, 0, 9, 9)), ((0, 0, 4, 4), (1, 1, 6, 6), (0, 1))]
+		cup = [((0, 0, 9, 9), (3, 2, 30, 30), (2, 0)), ((0, 0, 466, 310), (5, 4, 44, 30), (1, 1))]
+		again = [((0, 0, 9, 9), (20, 10, -25, 25), (2, 1))]
+		port.draw("icon.png", (9, 9), [*plate, ((60, 50),), *cup, *again], "button.png", [port.CUP])
 		(self.parts / "classes.dex").write_bytes(b"our own code" * 200)
+		shutil.copy(port.CUP, self.parts)
 		library = bytearray(self.game["lib/game.so"])
 		library[700:704] = b"port"
 		self.port = {
@@ -95,7 +99,8 @@ class PatcherTest(unittest.TestCase):
 
 	def faults(self, extra=()):
 		files = {f"assets/{f.name}": f.read_bytes() for f in self.recipe.iterdir() if f.name != "original.txt"}
-		files |= {"AndroidManifest.xml": b"ours", "assets/parts/classes.dex": self.port["classes.dex"], **dict(extra)}
+		files |= {f"assets/parts/{f.name}": f.read_bytes() for f in self.parts.iterdir()}
+		files |= {"AndroidManifest.xml": b"ours", **dict(extra)}
 		pack(self.dir / "patcher.apk", files)
 		return list(load(JAVA / "check.py").faults(self.dir / "patcher.apk", self.recipe, self.parts))
 

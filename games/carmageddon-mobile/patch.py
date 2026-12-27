@@ -168,4 +168,8 @@ edit("res/values/strings.xml", ">Carmageddon<", ">Carmageddon Mobile<")
 fill_screen(refresh=120)
 save_kit()
 target(35)
-version_code(7)
+# After a race, "invite friends" and "rate the game" opened in turn. The summary goes on to its next step without them.
+PARSONS = "lib/armeabi-v7a/libParsons.so"
+poke(PARSONS, 0x542CD8, "489dffeb", "0000a0e1")  # HUD_UpdateGameSummary: bl ShowFacebookQuestionDialog
+poke(PARSONS, 0x542CEC, "b4fcfeeb", "0000a0e1")  # HUD_UpdateGameSummary: bl PDShowRateUsDialog
+version_code(10)

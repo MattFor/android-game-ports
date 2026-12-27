@@ -2,6 +2,7 @@ package port.patcher;
 
 import java.io.*;
 import java.nio.ByteBuffer;
+import java.util.*;
 import java.util.zip.*;
 
 /** A picture that the recipe puts together from parts of an old one, with the arithmetic of Pillow, so that a build gives the same. */
@@ -18,21 +19,49 @@ final class Picture {
         this.pixels = pixels;
     }
 
-    /** Lines of eight numbers: the place and size of a part of this picture, then its place and size in the new one; below zero: mirrored. */
-    Picture draw(int toWidth, int toHeight, BufferedReader parts) throws IOException {
-        Picture to = new Picture(toWidth, toHeight, new byte[Math.multiplyExact(4, Math.multiplyExact(toWidth, toHeight))]);
+    private Picture(int width, int height) {
+        this(width, height, new byte[Math.multiplyExact(4, Math.multiplyExact(width, height))]);
+    }
+
+    /**
+     * Lines of numbers: the place and size of a part of the first picture, then its place and size in the new one; below zero: mirrored.
+     * Two more: the number of another picture to take from, and 1 to lay the part over what is there. A line of two numbers is the size of a
+     * further new picture: the one so far joins the list.
+     */
+    static Picture draw(List<Picture> pictures, int width, int height, BufferedReader parts) throws IOException {
+        Picture to = new Picture(width, height);
         for (String line; (line = parts.readLine()) != null; ) {
-            String[] words = line.split(" ");
-            int[] n = new int[8];
-            for (int i = 0; i < 8; i++) n[i] = Integer.parseInt(words[i]);
-            Picture part = part(n[0], n[1], n[2], n[3]);
+            int[] n = Arrays.stream(line.split(" ")).mapToInt(Integer::parseInt).toArray();
+            if (n.length == 2) {
+                pictures.add(to);
+                to = new Picture(n[0], n[1]);
+                continue;
+            }
+            Picture part = pictures.get(n.length > 8 ? n[8] : 0).part(n[0], n[1], n[2], n[3]);
             int w = Math.abs(n[6]), h = Math.abs(n[7]);
             if (n[2] != w || n[3] != h) part = part.resize(w, h);
             if (n[6] < 0 || n[7] < 0) part = part.mirror(n[6] < 0, n[7] < 0);
-            for (int y = 0; y < part.height; y++)
-                System.arraycopy(part.pixels, 4 * y * part.width, to.pixels, 4 * ((n[5] + y) * toWidth + n[4]), 4 * part.width);
+            for (int y = 0; y < part.height; y++) {
+                int from = 4 * y * part.width, place = 4 * ((n[5] + y) * to.width + n[4]);
+                if (n.length > 8 && n[9] != 0) for (int x = 0; x < part.width; x++) over(part.pixels, from + 4 * x, to.pixels, place + 4 * x);
+                else System.arraycopy(part.pixels, from, to.pixels, place, 4 * part.width);
+            }
         }
         return to;
+    }
+
+    /** One pixel of Image.alpha_composite of Pillow, in its whole numbers. */
+    private static void over(byte[] from, int at, byte[] to, int place) {
+        int alpha = from[at + 3] & 255;
+        if (alpha == 0) return;
+        int all = alpha * 255 + (to[place + 3] & 255) * (255 - alpha);
+        long mine = ((long) alpha * 255 * 255 << 7) / all, theirs = (255 << 7) - mine;
+        for (int i = 0; i < 3; i++) to[place + i] = (byte) (by255((from[at + i] & 255) * mine + (to[place + i] & 255) * theirs + (128 << 7)) >> 7);
+        to[place + 3] = (byte) by255(all + 128);
+    }
+
+    private static long by255(long value) {
+        return (value >> 8) + value >> 8;
     }
 
     private Picture part(int left, int top, int w, int h) {

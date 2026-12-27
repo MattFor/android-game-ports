@@ -31,6 +31,10 @@ def named(recipe):
 		words = line.split("\t")
 		if words[0] == "file" and words[3] in PLACE:
 			yield ("parts/" if words[3] == "part" else "") + words[PLACE[words[3]]]
+			if words[3] == "picture":
+				yield from (
+					f"parts/{name}" for kind, name in zip(words[9::2], words[10::2], strict=True) if kind == "part"
+				)
 
 
 def faults(apk, recipe, parts):

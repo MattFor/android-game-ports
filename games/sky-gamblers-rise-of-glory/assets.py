@@ -2,10 +2,14 @@
 
 import struct
 import sys
+import textwrap
 from pathlib import Path
+
+from PIL import Image
 
 DATA = Path(sys.argv[1]) / "assets/data"
 HEAD, VERTEX = 0x84, "<8f"  # place, normal, texture place
+LARGER = 1.2  # the letters of the flight
 
 
 def read_model(data):
@@ -205,28 +209,131 @@ def larger_letters(path, by):
 	draw(picture.relative_to(DATA.parents[1]).as_posix(), page, parts)
 
 
-def rename(path, number, text):
-	"""Changes one text of a language."""
-	data = path.read_bytes()
-	count = struct.unpack_from("<H", data, 6)[0]
-	places = struct.unpack_from(f"<{count}I", data, 8)
-	start = 12 + 4 * count
-	code = bytes(~(c - 0x37) & 255 ^ 0x55 for c in range(256))
-	texts = [data[start + a : start + b] for a, b in zip(places, (*places[1:], len(data) - start), strict=True)]
-	texts[number] = (text.encode("ascii") + b"\0").translate(code)
-	out, at = data[:8], 0
-	for one in texts:
-		out += struct.pack("<I", at)
-		at += len(one)
-	path.write_bytes(out + struct.pack("<I", at) + b"".join(texts))
+def place(path, moves):
+	"""Moves the markers that a page takes its places from: {(frame, tile): (x, y, number of the piece it shows)}."""
+	data = bytearray(path.read_bytes())
+	modules, tiles = struct.unpack_from("<2H", data, 10)
+	at = 22 + 8 * modules
+	for (frame, entry), spot in moves.items():
+		first, size = struct.unpack_from("<2h", data, at + 8 * tiles + 4 * frame)
+		assert entry < size, "another page"
+		for offset, value in zip((2, 4, 0), spot, strict=True):
+			if value is not None:
+				struct.pack_into("<h", data, at + 8 * (first + entry) + offset, value)
+	path.write_bytes(data)
 
 
-for language in ("DE", "EN", "FR", "IT", "SP"):
-	rename(DATA / f"localization/strings_{language}.str", 1260, SUPPORT.partition(":")[0])
+def write(font, text, number, by=1):
+	"""One line of text in letters of the game, for draw(): the parts of a picture of its own, and the box of the line in it.
+	number: of the picture with the letters."""
+	data, letters = font.read_bytes(), Image.open(font.with_suffix(".png")).convert("RGBA")
+	modules, tiles = struct.unpack_from("<2H", data, 10)
+	at = 22 + 8 * modules
+	line, x, parts = Image.new("RGBA", (2000, 160)), 20, [((2000, 160),)]
+	for letter in text:
+		first, size = struct.unpack_from("<2h", data, at + 8 * tiles + 4 * (ord(letter) - 32))
+		step = 0
+		for entry in range(first, first + size):
+			m, *offset = struct.unpack_from("<3h", data, at + 8 * entry)
+			left, top, *old = struct.unpack_from("<4h", data, 22 + 8 * m)
+			right, down, wide, high = (round(value * by) for value in (*offset, *old))
+			step = max(step, right + wide)
+			if wide and high:
+				piece = letters.crop((left, top, left + old[0], top + old[1])).resize((wide, high), Image.LANCZOS)
+				line.alpha_composite(piece, (x + right, 80 + down))
+				parts.append(((left, top, *old), (x + right, 80 + down, wide, high), (number, 1)))
+		x += step + 1
+	left, top, right, bottom = line.getbbox()
+	return parts, (left, top, right - left, bottom - top)
+
+
+def support_button():
+	"""The Ko-fi button below the line of this edition: frame 2 of sprite 5, after its two pictures for the help text."""
+	half = 732 + 174 - 155, 224, 155, 68  # the right half of a menu button, without its middle
+	wood, cup = (900, 900 * 68 // 310), (132, 88)
+	lines = [write(DATA / "fonts/buttonFont_4x.bspr", row.upper(), 1) for row in textwrap.wrap(BUTTON_TEXT, 23)]
+	rows = [box for _, box in lines]
+	lines.append(write(DATA / "fonts/hudMsgFont_4x.bspr", EDITION, 2, LARGER))
+	edition = lines[-1][1]
+	parts = [(half, (0, 0, -155, 68)), (half, (155, 0, 155, 68))]
+	for letters, _ in lines:
+		parts += letters
+	# The picture itself, from the menu, two fonts and the cup (0 to 3), the wood (4) and the lines (5 and more).
+	top, pitch = 2 + edition[3] + 10, 64
+	middle = top + wood[1] // 2 - 4  # the lower edge has a shadow
+	left = 2 + (wood[0] - cup[0] - 24 - max(row[2] for row in rows)) // 2
+	parts += [
+		((1024, 1024),),
+		(edition, (2 + (wood[0] - edition[2]) // 2, 2, *edition[2:]), (5 + len(rows), 0)),
+		((0, 0, 310, 68), (2, top, *wood), (4, 0)),
+		((0, 0, *Image.open(CUP).size), (left, middle - cup[1] // 2, *cup), (3, 1)),
+	]
+	for number, row in enumerate(rows):
+		down = middle + round((number - (len(rows) - 1) / 2) * pitch) - row[3] // 2
+		parts.append((row, (left + cup[0] + 24, down, *row[2:]), (5 + number, 1)))
+	sprites, name = DATA / "sprites", b"support.png\0"
+	spots = [(left, 512) for left in (0, 224, 512, 848)]  # the pieces of the two old pictures
+	pieces = struct.iter_unpack("<4h", (sprites / "helpme_2x.bspr").read_bytes()[22 : 22 + 4 * 8])
+	parts += [(piece, (*spot, 2 * piece[2], 2 * piece[3])) for spot, piece in zip(spots, pieces, strict=True)]
+	fonts = [f"assets/data/fonts/{font}_4x.png" for font in ("buttonFont", "hudMsgFont")]
+	draw("assets/data/sprites/menuAssets_2x.png", (310, 68), parts, "assets/data/sprites/support.png", [*fonts, CUP])
+	for size, part in (("", 4), ("_15x", 8 / 3), ("_2x", 2), ("_4x", 1)):
+		file = sprites / f"helpme{size}.bspr"
+		data = file.read_bytes()
+		assert struct.unpack_from("<3H", data, 10) == (4, 7, 2), file
+		boxes = [
+			struct.pack("<2h", *(round(value / part) for value in spot)) + data[26 + 8 * number : 30 + 8 * number]
+			for number, spot in enumerate(spots)
+		]
+		boxes.append(struct.pack("<4h", *(round(value / part) for value in (2, 2, wood[0], top - 2 + wood[1]))))
+		head = struct.pack("<8H", round(1024 / part), round(1024 / part), 5, 8, 3, 0, 0, len(name))
+		tiles, frames = data[54:110] + struct.pack("<4h", 4, 0, 0, 0), data[110:118] + struct.pack("<2h", 7, 1)
+		file.write_bytes(data[:6] + head + b"".join(boxes) + tiles + frames + name)
+
+
 widen_scene(DATA / "ModelsGLM/menuscene.glm")
 for size in ("", "_15x", "_2x", "_4x"):
 	widen_board(DATA / f"sprites/newMarket{size}.bspr")
 for size, width in (("", 480), ("_15x", 720), ("_2x", 960), ("_4x", 1920)):
 	inset_hud(DATA / f"sprites/hud{size}.bspr", width)
 	lower_logo(DATA / f"sprites/screens{size}.bspr", width)
-larger_letters(DATA / "fonts/hudMsgFont_4x.bspr", 1.2)
+support_button()  # before the letters change: it takes them from the original too
+larger_letters(DATA / "fonts/hudMsgFont_4x.bspr", LARGER)
+# The text of the pages for large screens stood beside the middle of its panel, or not in one line with its switch.
+POPUP = 682, 256, None  # its middle
+place(
+	DATA / "sprites/menuAssets_4x.bspr",
+	{
+		**dict.fromkeys(((0x55, 2), (0x56, 0), (0x66, 3)), POPUP),
+		**dict.fromkeys(((0x58, 0), (0x58, 1)), (682, None, None)),
+		(0x44, 4): (716, None, None),  # titles: games on the WLAN, profile, promotion
+		(0x5C, 1): (696, None, None),
+		(0x63, 1): (696, None, None),
+		(0x33, 10): (224, 214, None),  # controls: the three switches (patch.py), and two lines below them
+		(0x33, 12): (612, 214, None),
+		(0x33, 14): (1004, 214, None),
+		(0x33, 4): (None, 352, None),
+		(0x33, 6): (None, 352, None),
+		(0x38, 4): (300, None, None),  # sound: below each other
+		(0x38, 6): (300, None, None),
+	},
+)
+# The score tables (table.s draws a row): numbers and "frags/deaths" end or stand at their place, a rank lies between number and
+# name, and each heading stands above its column. 0x42 is a row of all against all with its page 0x3c, 0x40 one of a team with 0x3e.
+for size, part in (("", 4), ("_15x", 8 / 3), ("_2x", 2), ("_4x", 1)):
+	file = DATA / f"sprites/menuAssets{size}.bspr"
+	for row, page, columns, headings in (
+		(0x42, 0x3C, {4: 88, 0: 212, 2: 660, 1: 744, 3: 896}, {1: 12 + 212, 2: 12 + 660, 3: 12 + 896}),
+		(
+			0x40,
+			0x3E,
+			{5: 54, 0: 128, 1: 412, 2: 466, 3: 466, 4: 604},
+			{7: 16 + 128, 8: 16 + 412, 9: 16 + 604, 10: 708 + 128, 11: 708 + 412, 12: 708 + 604},
+		),
+	):
+		for frame, spots in ((row, columns), (page, headings)):
+			place(file, {(frame, entry): (round(x / part), None, None) for entry, x in spots.items()})
+# The words on the leather in the shop: as wide as piece 0, not as the leather itself.
+place(DATA / "sprites/newMarket_4x.bspr", {(frame, 4): (None, None, 0) for frame in (2, 4, 6)})
+PLAYERS = 'name = "text" type = "0" font = "2" strid = "STR_PLAYERS" anchoralign = '
+edit("assets/data/menu_xml/menuFrames.xml", PLAYERS + '"1"', PLAYERS + '"5"', 3)

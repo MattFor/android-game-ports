@@ -1,11 +1,11 @@
 game	Carmageddon Mobile
 package	port.carmageddon.mobile
-version	7	1.2.0
-sources	d3e72b602681c099d405d86d86e2a96ce48ac4b9713b35c6f01c5437da63b988
+version	10	1.2.0
+sources	15550cc2e948c389629ae18e272f2af41f4d800412e935d7ee6328b8deb4cc77
 input	71c449d4a77b2226577908f3864e9d3c0fb14f01b88d155d04269e429c13251b	APK of Carmageddon 1.8.507 (com.stainlessgames.carmageddon)	69443467
 input	f35bed98ef82c7c5b316437a3bb5cb89d2c0f917f06a9e07e4718024dc4a59e3	main.507.com.stainlessgames.carmageddon.obb	78692000
 file	resources.arsc	stored	delta	0	resources.arsc	0.delta	c3718299c41b831b1b3e97507bc50b0bcc2e065bda45e3bdba03b80dbe1a3a5d
-file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	c458826ff848b3e876bb5ea12b56c59c2d1c05699162bfd845a0681f0fc7ee52
+file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	e450415214bb9c3b119331fde3ab8a83b874c590f3d3ed3242635077c891f869
 file	classes.dex	deflated	delta	0	classes.dex	2.delta	3cf5496f862eca5cf9503d5720224eb59725110e9d316fe4df81c4fc61c5a348
 file	res/color/common_plus_signin_btn_text_light.xml	deflated	delta	0	res/color/common_plus_signin_btn_text_light.xml	3.delta	6cc2fc6117dff7f95368f63871658e6c3ed80a3c0961c556712686b65f159026
 file	res/color/wallet_secondary_text_holo_dark.xml	deflated	delta	0	res/color/wallet_secondary_text_holo_dark.xml	4.delta	6acde5fd1c662cfd2f5f8ef2d88540823b0e5b44b5388eef1d8f055f904524c3
@@ -345,7 +345,7 @@ file	assets/TRACK03.MP3ENC	stored	same	0	assets/TRACK03.MP3ENC
 file	assets/TRACK08.MP3ENC	stored	same	0	assets/TRACK08.MP3ENC
 file	assets/TRACK04.MP3ENC	stored	same	0	assets/TRACK04.MP3ENC
 file	assets/TRACK05.MP3ENC	stored	same	0	assets/TRACK05.MP3ENC
-file	assets/DATA_ANDROID.WAD	stored	delta	1	*	52.delta	6f9588647904476c8597d27058dd0e68c330023ad3bf3f7fd358c5d3cca53b0a
+file	assets/DATA_ANDROID.WAD	stored	delta	1	*	52.delta	75ec7e478130bf96163d640f57f235e110bec8a0eab9397c47cab170ad2bff84
 file	assets/TRACK02.MP3ENC	stored	same	0	assets/TRACK02.MP3ENC
 file	assets/TRACK06.MP3ENC	stored	same	0	assets/TRACK06.MP3ENC
 file	classes2.dex	deflated	part	classes.dex
@@ -353,7 +353,7 @@ file	classes3.dex	deflated	part	translator/bootstrap.dex
 file	lib/arm64-v8a/libport.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libport.so
 file	lib/arm64-v8a/libarm32g-libport.so	deflated	part	libport.so
 file	lib/arm64-v8a/libParsons.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libParsons.so
-file	lib/arm64-v8a/libarm32g-libParsons.so	deflated	same	0	lib/armeabi-v7a/libParsons.so
+file	lib/arm64-v8a/libarm32g-libParsons.so	deflated	delta	0	lib/armeabi-v7a/libParsons.so	53.delta	45693d5cb7a6862084d4eda48d0b714e53fe5ec707f98f86c6ad968c19dd9c54
 file	lib/arm64-v8a/libfmodexL.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libfmodexL.so
 file	lib/arm64-v8a/libarm32g-libfmodexL.so	deflated	same	0	lib/armeabi-v7a/libfmodexL.so
 file	lib/arm64-v8a/libfmodeventL.so	deflated	part	translator/arm64-v8a/libarm32proxy.so	\narm32on64 proxy for libfmodeventL.so

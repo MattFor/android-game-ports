@@ -21,7 +21,7 @@ jobs:
       id-token: write
       attestations: write
     with:
-      games: games/pixel-mall games/sky-gamblers-rise-of-glory
+      games: games/carmageddon-mobile games/pixel-mall games/sky-gamblers-rise-of-glory
       translator: true
     secrets:
       ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}

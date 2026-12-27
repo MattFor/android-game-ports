@@ -18,7 +18,7 @@ The translator is [arm32on64](https://github.com/kanggu12/arm32on64) by kanggu12
 
 ## Features
 
-- A patcher app makes Pixel Mall or Sky Gamblers on the phone from the player's own copy. It needs no computer.
+- A patcher app makes Carmageddon, Pixel Mall or Sky Gamblers on the phone from the player's own copy, without a computer.
 - On a computer, one command for every game checks the copy, patches it and signs the APK.
 - The games fill the screen and work offline.
 - The stores of Pixel Mall and Sky Gamblers work offline and cost nothing, because the publishers closed them. Carmageddon has no store here.
@@ -38,7 +38,7 @@ To build on a computer:
 
 ## Install
 
-For Pixel Mall and Sky Gamblers, download the patcher app from the [newest release](https://github.com/MattFor/android-game-ports/releases/latest) and open it on the phone. It holds no file of the game: it asks for the original APK, builds the game and hands it to Android's installer. Keep the app, because it has the signing key for updates. **Clear storage** also deletes the key.
+For Carmageddon, Pixel Mall and Sky Gamblers, download the patcher app from the [newest release](https://github.com/MattFor/android-game-ports/releases/latest) and open it on the phone. It holds no file of the game: it asks for the original files, builds the game and hands it to Android's installer. Keep the app, because it has the signing key for updates. **Clear storage** also deletes the key.
 
 To build any of the games on a computer:
 

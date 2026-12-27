@@ -32,7 +32,10 @@ mkdir -p "$tmp"/{assets/parts,assets/licenses,classes,dex}
 
 "$here/parts.sh" "$dir" "$tmp/parts"
 grep -vxE 'original.txt' < <(ls "$recipe") | sed "s,^,$recipe/," | xargs -d '\n' cp -t "$tmp/assets"
-sed -n 's/^file\t[^\t]*\t[^\t]*\tpart\t\([^\t]*\).*/\1/p' "$recipe/recipe.txt" | sort -u >"$tmp/used.txt"
+{
+    sed -n 's/^file\t[^\t]*\t[^\t]*\tpart\t\([^\t]*\).*/\1/p' "$recipe/recipe.txt"
+    grep $'^file\t[^\t]*\t[^\t]*\tpicture\t' "$recipe/recipe.txt" | grep -o $'\tpart\t[^\t]*' | cut -f 3 || true
+} | sort -u >"$tmp/used.txt"
 (cd "$tmp/parts" && xargs -d '\n' cp --parents -t "$tmp/assets/parts") <"$tmp/used.txt"
 cp "$repo/LICENSE" "$tmp/assets/licenses/android-game-ports.txt"
 # apksig, Google's own code for signatures, comes from the build-tools

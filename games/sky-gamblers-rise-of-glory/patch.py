@@ -85,10 +85,19 @@ poke(LIB, 0xE4DC4, "d4f86411", "002100bf")  # the community button from above
 poke(LIB, 0xF5230, "2246", "0022")  # MultiPlayerMenuFrame: online
 poke(LIB, 0xF509C, "d4f84811", "002100bf")
 
-# Help: the picture of the lost privacy page becomes a third menu button with text 1260 (assets.py): movw r1, #1260;
-# mov r2, r4; mov r6, r0; nop; nop; bl SpriteButton(int, MenuContainer*). The code that placed the picture is jumped over.
-poke(LIB, 0xE43A6, "07213e22", "40f2ec412246064600bf00bf0af02df8")
-poke(LIB, 0xE43D6, "d4f8", "2be0")
+# The Ko-fi button (assets.py draws it as frame 2 of sprite 5): in the place of the lost privacy page's picture on the
+# help page, 48 from the edges instead of 10, and on the options page. kofi.s adds it there: it lies in GetNewsInfo,
+# which never runs, and is called instead of an empty function (UpdateLanguageSelectionButton).
+poke(LIB, 0xE43A6, "07213e22", "05210222")
+poke(LIB, 0xE444C, "00002041", "00004042")
+poke(
+	LIB,
+	0x11FF10,
+	"1b680df5",
+	"70b582b0044640f23c30f4f71aeb05460026cde90066052102220423cef782f90f4b7b44c5f8fc32c5f80063c5f8f042dff830307b44d3e9"
+	"00120909a966eb6ed31aa2f5f06222eae272a3ebe2036b662046294602b0bde87040c9f733ba00bfc743fcff60731300",
+)
+poke(LIB, 0xF9420, "fff7e8fa", "26f076fd")
 # The only button that still opens an address.
 cut(
 	SMALI + "NDKJavaLink.smali",
@@ -100,13 +109,33 @@ cut(
 support_link()
 # Credits: the game holds a second list for another store with four more lines. It is shown now (build type 4 in place
 # of 5), and its lines 3 to 9 become this edition, how to support it, its page, an empty line, and the old lines 3 to 5.
-for place, old in ((0xE1BD2, "052b"), (0xE1CC0, "052b"), (0xE1DBA, "0529")):
+for place, old in ((0xE1BD2, "052b"), (0xE1DBA, "0529")):
 	poke(LIB, place, old, "04" + old[2:])
+poke(LIB, 0xE1CC0, "052b", "052300bf")  # movs r3, #5; nop: always this list, and the 5 also centres each line
 PAGE, LINES = 0x21A924, 0x2572C8  # the address of the privacy page, the list
 lines = [EDITION, SUPPORT.removesuffix(" " + SUPPORT_PAGE), SUPPORT_PAGE]
 poke(LIB, PAGE, b"http://privacy-policy.truste.com/".hex(), "\0".join(lines).encode().ljust(101, b"\0").hex())
 places = [PAGE + sum(len(line) + 1 for line in lines[:i]) for i in range(3)] + [0x21A058, 0x21A260, 0x21A268, 0x21A284]
 poke(LIB, LINES + 3 * 4, "60a22100", b"".join(place.to_bytes(4, "little") for place in places).hex())
+
+# Text. The fonts of the shop have no file for a large screen, and the one for half its size was drawn 4/1.5 times as large
+# instead of 4/2 (CSprMgr::GetFont). In a font drawn at another size, the way to the next letter took the offset of the
+# letter unscaled: (offset + width) * scale now (CFont::GetFontAdvance).
+poke(LIB, 0x14752E, "5b4b", "5e4b")
+poke(LIB, 0x141FE6, "019bd3ed", "019837ee288ad0ed0e8a00bf00bffff768fe07ee900a68ee277a68eea77a")
+# The space between two lines: 2 pixels on every screen, so the lines touched on a large one. 5, as in the game's long texts.
+poke(LIB, 0x141D52, "4ff00202", "4ff00502")
+# Controls: the names of the three switches in one line with them, also vertically centred (5, not 1).
+for place, start, tile in ((0xE17E0, "0a222946", "0a"), (0xE18DA, "0c222946", "0c"), (0xE19D4, "29460e22", "0e")):
+	poke(LIB, place, start, f"0522c3f8b422c3f81080{tile}22294600bf")
+
+# Sound: the game was silent on a phone in silent, vibrate or do not disturb mode. The media volume decides now.
+edit(
+	SMALI + "GameActivity.smali",
+	"AudioManager;->getRingerMode()I\n\n    move-result v1\n",
+	"AudioManager;->getRingerMode()I\n\n    const/4 v1, 0x2\n",
+	2,
+)
 
 # The live updater asked an old server for new data files at each start and loaded what came back.
 poke(LIB, 0x11F3FC, "30b5", "7047")  # GameUpdate::GetUpdateInfo: return
@@ -146,6 +175,36 @@ poke(
 )
 poke(LIB, 0xE896A, "5cf0fbfe", "36f089fd")  # MenuFrame::Draw: bl PaintFrame -> bl logo
 
+# The score tables wrote number, rank and name as one centred line, so nothing stood below anything, and showed an empty box
+# for each plane in the air. table.s draws the row in columns (assets.py has the places), fit.s makes a wide text narrower.
+# Both lie in functions that return at once now: fit.s in GetUpdateInfo (to 0x11F5E8), table.s in GetNewsInfo (to 0x12010C).
+poke(
+	LIB,
+	0x11F4D0,
+	"d5f90546",
+	"34b582b004466a4601ab23f087f80098029988420ddd00ee101a00ee900ab8eec00af8eee00a80ee200a84ed0f0a84ed100a02b034bd00bf"
+	"1fb50446c269b2f9062002eb4201a1eba2020199fff7d8ff0fbc82b04ff0010ccdf800c022f09afd02b04ff07e50e063206410bd",
+)
+poke(
+	LIB,
+	0x11FF80,
+	"9763a3f1",
+	"2de9f04f2ded048b93b006460f469046f069b0f9060000ee100ad6ed0e0ab8eec00a20ee200abdeec00ab0ee409a1a4600f083f881460022"
+	"00f07ff88346424600f07bf819ee101aa0eb010828463946002226f067f9a16f01eb000a03a83ba1d4f8902071f7fced02234a4600f059f8"
+	"d4f8a040b03427780234202f3ad9adf80c7019ee100aabeb0902a2eba002304603a9fff75dfa00f04af83046a7f12001002226f03ff900ee"
+	"100ad6ed0e0a96ed101ab8eec00a20ee200a20ee010abdeec00a10ee100a029900eb610019ee101a2b22514300ebe1105746aaeb000a09eb"
+	"0b025210012300f01cf8ba464ff07e50f063306403a816a1224671f7b2ed68440021c17203a83146a8eb0b02e8f72cfe00235a4600f005f8"
+	"13b0bdec048bbde8f08f00935346304603a921f0dbbf304603a901aa02ab22f099ba08b52846394626f0c4f8616f084408bd00bf25642e00"
+	"25730000",
+)
+poke(LIB, 0xFC226, "0121d4f8", "00bf384642210222042323f0a6fe00f03fb8")  # free for all
+poke(LIB, 0xFD0D8, "0121d4f8", "304640210122052322f04eff4ff0010800f03bb8")  # teams
+poke(LIB, 0xFD2B8, "44f0d4fe", "22f026f9")  # teams, "frags/deaths": bl DrawText -> bl kills
+for place, old in ((0xFC31C, "49f022fa"), (0xFD212, "48f0a7fa"), (0xFD274, "48f076fa")):  # the empty box -> nop.w
+	poke(LIB, place, old, "aff30080")
+for place, old in ((0xFCCB8, "cdf80080"), (0xFDF08, "cdf80090")):  # the heading of the names: at the left
+	poke(LIB, place, old, "00210091")
+
 # The two haze layers of the menu scene: how far apart their copies are, times three (assets.py has the reason).
 poke(LIB, 0x107F08, "4e62c041", "ba499042")
 poke(LIB, 0x107F10, "34119041", "ce195842")
@@ -183,4 +242,4 @@ add_to_application('<uses-library android:name="org.apache.http.legacy" android:
 fill_screen(refresh=120)  # flight, camera and effects all move by the time of a frame
 save_kit()
 target(35)
-version_code(4)
+version_code(7)

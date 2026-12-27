@@ -1,7 +1,7 @@
 game	Pixel Mall
 package	com.animoca.pixelmall
 version	16	1.2.0
-sources	a518062dac77f6b9b91c6922bf3e1411ff81bf3d2605e9f1792167750b3a1c3c
+sources	c8ba9eb4d06ef5e695808f27b0e972c93e2936b4b95d5bcfec4cd09ff5b7f0d5
 input	a2829354336da48360c5e2ffff2eebb62142e595aa9223dcf88df9438b8a843d	APK of Pixel Mall 2.2 (com.animoca.pixelmall)	10833073
 file	resources.arsc	stored	delta	0	resources.arsc	0.delta	878976dfbe3f6b44ece5fd314ae08438d9da07f8576e0e9f997e81c9972adce7
 file	AndroidManifest.xml	deflated	delta	0	AndroidManifest.xml	1.delta	558cee22908e1dd9a56e06dcd54c371a66f7d982ffb8bb4a6230a36a930f318b

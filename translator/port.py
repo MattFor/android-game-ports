@@ -11,6 +11,8 @@ if not re.fullmatch(r"\d+\.\d+\.\d+", VERSION):
 EDITION = f"MattFor Edition v{VERSION}"
 SUPPORT_PAGE = "ko-fi.com/mattfor"
 SUPPORT = f"Support MattFor's ports: {SUPPORT_PAGE}"
+BUTTON_TEXT = "Support MattFor's ports on Ko-fi"
+CUP = Path(__file__).with_name("cup.png")  # white, for the button with that text
 ROOT = Path(sys.argv[1])
 MANIFEST = ROOT / "AndroidManifest.xml"
 
@@ -61,28 +63,45 @@ def body(path, method, code):
 	file.write_text(pattern.sub(lambda m: m[1] + code.strip("\n") + "\n" + m[2], text), encoding="utf-8")
 
 
-def draw(path, size, parts, to=None):
+def draw(path, size, parts, to=None, more=()):
 	"""Puts a picture together again from parts of itself, or a new picture "to" from parts of it. parts: (left, top, width,
 	height) and where and how large each one is in the new picture; a size below zero mirrors it. The result is a PNG file,
 	also under the name of a JPEG.
+	more: other pictures to take from, or CUP. A part from picture N has (N, 0) as its third word, and (N, 1) lays it over
+	what is there; path is number 0. A size alone among the parts starts a new picture: the one so far gets the next number.
 	The parts are written down, so that the patcher app draws the same on the phone."""
 	from PIL import Image
 
 	to, log = to or path, ROOT.parent / "pictures.tsv"
 	drawn = log.read_text(encoding="utf-8").splitlines() if log.is_file() else []
-	if {to, path} & {line.split("\t")[0] for line in drawn}:
+	if {to, path, *more} & {line.split("\t")[0] for line in drawn}:
 		sys.exit(f"{to}: drawn twice, or from a drawn picture")
-	old, new = Image.open(ROOT / path).convert("RGBA"), Image.new("RGBA", size)
-	for (left, top, width, height), (x, y, wide, high) in parts:
-		part = old.crop((left, top, left + width, top + height)).resize((abs(wide), abs(high)), Image.LANCZOS)
+	pictures = [Image.open(ROOT / name).convert("RGBA") for name in (path, *more)]
+	new, lines = Image.new("RGBA", size), []
+	for area, *words in parts:
+		if not words:
+			pictures.append(new)
+			new = Image.new("RGBA", area)
+			lines.append(area)
+			continue
+		(left, top, width, height), (x, y, wide, high) = area, words[0]
+		number, over = words[1] if len(words) > 1 else (0, 0)
+		part = (
+			pictures[number].crop((left, top, left + width, top + height)).resize((abs(wide), abs(high)), Image.LANCZOS)
+		)
 		if wide < 0:
 			part = part.transpose(Image.FLIP_LEFT_RIGHT)
 		if high < 0:
 			part = part.transpose(Image.FLIP_TOP_BOTTOM)
-		new.paste(part, (x, y))
+		if over:
+			new.alpha_composite(part, (x, y))
+		else:
+			new.paste(part, (x, y))
+		lines.append((*area, *words[0], *(words[1] if len(words) > 1 else ())))
 	new.save(ROOT / to, "PNG")
+	names = "|".join("parts/cup.png" if name == CUP else name for name in (path, *more))
 	with log.open("a", encoding="utf-8") as out:
-		out.write("\t".join((to, path, *map(str, size), *(" ".join(map(str, (*a, *b))) for a, b in parts))) + "\n")
+		out.write("\t".join((to, names, *map(str, size), *(" ".join(map(str, line)) for line in lines))) + "\n")
 
 
 def drop_permissions(keep=()):
