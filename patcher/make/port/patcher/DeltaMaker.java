@@ -7,7 +7,7 @@ import java.util.zip.*;
 /** Makes the deltas that Delta applies, by the method of bsdiff, with a hash table in place of the sorted suffixes. */
 final class DeltaMaker {
     private static final int BITS = 20, TRIES = 64;
-    /** How many equal bytes are a find: fewer in a small file, where the texts are short. */
+    /** How many equal bytes are a find: fewer in a small file, where the texts are short, and in a .NET library, where many methods are. */
     private final int seed;
 
     final byte[] delta;
@@ -17,7 +17,7 @@ final class DeltaMaker {
     DeltaMaker(byte[] old, byte[] to) throws IOException {
         byte[] source = Delta.source(old), target = to, from = Dex.blank(source, old.length);
         to = Dex.blank(target, target.length);
-        seed = to.length < 1 << 16 ? 4 : 8;
+        seed = to.length < 1 << 16 || target[0] == 'M' && target[1] == 'Z' ? 4 : 8;
         int[] head = new int[1 << BITS], next = new int[from.length];
         Arrays.fill(head, -1);
         for (int i = from.length - seed; i >= 0; i--) {

@@ -26,6 +26,8 @@ if [[ -x $dir/build.sh ]]; then
 else
     KEYSTORE=none "$repo/build" "$game" "$input" "$work/port.apk"
 fi
+# C# for a Unity game: only the libraries of the game can compile it, so a build server cannot
+[[ ! -d $dir/cs ]] || cp "$root/$game/out/Port.dll" "$dir/"
 "$here/parts.sh" "$dir" "$work/parts"
 INPUT='' INPUT_SHA256='' DATA='' DATA_SHA256=''
 # shellcheck source=/dev/null
@@ -34,7 +36,8 @@ info=$("$tools/aapt2" dump badging "$work/port.apk")
 inputs=("$input")
 {
     printf 'game\t%s\n' "$(sed -n "s/^application-label:'\(.*\)'$/\1/p" <<<"$info")"
-    sed -n "s/^package: name='\([^']*\)' versionCode='\([^']*\)' versionName='\([^']*\)'.*/package\t\1\nversion\t\2\t\3/p" <<<"$info"
+    # a game can keep its old version name: the app shows the release
+    sed -n "s/^package: name='\([^']*\)' versionCode='\([^']*\)' versionName='\([^']*\)'.*/package\t\1\nversion\t\2\t${EDITION_VERSION:-\\3}/p" <<<"$info"
     printf 'sources\t%s\n' "$("$here/sources.sh" "$dir")"
     printf 'input\t%s\t%s\t%s\n' "$INPUT_SHA256" "${INPUT%, with *}" "$(stat -c %s "$input")"
     read -ra sums <<<"$DATA_SHA256"

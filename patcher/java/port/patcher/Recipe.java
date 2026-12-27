@@ -12,6 +12,7 @@ import java.util.zip.*;
  * <pre>
  * file NAME stored|deflated same     INPUT ENTRY                   an old file as it is; ENTRY "*" is the whole input
  * file NAME stored|deflated delta    INPUT ENTRY DELTA SHA256      an old file, or a whole input, with changes
+ * file NAME stored|deflated movie    INPUT ENTRY DELTA SHA256      an old .gfx file, unpacked, with changes
  * file NAME stored|deflated picture  INPUT ENTRY WIDTH HEIGHT PARTS [INPUT ENTRY]...  a picture from parts of old ones; INPUT "part": of ours
  * file NAME stored|deflated part     PART [TAIL]                   a file of this project, and a text after its end
  * file NAME stored|deflated own      FILE                          a small file of the recipe
@@ -93,6 +94,7 @@ final class Recipe {
                     if (kind.equals("same") && line[5].equals("*")) out.add(name, stored, from.get(input));
                     else if (kind.equals("same")) out.add(name, stored, zips.get(input), entry(zips.get(input), line[5]));
                     else if (kind.equals("delta")) out.add(name, stored, delta(old(from.get(input), zips.get(input), line[5]), line));
+                    else if (kind.equals("movie")) out.add(name, stored, delta(movie(old(from.get(input), zips.get(input), line[5])), line));
                     else if (kind.equals("picture")) out.add(name, stored, picture(from, zips, line));
                     else throw new IOException("unknown step " + kind);
                 }
@@ -110,6 +112,14 @@ final class Recipe {
         }
         if (!hex(sha256().digest(made)).equals(line[7])) throw new IOException(line[1] + " came out wrong");
         return made;
+    }
+
+    /** A screen of Scaleform: 16 bytes, then the movie as a zlib stream. */
+    static byte[] movie(byte[] gfx) throws IOException {
+        ByteArrayOutputStream data = new ByteArrayOutputStream();
+        data.write(gfx, 0, 16);
+        copy(new InflaterInputStream(new ByteArrayInputStream(gfx, 16, gfx.length - 16)), data);
+        return data.toByteArray();
     }
 
     private byte[] picture(List<File> from, List<ZipFile> zips, String[] line) throws IOException {

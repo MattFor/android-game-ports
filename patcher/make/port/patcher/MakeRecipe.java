@@ -192,7 +192,7 @@ final class MakeRecipe {
         DeltaMaker best = null;
         String[] from = null;
         for (String[] old : nearest(name, data.length)) {
-            DeltaMaker made = new DeltaMaker(bytes(old), data);
+            DeltaMaker made = new DeltaMaker(name.endsWith(".gfx") ? Recipe.movie(bytes(old)) : bytes(old), data);
             if (best == null || made.extra < best.extra) {
                 best = made;
                 from = old;
@@ -211,7 +211,7 @@ final class MakeRecipe {
         Files.write(out.resolve(file), best.delta);
         news += best.extra;
         if (best.extra > OWN_BYTES) System.out.println(name + ": " + data.length + " bytes, " + best.extra + " new, " + best.code + " of them code");
-        add(name, method, "delta", from[0], from[1], file, hash(data));
+        add(name, method, name.endsWith(".gfx") ? "movie" : "delta", from[0], from[1], file, hash(data));
     }
 
     /** The old files with this name: the one in the same folder alone, else all of them. Else the inputs that are no archive. */
@@ -232,9 +232,9 @@ final class MakeRecipe {
         lines.add(String.join("\t", "file", name, method, kind) + "\t" + String.join("\t", rest));
     }
 
-    /** The name without its folder and without the mark of the translator. */
+    /** The name without its folder, without the mark of the translator, and without the number of a dex file. */
     private static String base(String name) {
-        return name.substring(name.lastIndexOf('/') + 1).replaceFirst("^libarm32g-", "");
+        return name.substring(name.lastIndexOf('/') + 1).replaceFirst("^libarm32g-", "").replaceFirst("^classes\\d+\\.dex$", "classes.dex");
     }
 
     private static String hash(byte[] data) {
@@ -292,6 +292,10 @@ final class MakeRecipe {
             }
             if (Set.of("npTc", "gAMA", "iCCP", "cHRM").contains(chunk)) sum.update(data);
             in.position(next);
+            if (chunk.equals("IEND")) { // some pictures have a second file behind their end
+                sum.update(in);
+                break;
+            }
         }
         return Recipe.hex(sum.digest());
     }

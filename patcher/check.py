@@ -13,7 +13,7 @@ OWN = re.compile(
 	r"AndroidManifest\.xml|resources\.arsc|classes\.dex|res/[^/]+\.xml|res/(drawable|mipmap)[^/]*/[^/]+\.xml"
 )
 LICENCES = "assets/licenses/android-game-ports.txt", "assets/licenses/apksig.txt"  # a game can have the same text
-PLACE = {"delta": 6, "picture": 8, "own": 4, "part": 4}  # the word of a step that names a file of the app
+PLACE = {"delta": 6, "movie": 6, "picture": 8, "own": 4, "part": 4}  # the word of a step that names a file of the app
 SMALL = 1024  # bytes that a recipe may hold of its own in one file
 
 
