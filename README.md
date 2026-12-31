@@ -10,15 +10,15 @@ Rebuild old Android games from the player's own copy, so that they run on phones
 
 ![Four game views: a biplane in Sky Gamblers: Rise of Glory, a farm in Zombie Farm 2, and the title page and the shops of Pixel Mall](docs/images/showcase.png)
 
-| Game                          | Original by                     | How it runs now         |
-|-------------------------------|---------------------------------|-------------------------|
-| Carmageddon (2013)            | Stainless Games                 | 32-bit code, translated |
-| Fragger, world 1              | Harold Brenes and Miniclip      | 32-bit code, translated |
-| Icy Tower 1.3 and Icy Tower 2 | Free Lunch Design               | 32-bit code, translated |
-| Pixel Mall                    | Animoca and Dream Cortex        | Java code, patched      |
-| Sky Gamblers: Rise of Glory   | Revo Solutions and Namco Bandai | 32-bit code, translated |
-| Tornado Gobobo                | B3 United and 23neko            | Java code, patched      |
-| Zombie Farm 2                 | The Playforge                   | the Reforged remake     |
+| Game                          | Original by                                                                | How it runs now         |
+|-------------------------------|----------------------------------------------------------------------------|-------------------------|
+| Carmageddon (2013)            | [Stainless Games](https://www.stainlessgames.com)                          | 32-bit code, translated |
+| Fragger, world 1              | Harold Brenes and [Miniclip](https://www.miniclip.com)                     | 32-bit code, translated |
+| Icy Tower 1.3 and Icy Tower 2 | Free Lunch Design                                                          | 32-bit code, translated |
+| Pixel Mall                    | [Animoca](https://www.animocabrands.com) and Dream Cortex                  | Java code, patched      |
+| Sky Gamblers: Rise of Glory   | Revo Solutions and [Namco Bandai](https://www.bandainamcoent.com)          | 32-bit code, translated |
+| Tornado Gobobo                | [B3 United](https://www.b3united.com) and [23neko](https://www.23neko.com) | Java code, patched      |
+| Zombie Farm 2                 | The Playforge                                                              | the Reforged remake     |
 
 The translator is [arm32on64](https://github.com/kanggu12/arm32on64) by kanggu12. The remake is [Zombie Farm 2 Reforged](https://github.com/actualdoctornerd-ai/Zombie-Farm-2-Reforged) by DoctorNerd and contributors.
 
